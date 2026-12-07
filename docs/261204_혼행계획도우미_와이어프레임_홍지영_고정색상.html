@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>혼자 여행 계획 도우미 · 와이어프레임</title>
+<style>
+* { box-sizing:border-box; }
+body { margin:0; color:#161616; background:#ededeb; font-family:Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; word-break:keep-all; }
+.board { min-width: 2220px; padding:64px 64px 80px; }
+.board-header { display:flex; justify-content:space-between; align-items:end; margin-bottom:38px; }
+.eyebrow { margin:0 0 10px; color:#777; font-size:13px; font-weight:700; letter-spacing:.08em; }
+.board-header h1 { margin:0; font-size:30px; letter-spacing:-.04em; }
+.board-header p { margin:9px 0 0; font-size:15px; color:#666; }
+.legend { color:#6d6d6a; font-size:13px; text-align:right; line-height:1.7; }
+.frames { display:flex; align-items:flex-start; gap:32px; }
+.frame-wrap { width:390px; flex:none; }
+.frame-label { margin-bottom:14px; display:flex; align-items:baseline; gap:10px; font-size:15px; font-weight:700; }
+.frame-label span { font-size:12px; font-weight:600; color:#858582; }
+.phone { position:relative; width:390px; height:844px; overflow:hidden; background:#fff; border:1px solid #bfbfbb; border-radius:24px; }
+.statusbar { height:42px; padding:14px 22px 0; display:flex; justify-content:space-between; font-size:12px; font-weight:700; }
+.topbar { display:flex; align-items:center; justify-content:space-between; height:54px; padding:0 22px; border-bottom:1px solid #f1f1ef; font-size:16px; font-weight:700; }
+.topbar .left { display:flex; align-items:center; gap:16px; }
+.back { font-size:23px; line-height:1; font-weight:400; }
+.small-link { font-size:13px; color:#666; font-weight:600; }
+.content { padding:28px 22px 104px; }
+.intro { margin:0 0 8px; font-size:22px; line-height:1.38; letter-spacing:-.04em; }
+.desc { margin:0; color:#777; font-size:13px; line-height:1.65; }
+.section-title { display:flex; justify-content:space-between; align-items:center; margin:26px 0 12px; font-size:15px; font-weight:700; }
+.hint { font-size:12px; color:#888; font-weight:400; }
+.field { display:flex; align-items:center; justify-content:space-between; height:54px; padding:0 16px; border:1px solid #ccc; border-radius:12px; font-size:14px; background:white; }
+.field strong { font-size:14px; }
+.helper { margin:10px 0 0; font-size:12px; line-height:1.6; color:#777; }
+.notice { margin-top:22px; padding:16px; border:1px solid #e4e4e1; border-radius:14px; background:#f8f8f7; font-size:13px; line-height:1.6; color:#555; }
+.notice strong { color:#252525; display:block; margin-bottom:4px; }
+.bottom { position:absolute; bottom:0; left:0; right:0; padding:14px 22px 24px; background:#fff; border-top:1px solid #eee; }
+.button { display:flex; justify-content:center; align-items:center; width:100%; height:50px; border:1px solid #222; border-radius:12px; background:#222; color:#fff; font-size:14px; font-weight:700; }
+.button.secondary { background:#fff; color:#222; border-color:#d2d2cf; }
+.buttons { display:flex; gap:8px; }
+.buttons .button { flex:1; }
+.chips { display:flex; gap:6px; margin-top:18px; }
+.chip { padding:7px 10px; border:1px solid #dfdfdc; border-radius:100px; color:#555; font-size:11px; white-space:nowrap; }
+.chip.selected { background:#ededeb; color:#222; border-color:#d4d4d1; font-weight:700; }
+.place { margin-top:12px; border:1px solid #e1e1df; border-radius:16px; padding:15px; }
+.place-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+.place h3 { font-size:15px; margin:6px 0 5px; }
+.meta { font-size:12px; color:#858582; }
+.badge { display:inline-block; border:1px solid #ccc; background:#f1f1ef; padding:5px 8px; border-radius:6px; font-size:11px; font-weight:700; }
+.badge.outline { background:#fff; color:#666; }
+.badge.muted { color:#777; border-style:dashed; background:#fafafa; }
+.place p { margin:12px 0 0; font-size:12px; color:#555; line-height:1.55; }
+.place .row { display:flex; justify-content:space-between; gap:8px; margin-top:12px; padding-top:11px; border-top:1px solid #eee; color:#888; font-size:11px; }
+.report { text-decoration:underline; color:#666; }
+.info-card { margin-top:20px; border:1px solid #dededb; border-radius:16px; padding:18px; }
+.info-card h3 { margin:0 0 14px; font-size:14px; }
+.info-row { display:flex; justify-content:space-between; gap:15px; padding:9px 0; font-size:13px; }
+.info-row span:first-child { color:#888; }
+.line { height:1px; background:#eee; margin:12px 0; }
+.info-card p { margin:0; color:#555; font-size:12px; line-height:1.65; }
+.source-label { color:#888; font-size:11px; margin-bottom:6px; }
+.schedule-head { display:flex; justify-content:space-between; align-items:center; margin:22px 0 12px; }
+.schedule-head strong { font-size:14px; }
+.schedule-head span { color:#888; font-size:12px; }
+.schedule-item { display:flex; align-items:center; gap:12px; padding:15px 0; border-bottom:1px solid #efefed; }
+.number { flex:none; width:28px; height:28px; display:flex; align-items:center; justify-content:center; background:#ededeb; border-radius:50%; font-size:12px; font-weight:700; }
+.schedule-item .grow { flex:1; }
+.schedule-item strong { display:block; font-size:14px; margin-bottom:5px; }
+.schedule-item small { display:block; font-size:11px; color:#888; }
+.move { font-size:16px; color:#888; letter-spacing:3px; }
+.remove { font-size:12px; color:#777; text-decoration:underline; }
+.overlay { position:absolute; inset:96px 0 0; background:rgba(0,0,0,.38); display:flex; align-items:end; }
+.sheet { width:100%; background:#fff; border-radius:20px 20px 0 0; padding:24px 22px 28px; }
+.handle { width:36px; height:4px; background:#d3d3d0; border-radius:4px; margin:0 auto 22px; }
+.sheet h2 { font-size:19px; margin:0 0 8px; letter-spacing:-.03em; }
+.sheet p { font-size:13px; color:#777; line-height:1.6; margin:0 0 18px; }
+.reason { border:1px solid #ddd; border-radius:12px; padding:14px; margin-bottom:10px; font-size:13px; display:flex; justify-content:space-between; align-items:center; }
+.reason .circle { border:1px solid #aaa; border-radius:50%; width:18px; height:18px; }
+.reason.active { background:#f4f4f2; border-color:#999; }
+.reason.active .circle { border:5px solid #444; }
+.sheet .buttons { margin-top:22px; }
+.example-note { position:absolute; left:22px; right:22px; bottom:92px; color:#888; font-size:11px; line-height:1.5; }
+@media print { body{background:white} .board{padding:20px} .phone{break-inside:avoid} }
+</style>
+</head>
+<body>
+<main class="board">
+  <header class="board-header"><div><p class="eyebrow">MVP WIREFRAME</p><h1>혼자 여행 계획 도우미</h1><p>혼자 이용할 수 있는 장소를 확인하고 하루 일정을 정리해요.</p></div><div class="legend">화면 예시 · 장소명과 확인 내용은 가상의 데이터<br>화면 크기 390 × 844</div></header>
+  <div class="frames">
+    <section class="frame-wrap"><div class="frame-label">01 <span>시작 · 지역 선택</span></div><div class="phone">
+      <div class="statusbar"><span>9:41</span><span>● ● ●</span></div><div class="topbar"><span>혼행 계획 도우미</span><span class="small-link">내 일정</span></div>
+      <div class="content"><p class="eyebrow">나의 혼자 여행</p><h2 class="intro">어디로 혼자<br>여행을 떠나시나요?</h2><p class="desc">혼자 이용할 수 있는 장소를 확인하고<br>하루 일정을 차근차근 만들어 보세요.</p>
+        <div class="section-title">여행할 지역 <span class="hint">지역을 선택해 주세요</span></div><div class="field"><strong>제주</strong><span>⌄</span></div><p class="helper">선택한 지역의 장소와 혼자 이용 조건을 보여 드려요.</p>
+        <div class="notice"><strong>방문 전, 근거를 확인해요</strong>장소마다 확인된 정도와 확인 날짜를 함께 보여 드려요. 미확인 정보는 방문 전 직접 확인해 주세요.</div></div>
+      <div class="bottom"><div class="button">장소 살펴보기</div></div></div></section>
+    <section class="frame-wrap"><div class="frame-label">02 <span>장소 목록</span></div><div class="phone">
+      <div class="statusbar"><span>9:41</span><span>● ● ●</span></div><div class="topbar"><div class="left"><span class="back">‹</span><span>제주 장소</span></div><span class="small-link">내 일정 2</span></div>
+      <div class="content" style="padding-top:23px"><h2 class="intro" style="font-size:20px">마음에 드는 장소를 찾아보세요</h2><p class="desc">혼자 이용 가능한지 근거와 함께 확인해요.</p>
+        <div class="section-title">장소 목록 <span class="hint">상태와 근거를 확인해 주세요</span></div>
+        <article class="place"><div class="place-head"><div><span class="badge">확인됨</span><h3>바다 앞 식당</h3><div class="meta">식당 · 제주시</div></div><span class="small-link">상세 ›</span></div><p>혼자 이용 가능 · 점심 시간대<br>확인 근거: 매장에 직접 문의한 기록</p><div class="row"><span>확인일 2026.11.20</span><span class="report">틀렸어요</span></div></article>
+        <article class="place"><div class="place-head"><div><span class="badge outline">후기에서 추정</span><h3>골목 작은 식당</h3><div class="meta">식당 · 제주시</div></div><span class="small-link">상세 ›</span></div><p>혼자 방문했다는 후기에서 추정했어요.<br>방문 전 이용 조건을 확인해 주세요.</p><div class="row"><span>확인일 미확인</span><span class="report">틀렸어요</span></div></article>
+        <article class="place"><div class="place-head"><div><span class="badge muted">미확인</span><h3>동네 밥집</h3><div class="meta">식당 · 제주시</div></div><span class="small-link">상세 ›</span></div><p>혼자 이용 가능한지 아직 확인되지 않았어요.</p></article>
+      </div><div class="bottom"><div class="button secondary">하루 일정 보기</div></div></div></section>
+    <section class="frame-wrap"><div class="frame-label">03 <span>장소 상세</span></div><div class="phone">
+      <div class="statusbar"><span>9:41</span><span>● ● ●</span></div><div class="topbar"><div class="left"><span class="back">‹</span><span>장소 상세</span></div><span class="small-link">내 일정 2</span></div>
+      <div class="content"><span class="badge">확인됨</span><h2 class="intro" style="margin-top:13px">바다 앞 식당</h2><p class="desc">식당 · 제주시</p>
+        <div class="info-card"><h3>혼자 이용 조건</h3><div class="info-row"><span>이용 여부</span><strong>혼자 이용 가능</strong></div><div class="info-row"><span>가능 시간</span><strong>점심 시간대</strong></div><div class="info-row"><span>최소 주문</span><strong>미확인</strong></div></div>
+        <div class="info-card"><h3>확인 근거</h3><div class="source-label">확인 방법 · 2026.11.20</div><p>매장에 직접 문의해 혼자 이용할 수 있다는 답변을 받았어요.</p><div class="line"></div><p>장소의 상황은 달라질 수 있어요. 확인되지 않은 조건은 방문 전 직접 확인해 주세요.</p></div>
+        <div class="section-title"><span></span><span class="report" style="font-size:12px;font-weight:400">정보가 다른가요? 틀렸어요</span></div></div>
+      <div class="bottom"><div class="button">일정에 담기</div></div></div></section>
+    <section class="frame-wrap"><div class="frame-label">04 <span>하루 일정</span></div><div class="phone">
+      <div class="statusbar"><span>9:41</span><span>● ● ●</span></div><div class="topbar"><div class="left"><span class="back">‹</span><span>하루 일정</span></div><span class="small-link">장소 찾기</span></div>
+      <div class="content"><h2 class="intro">나의 제주 하루</h2><p class="desc">선택한 장소를 확인하고 순서를 바꿔 보세요.</p>
+        <div class="schedule-head"><strong>선택한 장소 2곳</strong><span>순서 변경 · 삭제 가능</span></div>
+        <div class="schedule-item"><span class="number">1</span><div class="grow"><strong>바다 앞 식당</strong><small>확인됨 · 혼자 이용 가능</small></div><span class="move">↑↓</span><span class="remove">삭제</span></div>
+        <div class="schedule-item"><span class="number">2</span><div class="grow"><strong>골목 작은 식당</strong><small>후기에서 추정 · 방문 전 확인</small></div><span class="move">↑↓</span><span class="remove">삭제</span></div>
+        <div class="notice"><strong>일정은 직접 조정할 수 있어요</strong>위아래 버튼으로 순서를 바꾸거나 더 이상 가지 않을 장소를 삭제해 주세요.</div></div>
+      <div class="bottom"><div class="button secondary">장소 더 살펴보기</div></div></div></section>
+    <section class="frame-wrap"><div class="frame-label">05 <span>정보 오류 제보</span></div><div class="phone">
+      <div class="statusbar"><span>9:41</span><span>● ● ●</span></div><div class="topbar"><div class="left"><span class="back">‹</span><span>제주 장소</span></div><span class="small-link">내 일정 2</span></div>
+      <div class="content"><h2 class="intro" style="font-size:20px">마음에 드는 장소를 찾아보세요</h2><article class="place"><div class="place-head"><div><span class="badge">확인됨</span><h3>바다 앞 식당</h3><div class="meta">식당 · 제주시</div></div></div><p>혼자 이용 가능 · 점심 시간대</p></article></div>
+      <div class="overlay"><div class="sheet"><div class="handle"></div><h2>어떤 정보가 달랐나요?</h2><p>바다 앞 식당의 정보를 알려 주세요.<br>제보가 접수되면 해당 상태를 미확인으로 바꾸고 확인할게요.</p><p>이유는 선택하지 않아도 제보할 수 있어요.</p><div class="reason"><span>혼자 이용할 수 없었어요</span><span class="circle"></span></div><div class="reason"><span>이용 조건이 달라요</span><span class="circle"></span></div><div class="reason"><span>그 밖의 정보가 달라요</span><span class="circle"></span></div><div class="buttons"><div class="button secondary">취소</div><div class="button">제보하기</div></div></div></div></div></section>
+  </div>
+</main>
+</body>
+</html>
