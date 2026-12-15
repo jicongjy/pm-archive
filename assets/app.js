@@ -917,7 +917,7 @@
     b.classList.add("done");
     setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 450);
   }
-  function load(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }); }
+  function load(url) { return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }); }
 
   Promise.all([load("data/works.json"), load("data/links.json"), load("data/lessons.json"), load("data/notes.json"), load("data/terms.json")])
     .then(function (a) {
