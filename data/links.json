@@ -1,6 +1,14 @@
 {
   "links": [
     {
+      "id": "l-20261215-98je",
+      "title": "무료 디자인툴",
+      "url": "https://getartcraft.com/",
+      "note": "",
+      "date": "2026-12-15",
+      "week": "week-04"
+    },
+    {
       "id": "l-ref-gemini-pm",
       "title": "모델을 매일 만져 보는 PM을 뽑는다",
       "url": "https://ailetter.ai.kr/ko/insights/gemini-tulsee-doshi-pm-ascendance",
