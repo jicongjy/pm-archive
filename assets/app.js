@@ -37,6 +37,19 @@
   var now = new Date();
   var TODAY = iso(now.getFullYear(), now.getMonth() + 1, now.getDate());
 
+  /* 등록된 마지막 주차 다음부터 현재 주까지 평일 기준으로 이어 붙인다. */
+  function extendWeeks(weeks) {
+    var last = weeks[weeks.length - 1];
+    if (!last) return;
+    var start = addDays(last.end, 3), n = weeks.length;
+    while (start <= TODAY) {
+      var end = addDays(start, 4), ep = parts(end);
+      n += 1;
+      weeks.push({ id: "week-" + pad(n), label: n + "주차", period: start + " ~ " + pad(ep.m) + "-" + pad(ep.d), start: start, end: end });
+      start = addDays(start, 7);
+    }
+  }
+
   /* ---------- data helpers ---------- */
   function weekOf(id) { return data.weeks.filter(function (w) { return w.id === id; })[0] || data.weeks[0]; }
   function workById(id) { return works.filter(function (w) { return w.id === id; })[0]; }
@@ -908,7 +921,7 @@
 
   Promise.all([load("data/works.json"), load("data/links.json"), load("data/lessons.json"), load("data/notes.json"), load("data/terms.json")])
     .then(function (a) {
-      data = a[0]; works = data.works; links = a[1].links; lessons = a[2].lessons; notes = a[3].notes; terms = a[4].terms;
+      data = a[0]; extendWeeks(data.weeks); works = data.works; links = a[1].links; lessons = a[2].lessons; notes = a[3].notes; terms = a[4].terms;
       notesAsc = notes.slice().sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; });
       $("today").textContent = koDay(TODAY);
       buildSide();
