@@ -1,6 +1,14 @@
 {
   "links": [
     {
+      "id": "l-20261216-niyu",
+      "title": "i-boss",
+      "url": "https://www.i-boss.co.kr/",
+      "note": "마케팅커뮤니티",
+      "date": "2026-12-16",
+      "week": "week-04"
+    },
+    {
       "id": "l-20261215-ulz2",
       "title": "getdesign.md",
       "url": "https://getdesign.md/",
