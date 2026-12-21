@@ -1,6 +1,14 @@
 {
   "links": [
     {
+      "id": "l-20261221-vbml",
+      "title": "DMC 리포트",
+      "url": "https://www.dmcreport.co.kr/",
+      "note": "",
+      "date": "2026-12-21",
+      "week": "week-09"
+    },
+    {
       "id": "l-20261221-h2pb",
       "title": "REVU",
       "url": "https://biz.revu.net/article",
