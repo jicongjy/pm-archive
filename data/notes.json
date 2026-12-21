@@ -1,6 +1,28 @@
 {
   "notes": [
     {
+      "id": "n-2026-12-15-lecture",
+      "title": "2026-12-15 강의 노트",
+      "week": "week-2026-12-14",
+      "date": "2026-12-15",
+      "summary": "영상 제작에 Remotion과 Blender, 관련 스킬을 활용하는 방법을 강의에서 들었다.",
+      "one": "영상 제작 시 Remotion과 Blender를 활용하는 방법을 기록했다.",
+      "works": [],
+      "terms": [],
+      "html": "notes/n-2026-12-15-lecture.html",
+      "headings": [
+        "영상 제작 도구와 스킬"
+      ],
+      "parts": [
+        {
+          "t": "영상 제작 도구와 스킬",
+          "n": 115
+        }
+      ],
+      "sections": 1,
+      "mins": 1
+    },
+    {
       "id": "n-w4-day-05-skills-antigravity",
       "title": "2026-11-20 20일차 학습 노트",
       "week": "week-04",
