@@ -1,6 +1,14 @@
 {
   "links": [
     {
+      "id": "l-20261221-h2pb",
+      "title": "REVU",
+      "url": "https://biz.revu.net/article",
+      "note": "마케팅리포트",
+      "date": "2026-12-21",
+      "week": "week-09"
+    },
+    {
       "id": "l-20261218-z973",
       "title": "익명채팅방",
       "url": "https://jangworks-anonymous-chat.minsalisa2826.chatgpt.site/?room=fb1a6d8b76f440888f99490479e780f9",
