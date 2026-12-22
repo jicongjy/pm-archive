@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>혼행 · 구경 화면 방향 세 가지 시안</title>
+<style>
+:root{--canvas:#DEDEDB;--bg:#FFFFFF;--ink:#161616;--text:#232323;--sub:#767676;--pale:#A8A8A6;--line:#E9E9E6;--soft:#F3F3F1;--soft2:#EAEAE7;--on-ink:#FFFFFF}
+[data-theme=dark]{--canvas:#0E0E0E;--bg:#1A1A19;--ink:#F2F2F0;--text:#DCDCDA;--sub:#9B9B98;--pale:#6A6A68;--line:#2D2D2B;--soft:#242423;--soft2:#2D2D2B;--on-ink:#161616}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--text);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul{margin:0}ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.page{max-width:1320px;margin:0 auto;padding:28px 24px 72px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.head h1{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.head p{color:var(--sub);margin-top:4px;max-width:780px}
+.theme{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;position:sticky;top:0;z-index:5;background:var(--canvas);padding:8px 0}
+.tabs button{border:1px solid transparent;background:transparent;border-radius:999px;padding:8px 16px;font-weight:600;color:var(--sub);font-size:14px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.scr[hidden]{display:none}
+.scr>h2{font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.scr>.lead{color:var(--sub);margin:4px 0 14px;max-width:860px}
+.scroll{overflow-x:auto;padding-bottom:6px}
+.frame{background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;min-width:1040px}
+.top{display:flex;align-items:center;gap:28px;padding:14px 28px;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.03em;color:var(--ink)}
+.menu{display:flex;gap:4px}.menu a{padding:6px 14px;border-radius:999px;color:var(--sub);font-weight:600;font-size:14px}.menu a.on{background:var(--soft);color:var(--ink)}
+.top .sp{flex:1}
+.body{padding:24px 28px 30px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);border-radius:999px;padding:8px 18px;font-weight:600;font-size:14px;white-space:nowrap}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:5px 12px;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600;color:var(--text)}
+button.chip{cursor:pointer}button.chip.on{background:var(--soft);border-color:var(--ink);color:var(--ink)}
+.img{background:var(--soft);border-radius:14px;display:grid;place-items:center;color:var(--pale);font-size:13px;position:relative;overflow:hidden}
+.img::before,.img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .5px),var(--line) 50%,transparent calc(50% + .5px))}
+.img::after{background:linear-gradient(to top left,transparent calc(50% - .5px),var(--line) 50%,transparent calc(50% + .5px))}
+.img span{position:relative;z-index:1;background:var(--soft);padding:0 8px}
+.n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--on-ink);font:700 11px/1 inherit;font-style:normal;margin-right:6px;vertical-align:1px;flex:none}
+.sub{color:var(--sub)}.small{font-size:13px}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--text);white-space:nowrap}
+.st b{font-size:12px;color:var(--ink)}.st.need,.st.need b{color:var(--sub)}
+.slot{border:1px dashed var(--pale);border-radius:12px;padding:10px 14px;color:var(--sub);font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.person{width:44px;height:44px;border-radius:50%;background:var(--soft2);flex:none}
+.map{border:1px solid var(--line);border-radius:16px;background:var(--soft);position:relative;overflow:hidden}
+.map svg{display:block;width:100%;height:100%}
+table.spec{width:100%;border-collapse:collapse;margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px}
+table.spec th,table.spec td{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.spec th{background:var(--soft);font-size:12px;color:var(--sub)}
+table.spec td:first-child{width:46px}table.spec td:nth-child(2){width:200px;font-weight:700;color:var(--ink)}
+table.spec tr:last-child td{border-bottom:0}
+
+/* A */
+.a{display:grid;grid-template-columns:1fr 300px;gap:26px}
+.guide{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:18px}
+.scene{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:16px}
+.scene .img{min-height:280px;border-radius:16px}
+.scene h3{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.scene .col{display:grid;gap:10px;align-content:start}
+.quote{border-left:3px solid var(--ink);padding:2px 0 2px 12px;color:var(--sub);font-size:14px}
+.shop{border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px}
+.shop b{display:block;color:var(--ink);font-size:12px;margin-bottom:2px}
+.rail .box{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.rail h4{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.next{display:flex;align-items:center;gap:10px;padding:6px 0}
+.next .person{width:32px;height:32px}
+/* B */
+.b-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.b{display:grid;grid-template-columns:250px 1fr 310px;gap:14px;min-height:560px}
+.dn{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.dn.on{border-color:var(--ink);background:var(--soft)}
+.dn h4{font-size:15px;font-weight:700;color:var(--ink)}
+.pnl{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px;align-content:start}
+.pnl h3{font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.pin text{font:600 11px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;fill:var(--text)}
+/* C */
+.hero{text-align:center;padding:12px 0 22px}
+.hero h2{font-size:28px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0 26px}
+.tile{border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;background:var(--bg);display:grid;gap:6px;min-height:118px;align-content:space-between}
+.tile[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.tile h3{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.sec{margin-bottom:24px}
+.sec>h3{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:10px;letter-spacing:-.02em}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rc{border:1px solid var(--line);border-radius:18px;display:grid;grid-template-columns:150px 1fr;gap:14px;padding:12px}
+.rc .img{min-height:130px}
+.chain{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chain .node{border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:600;color:var(--ink)}
+.chain .node.k{border-color:var(--ink)}
+.chain .arr{color:var(--sub);font-size:12px;text-align:center}
+.empty{border:1px dashed var(--pale);border-radius:16px;padding:22px;color:var(--sub);text-align:center}
+.empty b{display:block;color:var(--ink);margin-bottom:2px}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="head">
+  <div>
+    <h1>혼행 · 구경 화면 방향 세 가지 시안</h1>
+    <p>같은 공주 자료로 구경의 중심 원리만 다르게 그린 스케치예요. 사람, 인터뷰 문장, 가게의 안내, 핀 위치와 숫자는 화면 구성을 보이기 위한 예시이고, 영업시간은 한국관광공사 조회값이에요. 확인하지 못한 것은 "확인 필요"로 둬요.</p>
+  </div>
+  <button class="theme" id="theme" type="button">어두운 화면으로 보기</button>
+</header>
+<nav class="tabs" id="tabs" aria-label="방향 선택">
+  <button type="button" data-t="a" aria-selected="true">A 사람이 안내하는 구경</button>
+  <button type="button" data-t="b" aria-selected="false">B 지도 위에서 걷는 구경</button>
+  <button type="button" data-t="c" aria-selected="false">C 오늘 혼자 어떤 하루</button>
+</nav>
+
+<!-- ================= A ================= -->
+<section class="scr" id="s-a">
+  <h2>A 사람이 안내하는 구경</h2>
+  <p class="lead">장소가 아니라 그곳을 아는 사람이 하루를 안내해요. 장면을 세로로 넘기며 사연을 읽고, 가게가 직접 쓴 "혼자 오는 분께" 한 줄이 혼자 오는 사람의 걱정에 답해요.</p>
+  <div class="scroll"><div class="frame">
+    <div class="top"><span class="logo">혼행</span><nav class="menu"><a class="on">구경</a><a>검색</a><a>내 여행</a></nav><span class="sp"></span><button class="btn line sm" type="button">로그인</button></div>
+    <div class="body"><div class="a">
+      <div>
+        <div class="guide"><span class="person"></span><div style="flex:1"><div class="small sub"><i class="n">1</i>이 하루를 안내하는 사람</div><b style="color:var(--ink)">○○ · 공주에서 ○○을 하는 사람</b> <span class="sub small">(인터뷰 예정)</span></div><button class="btn line sm" type="button">다른 사람의 하루</button></div>
+
+        <article class="scene">
+          <div class="img"><span>대표 장면</span></div>
+          <div class="col">
+            <div class="small sub">첫 번째 장면 · 식당</div>
+            <h3>북경탕수육</h3>
+            <p class="small sub">대표 메뉴 치즈탕수육 · 포장 가능</p>
+            <div class="quote"><i class="n">2</i>“(안내하는 사람의 한 문장)”</div>
+            <div class="shop"><b><i class="n">3</i>가게가 직접 쓴 "혼자 오는 분께"</b><span class="sub">아직 가게의 안내가 없어요 · 가게 운영자이신가요?</span></div>
+            <div style="display:grid;gap:3px"><span class="st part"><b>◐</b>영업 평일 08:30~15:00 · 월·목 휴무 <span class="sub">(다른 자료와 달라요)</span></span><span class="st need"><b>○</b>혼자 식사(1인분 주문) 확인 필요</span></div>
+            <div class="row"><span class="sub small">한국관광공사, 수정일 2026-09-02</span><button class="btn line sm" type="button">담기</button></div>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="img"><span>대표 장면</span></div>
+          <div class="col">
+            <div class="small sub">두 번째 장면 · 빵집</div>
+            <h3>베이커리 밤마을</h3>
+            <p class="small sub">대표 메뉴 밤마을 파이 · 포장 가능</p>
+            <div class="quote">“(안내하는 사람의 한 문장)”</div>
+            <div class="shop"><b>가게가 직접 쓴 "혼자 오는 분께"</b>“(가게가 직접 쓴 문장 · 혼자 앉는 자리, 한가한 시간 등)” <span class="sub">· 직접 확인, 확인일 ○○</span></div>
+            <div style="display:grid;gap:3px"><span class="st ok"><b>●</b>영업 09:00~21:00 · 연중무휴</span><span class="st part"><b>◐</b>혼자 식사 일부 확인 (가게 안내)</span></div>
+            <div class="row"><span class="sub small">한국관광공사, 수정일 2026-09-02</span><button class="btn line sm" type="button">담기</button></div>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="img"><span>대표 장면</span></div>
+          <div class="col">
+            <div class="small sub">세 번째 장면 · 관광지</div>
+            <h3>공산성</h3>
+            <div class="quote">“(안내하는 사람의 한 문장)”</div>
+            <div style="display:grid;gap:3px"><span class="st ok"><b>●</b>동절기 09:00~17:00 · 입장 마감 종료 30분 전</span><span class="sub small">휴무 1월 1일, 설·추석 당일 · 한국관광공사</span></div>
+            <div class="row"><span class="sub small">알려진 곳 → 덜 알려진 곳으로 이어져요</span><button class="btn line sm" type="button">담기</button></div>
+          </div>
+        </article>
+        <div class="row" style="border:1px solid var(--ink);border-radius:18px;padding:14px 18px"><span><i class="n">4</i><b style="color:var(--ink)">이 하루를 코스로 담기</b> <span class="sub small">· 장소 8곳 · 1박 2일</span></span><button class="btn" type="button">담기</button></div>
+      </div>
+      <aside class="rail">
+        <div class="box"><h4>이 하루의 지도</h4><div class="map" style="height:170px"><svg viewBox="0 0 280 170" preserveAspectRatio="xMidYMid slice"><g stroke="var(--line)"><path d="M0 56H280M0 112H280M70 0V170M140 0V170M210 0V170"/></g><path d="M40 40 L100 80 L90 120 L170 110 L230 60" fill="none" stroke="var(--ink)" stroke-dasharray="4 4"/><g fill="var(--ink)"><circle cx="40" cy="40" r="7"/><circle cx="100" cy="80" r="7"/><circle cx="90" cy="120" r="7"/><circle cx="170" cy="110" r="7"/><circle cx="230" cy="60" r="7"/></g></svg></div></div>
+        <div class="box"><h4><i class="n">5</i>지역에 남는 소비</h4><p class="small sub">이 하루의 가게 중 공주사랑상품권(공주페이) 가맹점인 곳은 확인 필요예요.</p></div>
+        <div class="box"><h4>다른 사람의 하루</h4>
+          <div class="next"><span class="person"></span><span class="small">○○ · 책방과 골목 (조사 중)</span></div>
+          <div class="next"><span class="person"></span><span class="small">○○ · 시장과 먹거리 (조사 중)</span></div>
+        </div>
+      </aside>
+    </div></div>
+  </div></div>
+  <table class="spec">
+    <thead><tr><th>번호</th><th>요소</th><th>규칙</th></tr></thead>
+    <tbody>
+      <tr><td><i class="n">1</i></td><td>안내하는 사람</td><td>지역에서 일하거나 사는 사람이 한 명 나와 하루를 안내한다. 사람마다 다른 코스가 된다. 이름과 소개는 본인이 확인한 내용만 쓴다</td></tr>
+      <tr><td><i class="n">2</i></td><td>한 문장</td><td>안내하는 사람의 인터뷰에서 따온 문장 하나. 지어내지 않는다. 사진과 함께 장면의 분위기를 만든다</td></tr>
+      <tr><td><i class="n">3</i></td><td>"혼자 오는 분께"</td><td><b>가게가 직접</b> 쓰는 한 줄. 1인분 주문, 앉는 자리, 한가한 시간 같은 것. 가게가 쓴 것은 정책표의 "직접 확인" 등급이 된다. 비어 있으면 비어 있다고 보인다</td></tr>
+      <tr><td><i class="n">4</i></td><td>하루를 코스로 담기</td><td>장면을 하나씩 담거나 하루 전체를 코스로 담는다. 담으면 내 여행의 담은 것 칸으로 간다</td></tr>
+      <tr><td><i class="n">5</i></td><td>지역에 남는 소비</td><td>공공데이터의 공주사랑상품권 가맹점 정보로 표시한다. 가맹 여부를 확인하지 못한 곳은 "확인 필요"</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= B ================= -->
+<section class="scr" id="s-b" hidden>
+  <h2>B 지도 위에서 걷는 구경</h2>
+  <p class="lead">공주 지도 위의 동네를 돌아다니며 발견해요. 핀 모양이 혼자 단서의 상태(●◐○)를 말하고, 알려진 곳에서 걸어서 이어지는 덜 알려진 곳이 옆에 나와요. 핀 위치는 배치 예시예요.</p>
+  <div class="scroll"><div class="frame">
+    <div class="top"><span class="logo">혼행</span><nav class="menu"><a class="on">구경</a><a>검색</a><a>내 여행</a></nav><span class="sp"></span><button class="btn line sm" type="button">로그인</button></div>
+    <div class="body">
+      <div class="b-bar"><b style="color:var(--ink)"><i class="n">1</i>지도에서 보기</b>
+        <button class="chip" type="button" id="onlyok">확인된 곳만</button>
+        <button class="chip" type="button" disabled style="opacity:.45">공주페이 가맹점만 · 확인 중</button>
+        <span class="sub small" style="margin-left:auto">● 확인됨 ◐ 일부 확인 ○ 확인 필요</span></div>
+      <div class="b">
+        <div>
+          <div class="dn on"><h4><i class="n">2</i>제민천 골목</h4><p class="small sub">장소 4곳 · ● 0 ◐ 1 ○ 3</p></div>
+          <div class="dn"><h4>산성시장·공산성 일대</h4><p class="small sub">장소 5곳 · ● 2 ◐ 2 ○ 1</p></div>
+          <div class="dn"><h4>무령왕릉·왕릉원 일대</h4><p class="small sub">장소 1곳 · ● 1</p></div>
+          <p class="small sub" style="margin-top:8px">동네별로 혼자 단서가 얼마나 확인됐는지 그대로 보여요.</p>
+        </div>
+        <div class="map" id="map" style="min-height:520px">
+          <svg viewBox="0 0 700 520" preserveAspectRatio="xMidYMid meet" aria-label="공주 지도 스케치">
+            <g stroke="var(--line)"><path d="M0 130H700M0 260H700M0 390H700M140 0V520M280 0V520M420 0V520M560 0V520"/></g>
+            <ellipse cx="190" cy="170" rx="130" ry="90" fill="none" stroke="var(--pale)" stroke-dasharray="6 6"/><text x="190" y="64" text-anchor="middle" style="font:700 12px sans-serif;fill:var(--sub)">제민천 골목</text>
+            <ellipse cx="470" cy="260" rx="150" ry="100" fill="none" stroke="var(--pale)" stroke-dasharray="6 6"/><text x="470" y="150" text-anchor="middle" style="font:700 12px sans-serif;fill:var(--sub)">산성시장·공산성 일대</text>
+            <ellipse cx="560" cy="440" rx="90" ry="50" fill="none" stroke="var(--pale)" stroke-dasharray="6 6"/><text x="560" y="500" text-anchor="middle" style="font:700 12px sans-serif;fill:var(--sub)">무령왕릉·왕릉원 일대</text>
+            <path d="M130 140 L200 190 L250 150" fill="none" stroke="var(--pale)" stroke-dasharray="4 4"/>
+            <!-- pins -->
+            <g class="pin" data-s="need"><circle cx="130" cy="140" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="146" y="144">책방 잇다</text></g>
+            <g class="pin" data-s="need"><circle cx="200" cy="190" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="216" y="194">단편선</text></g>
+            <g class="pin" data-s="need"><circle cx="160" cy="215" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="176" y="219">부자떡집</text></g>
+            <g class="pin" data-s="part"><circle cx="250" cy="150" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M239 150 A11 11 0 0 1 261 150 Z" fill="var(--ink)"/><text x="266" y="154">제민천</text></g>
+            <g class="pin" data-s="ok"><circle cx="440" cy="230" r="11" fill="var(--ink)"/><text x="456" y="234">공산성</text></g>
+            <g class="pin" data-s="part"><circle cx="520" cy="290" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M509 290 A11 11 0 0 1 531 290 Z" fill="var(--ink)"/><text x="536" y="294">공주산성시장</text></g>
+            <g class="pin" data-s="need"><circle cx="400" cy="300" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="416" y="304">광장순대</text></g>
+            <g class="pin" data-s="part"><circle cx="500" cy="220" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M489 220 A11 11 0 0 1 511 220 Z" fill="var(--ink)"/><text x="516" y="224">북경탕수육</text></g>
+            <g class="pin" data-s="ok"><circle cx="560" cy="330" r="11" fill="var(--ink)"/><text x="576" y="334">베이커리 밤마을</text></g>
+            <g class="pin" data-s="ok"><circle cx="560" cy="440" r="11" fill="var(--ink)"/><text x="576" y="444">무령왕릉과 왕릉원</text></g>
+          </svg>
+        </div>
+        <aside class="pnl">
+          <div class="small sub"><i class="n">3</i>골라 본 장소</div>
+          <h3>공산성</h3>
+          <span class="st ok"><b>●</b>동절기 09:00~17:00 · 휴무 1월 1일, 설·추석 당일</span>
+          <span class="sub small">한국관광공사 · 알려진 곳</span>
+          <div class="slot"><i class="n">4</i><b style="color:var(--ink)">여기서 이어지는 덜 알려진 곳</b><br>제민천 골목 · 도보 약 ○분 (확인 필요)<br>공주산성시장 · 도보 약 ○분 (확인 필요)</div>
+          <div class="slot"><i class="n">5</i>동네 스탬프 · 이 동네 0 / 5곳 <span class="sub">(방문 기록은 3층)</span></div>
+          <div class="row"><button class="btn line sm" type="button">담기</button><button class="btn sm" type="button">이 동네 코스 보기</button></div>
+        </aside>
+      </div>
+    </div>
+  </div></div>
+  <table class="spec">
+    <thead><tr><th>번호</th><th>요소</th><th>규칙</th></tr></thead>
+    <tbody>
+      <tr><td><i class="n">1</i></td><td>지도에서 보기</td><td>"확인된 곳만"을 켜면 ○ 핀이 사라진다(눌러 볼 수 있다). 핀 모양은 색이 아니라 ●◐○로 구분한다. 모든 단서를 한 모양으로 합치지 않고 고른 단서의 상태를 보인다</td></tr>
+      <tr><td><i class="n">2</i></td><td>동네</td><td>탐색 단위는 코스가 아니라 걸어서 다니는 동네다. 동네마다 확인 현황을 숫자로 보인다. 비어 있어도 숨기지 않는다</td></tr>
+      <tr><td><i class="n">3</i></td><td>골라 본 장소</td><td>핀을 누르면 옆 패널에 장소 요약과 출처가 뜬다. 담기와 이 동네 코스 보기로 이어진다</td></tr>
+      <tr><td><i class="n">4</i></td><td>이어지는 덜 알려진 곳</td><td>알려진 곳에서 걸어서 이어지는 곳을 보인다. 도보 시간은 지도 서비스의 걷기 경로로 구하고, 못 구하면 "확인 필요"</td></tr>
+      <tr><td><i class="n">5</i></td><td>동네 스탬프</td><td>가게와 방문 인증 방식이 필요한 3층 기능이라 자리만 잡아 둔다</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= C ================= -->
+<section class="scr" id="s-c" hidden>
+  <h2>C 오늘 혼자 어떤 하루</h2>
+  <p class="lead">장소가 아니라 혼자 보내고 싶은 하루의 모양으로 고르는 입구예요. 혼자 적합도가 구경의 입구 자체가 되고, 혼자 오는 분께 안내를 남긴 가게가 따로 모여요.</p>
+  <div class="scroll"><div class="frame">
+    <div class="top"><span class="logo">혼행</span><nav class="menu"><a class="on">구경</a><a>검색</a><a>내 여행</a></nav><span class="sp"></span><button class="btn line sm" type="button">로그인</button></div>
+    <div class="body">
+      <div class="hero"><h2><i class="n" style="width:22px;height:22px;font-size:12px">1</i>공주에서 혼자 어떤 하루를 보내고 싶어요?</h2></div>
+      <div class="tiles" id="tiles">
+        <button class="tile" type="button" aria-pressed="false" data-h="혼자 밥 먹기 편한 곳 중심"><h3>혼자 밥 먹기 편한 곳 중심</h3><span class="small sub">식당 4곳 중 혼자 식사 확인 0곳</span></button>
+        <button class="tile" type="button" aria-pressed="false" data-h="책방·소품샵을 천천히"><h3>책방·소품샵을 천천히</h3><span class="small sub">코스 정리 중</span></button>
+        <button class="tile" type="button" aria-pressed="true" data-h="역사 따라 걷기"><h3>역사 따라 걷기</h3><span class="small sub">공산성 · 무령왕릉</span></button>
+        <button class="tile" type="button" aria-pressed="false" data-h="시장과 먹거리"><h3>시장과 먹거리</h3><span class="small sub">공주산성시장 · 먹놀코스</span></button>
+        <button class="tile" type="button" aria-pressed="false" data-h="일찍 끝나는 반나절"><h3>일찍 끝나는 반나절</h3><span class="small sub">마지막 장소가 닫는 시각 기준</span></button>
+      </div>
+
+      <div class="sec"><h3><i class="n">2</i><span id="rh">역사 따라 걷기</span>에 맞는 코스와 장소</h3>
+        <div class="res">
+          <div class="rc"><div class="img"><span>대표 장면</span></div><div style="display:grid;gap:6px;align-content:start"><b style="color:var(--ink);font-size:16px">공산성·무령왕릉 역사 걷기 <span class="sub small">(가제)</span></b><span class="small sub">당일 · 장소 후보 정리 중</span><span class="st part"><b>◐</b>돌아오는 교통 일부 확인</span><span class="st need"><b>○</b>혼자 식사 확인 필요</span><div class="row" style="margin-top:4px"><span class="chip">혜택 1종</span><button class="btn line sm" type="button">담기</button></div></div></div>
+          <div class="rc"><div class="img"><span>대표 장면</span></div><div style="display:grid;gap:6px;align-content:start"><b style="color:var(--ink);font-size:16px">공산성</b><span class="small sub">장소 · 동절기 09:00~17:00</span><span class="st ok"><b>●</b>영업·휴무 확인됨</span><span class="sub small">한국관광공사 · 알려진 곳</span><div class="row" style="margin-top:4px"><span></span><button class="btn line sm" type="button">담기</button></div></div></div>
+        </div>
+      </div>
+
+      <div class="sec"><h3><i class="n">3</i>혼자 오는 분께 안내를 남긴 가게</h3>
+        <div class="empty"><b>아직 안내를 남긴 가게가 없어요</b>가게가 직접 쓴 "혼자 오는 분께" 한 줄이 생기면 여기 모여요 · 가게 운영자이신가요? <button class="btn line sm" type="button" style="margin-left:6px">안내 남기기</button></div>
+      </div>
+
+      <div class="sec"><h3><i class="n">4</i>알려진 곳에서 이어지는 곳</h3>
+        <div class="chain"><span class="node k">공산성</span><span class="arr">도보 ○분<br>확인 필요</span><span class="node">공주산성시장</span><span class="arr">도보 ○분<br>확인 필요</span><span class="node">베이커리 밤마을</span><span class="small sub">알려진 곳에서 덜 알려진 곳으로</span></div>
+      </div>
+    </div>
+  </div></div>
+  <table class="spec">
+    <thead><tr><th>번호</th><th>요소</th><th>규칙</th></tr></thead>
+    <tbody>
+      <tr><td><i class="n">1</i></td><td>상황 입구</td><td>"혼자 어떤 하루"를 묻는 입구 타일 다섯 개 안팎. 타일을 누르면 아래 결과가 그 상황에 맞게 바뀐다(이 스케치에서는 소제목만 바뀐다). 타일 문구는 혼자 단서의 사실에 근거해야 하고 근거 없는 분위기 말은 쓰지 않는다. 타일 밑에는 확인된 현황을 그대로 쓴다</td></tr>
+      <tr><td><i class="n">2</i></td><td>결과</td><td>상황에 맞는 코스와 장소가 함께 나온다. 장소 단위 구경은 첫 버전에 없다는 결정과 달라지므로, 장소를 보일지는 결정이 필요하다</td></tr>
+      <tr><td><i class="n">3</i></td><td>안내를 남긴 가게</td><td>가게가 직접 쓴 "혼자 오는 분께" 한 줄이 있는 가게 모음. 처음에는 비어 있고, 비어 있음이 그대로 보인다. 가게 운영자가 안내를 남기는 입구가 함께 있다</td></tr>
+      <tr><td><i class="n">4</i></td><td>이어지는 곳</td><td>알려진 곳에서 덜 알려진 곳으로 걸어서 이어지는 줄. 도보 시간을 못 구하면 "확인 필요"</td></tr>
+    </tbody>
+  </table>
+</section>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement,tb=document.getElementById('theme');
+  tb.addEventListener('click',function(){
+    var d=root.getAttribute('data-theme')==='dark';
+    root.setAttribute('data-theme',d?'light':'dark');
+    tb.textContent=d?'어두운 화면으로 보기':'밝은 화면으로 보기';
+  });
+  var tabs=document.querySelectorAll('#tabs button');
+  function show(t){
+    tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t?'true':'false')});
+    document.querySelectorAll('.scr').forEach(function(s){s.hidden=s.id!=='s-'+t});
+    if(history.replaceState)history.replaceState(null,'','#'+t);
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t)})});
+  var h=location.hash.replace('#','');
+  if(h&&document.getElementById('s-'+h))show(h);
+
+  var ok=document.getElementById('onlyok');
+  ok.addEventListener('click',function(){
+    var on=ok.classList.toggle('on');
+    document.querySelectorAll('#map .pin').forEach(function(p){
+      p.style.display=(on&&p.dataset.s==='need')?'none':'';
+    });
+  });
+
+  var tiles=document.querySelectorAll('#tiles .tile'),rh=document.getElementById('rh');
+  tiles.forEach(function(t){
+    t.addEventListener('click',function(){
+      tiles.forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false')});
+      rh.textContent=t.dataset.h;
+    });
+  });
+})();
+</script>
+</body>
+</html>

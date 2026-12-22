@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>혼행, 1층 핵심 화면 와이어프레임</title>
+<style>
+:root{--canvas:#DEDEDB;--bg:#FFFFFF;--ink:#161616;--text:#232323;--sub:#767676;--pale:#A8A8A6;--line:#E9E9E6;--soft:#F3F3F1;--soft2:#EAEAE7;--dim:rgba(22,22,22,.42);--on-ink:#FFFFFF}
+[data-theme=dark]{--canvas:#0E0E0E;--bg:#1A1A19;--ink:#F2F2F0;--text:#DCDCDA;--sub:#9B9B98;--pale:#6A6A68;--line:#2D2D2B;--soft:#242423;--soft2:#2D2D2B;--dim:rgba(0,0,0,.62);--on-ink:#161616}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--text);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* 바깥 틀 */
+.page{max-width:1320px;margin:0 auto;padding:28px 24px 72px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.head h1{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.head p{color:var(--sub);margin-top:4px;max-width:760px}
+.theme{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;position:sticky;top:0;z-index:5;background:var(--canvas);padding:8px 0}
+.tabs button{border:1px solid transparent;background:transparent;border-radius:999px;padding:8px 16px;font-weight:600;color:var(--sub);font-size:14px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.scr[hidden]{display:none}
+.scr>h2{font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.scr>.lead{color:var(--sub);margin:4px 0 14px}
+.links{display:inline-flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.links span{font-size:12px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 10px;color:var(--sub)}
+
+/* 화면 틀 */
+.scroll{overflow-x:auto;padding-bottom:6px}
+.frame{background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;min-width:1040px;color:var(--text)}
+.top{display:flex;align-items:center;gap:28px;padding:14px 28px;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.03em;color:var(--ink)}
+.menu{display:flex;gap:4px}
+.menu a{padding:6px 14px;border-radius:999px;color:var(--sub);font-weight:600;font-size:14px}
+.menu a.on{background:var(--soft);color:var(--ink)}
+.top .sp{flex:1}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub)}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--soft2);display:inline-block}
+.body{padding:26px 28px 30px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);border-radius:999px;padding:8px 18px;font-weight:600;font-size:14px;white-space:nowrap}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:5px 12px;font-size:13px}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600;color:var(--text)}
+button.chip{cursor:pointer}
+button.chip.on{background:var(--soft);border-color:var(--ink);color:var(--ink)}
+.img{background:var(--soft);border-radius:14px;display:grid;place-items:center;color:var(--pale);font-size:13px;position:relative;overflow:hidden}
+.img::before,.img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .5px),var(--line) 50%,transparent calc(50% + .5px))}
+.img::after{background:linear-gradient(to top left,transparent calc(50% - .5px),var(--line) 50%,transparent calc(50% + .5px))}
+.img span{position:relative;z-index:1;background:var(--soft);padding:0 8px}
+.n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:var(--ink);color:var(--on-ink);font:700 11px/1 inherit;font-style:normal;margin-right:6px;vertical-align:1px;flex:none}
+.sub{color:var(--sub)}
+.small{font-size:13px}
+
+/* 단서 상태: 색이 아니라 모양으로 구분 */
+.st{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--text);white-space:nowrap}
+.st b{font-size:12px;color:var(--ink)}
+.st.need{color:var(--sub)}
+.st.need b{color:var(--sub)}
+
+/* 구경 */
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line);border-radius:16px;margin:16px 0 20px}
+.bar .lab{font-weight:700;color:var(--ink);margin-right:4px}
+.bar select{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;margin-left:auto}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
+.cc .img{height:190px;border-radius:0}
+.cb{padding:16px 18px 18px;display:grid;gap:10px}
+.cb h3{font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.cb h3 small{color:var(--sub);font-weight:500;font-size:12px}
+.clues{display:grid;gap:3px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.empty{display:none;border:1px dashed var(--pale);border-radius:16px;padding:34px;text-align:center;color:var(--sub)}
+.empty strong{display:block;color:var(--ink);margin-bottom:4px}
+
+
+/* 구경 개편 */
+.hero{text-align:center;padding:6px 0 4px}
+.hero h3{font-size:26px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:16px 0 22px}
+.tile{border:1px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;background:var(--bg);display:grid;gap:6px;min-height:92px;align-content:space-between;cursor:pointer}
+.tile b{font-size:15px;color:var(--ink);letter-spacing:-.02em}
+.tile[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.vbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
+.seg button{border:0;background:transparent;border-radius:999px;padding:7px 16px;font-weight:600;color:var(--sub);font-size:14px;cursor:pointer}
+.seg button[aria-selected=true]{background:var(--soft);color:var(--ink)}
+.bar2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;padding:8px 14px;border:1px solid var(--line);border-radius:999px}
+.bar2 .lab{font-weight:700;color:var(--ink);margin-right:4px}
+.bar2 select{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;margin-left:auto}
+.bar2.off{opacity:.4;pointer-events:none}
+.guide{display:flex;align-items:center;gap:8px}
+.av{width:26px;height:26px;border-radius:50%;background:var(--soft2);flex:none}
+.loc{border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:13px;color:var(--sub)}
+.loc b{color:var(--ink)}
+.mapgrid{display:grid;grid-template-columns:230px 1fr 290px;gap:14px;min-height:480px}
+.mapgrid .dn{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.mapgrid .dn.on{border-color:var(--ink);background:var(--soft)}
+.mapgrid .dn h4{font-size:15px;font-weight:700;color:var(--ink)}
+.mp{border:1px solid var(--line);border-radius:16px;background:var(--soft);overflow:hidden}
+.mp svg{display:block;width:100%;height:100%}
+.mp .pin text{font:600 11px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;fill:var(--text)}
+.pnl .st{white-space:normal}
+.seg button[aria-selected=true]{box-shadow:inset 0 0 0 1px var(--ink)}
+.pnl{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px;align-content:start}
+.slot{border:1px dashed var(--pale);border-radius:12px;padding:10px 14px;color:var(--sub);font-size:13px}
+.sec2{margin-top:26px}
+.sec2>h3{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:10px;letter-spacing:-.02em}
+.emptyline{border:1px dashed var(--pale);border-radius:16px;padding:20px;color:var(--sub);text-align:center}
+.emptyline b{display:block;color:var(--ink);margin-bottom:2px}
+.chain{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chain .node{border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:600;color:var(--ink)}
+.chain .node.k{border-color:var(--ink)}
+.chain .arr{color:var(--sub);font-size:12px;text-align:center}
+
+
+/* 장면 피드 */
+.masonry{column-count:4;column-gap:14px}
+.sc{display:block;width:100%;break-inside:avoid;margin:0 0 14px;border:1px solid var(--line);border-radius:18px;background:var(--bg);padding:8px 8px 12px;text-align:left;cursor:pointer;display:grid;gap:6px}
+.sc[aria-pressed=true]{border-color:var(--ink)}
+.sc b{font-size:15px;color:var(--ink);padding:0 4px;letter-spacing:-.02em}
+.sc .st{padding:0 4px}
+.im{background:var(--soft);border-radius:12px;display:grid;place-items:center;color:var(--pale);font-size:12px;position:relative;overflow:hidden}
+.sc .im{height:var(--ht)}
+.im.big{min-height:230px;width:100%}
+.selbox{border:1px solid var(--ink);border-radius:20px;padding:16px 18px;margin-bottom:18px}
+.selbox[hidden]{display:none}
+.selhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.selhead .x{border:0;background:transparent;font-size:22px;color:var(--sub);cursor:pointer}
+.selmain{display:grid;grid-template-columns:300px 1fr;gap:20px}
+.rel{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.relrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.relchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.sc[hidden]{display:none}
+
+
+/* 두 갈래 */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.mode{border:1px solid var(--line);border-radius:18px;padding:14px 18px;text-align:left;background:var(--bg);display:grid;gap:4px;cursor:pointer}
+.mode b{font-size:17px;color:var(--ink);letter-spacing:-.02em}
+.mode[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.plan{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:start}
+.pf{display:grid;gap:16px}
+.fld{display:grid;gap:6px}
+.fl{font-weight:700;color:var(--ink)}
+.srch{border:1px solid var(--line);border-radius:999px;padding:9px 16px}
+.pstat{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:3px}
+.pstat b{color:var(--ink)}
+.pnl{position:static}
+
+
+/* 하루 캔버스 */
+.ask{display:flex;gap:10px;align-items:center;margin:2px 0 14px}
+.askin{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 18px;color:var(--sub);background:var(--bg);font-size:14px}
+.stk{display:grid;gap:12px;margin-top:14px}
+.stbox{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:8px;background:var(--bg);text-align:left}
+.stbox.main{border-color:var(--ink)}
+.stbox h4{font-size:15px;font-weight:700;color:var(--ink)}
+.tag2{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--sub);font-weight:500;margin-left:6px}
+.askrow{display:flex;gap:8px;align-items:center}
+.parsed{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft)}
+.parsed[hidden]{display:none}
+.stgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.btnbox{cursor:pointer}
+.meter{font-size:14px;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:5px 14px}
+.meter b{color:var(--ink)}
+.aibar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.prop{border:1px solid var(--ink);border-radius:16px;padding:12px 16px;margin-bottom:12px;display:grid;gap:8px}
+.prop[hidden]{display:none}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.diff>div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}
+.wb3{display:grid;grid-template-columns:260px 1fr 400px;gap:14px;min-height:560px}
+.slotc{display:grid;grid-template-columns:48px 1fr auto;gap:8px;align-items:center;border-radius:12px;padding:8px 10px;font-size:13px}
+.slotc time{font-size:12px;color:var(--sub)}
+.slotc.fx{border:2px solid var(--ink)}
+.slotc.fx .mk{font-size:12px;font-weight:700;color:var(--ink)}
+.slotc.op{border:1px dashed var(--ink)}
+.slotc.gap{border:1px dashed var(--pale);background:var(--soft)}
+.slotc.fx b{color:var(--ink)}
+.chk{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:14px}
+.chk>h3{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.chkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.chkgrid>div{display:grid;gap:4px;font-size:13px}
+.chkgrid>div>b{color:var(--ink)}
+.chkgrid .st{white-space:normal}
+.cand{border:1px solid var(--ink);border-radius:16px;padding:14px 16px;margin-top:14px}
+.cand[hidden]{display:none}
+.cl{display:grid;gap:8px;margin-top:8px}
+.cr{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px}
+.cr b{color:var(--ink);font-size:14px}
+
+/* 코스 상세 */
+.crumb{color:var(--sub);font-size:13px;margin-bottom:8px}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.dh h2{font-size:26px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+.acts{display:flex;gap:8px;align-items:center}
+.sum{border:1px solid var(--ink);border-radius:18px;padding:18px 20px;margin:18px 0 22px}
+.sum>h3{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:12px}
+.sum .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sum .col{border-left:1px solid var(--line);padding-left:16px}
+.sum .col:first-child{border:0;padding-left:0}
+.sum .col p{font-size:13px;color:var(--sub);margin-top:4px}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
+.day{font-weight:700;color:var(--ink);margin:2px 0 8px}
+.pl{display:grid;grid-template-columns:30px 1fr 1.15fr;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;align-items:start;margin-bottom:6px}
+.pl .no{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:13px;font-weight:700}
+.pl h4{font-size:15px;font-weight:700;color:var(--ink)}
+.pl .t{font-size:12px;color:var(--sub)}
+.pl .f{display:grid;gap:3px;font-size:13px}
+.pl .f p{color:var(--sub);font-size:12px}
+.mv{margin:0 0 6px 14px;padding-left:16px;border-left:2px dotted var(--pale);font-size:12px;color:var(--sub)}
+.warn{font-size:12px;background:var(--soft);border-radius:8px;padding:4px 8px;margin-top:4px;display:inline-block}
+.map{border:1px solid var(--line);border-radius:16px;background:var(--soft);position:relative;min-height:460px;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .cap{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.stick{position:sticky;top:60px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.box h3{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.box p{font-size:13px;color:var(--sub)}
+
+/* 겹침 화면(로그인, 일정 시작) */
+.under{position:relative;min-height:600px}
+.under .ghost{filter:saturate(0);opacity:.55;pointer-events:none}
+.veil{position:absolute;inset:0;background:var(--dim);display:grid;place-items:center;padding:20px}
+.modal{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:28px;width:min(520px,100%);box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal.wide{width:min(820px,100%)}
+.modal h3{font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.modal .x{float:right;border:0;background:transparent;font-size:20px;color:var(--sub)}
+.ctx{background:var(--soft);border-radius:12px;padding:10px 14px;margin:14px 0;font-size:14px}
+.stack{display:grid;gap:8px;margin:16px 0}
+.stack .btn{width:100%;padding:11px}
+.fine{font-size:12px;color:var(--sub);margin-top:8px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.opt{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px;align-content:start;background:var(--bg);text-align:left;position:relative}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.opt h4{font-size:15px;font-weight:700;color:var(--ink)}
+.opt p{font-size:12px;color:var(--sub)}
+.opt.lock{opacity:.5;cursor:not-allowed}
+.opt .tag{position:absolute;top:10px;right:10px;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--sub)}
+.mini{display:grid;gap:3px}
+.mini i{display:block;height:7px;border-radius:4px;background:var(--soft2)}
+.mini i.k{background:var(--pale)}
+.field{display:grid;gap:4px;margin:8px 0;font-size:13px;color:var(--sub)}
+.field div{border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--pale);font-size:14px}
+
+/* 작업대 */
+.wb-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.wb-top h2{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--sub)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.seg button[disabled]{opacity:.4;cursor:not-allowed}
+.slot{border:1px dashed var(--pale);border-radius:999px;padding:5px 14px;font-size:12px;color:var(--sub)}
+.wb{display:grid;grid-template-columns:290px 1fr 360px;gap:14px;min-height:640px}
+.pane{border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pane>h3{font-size:15px;font-weight:700;color:var(--ink);display:flex;align-items:center}
+.grp{font-size:12px;color:var(--sub);font-weight:700;margin-top:4px}
+.it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px;background:var(--bg)}
+.it .r{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.it b{font-size:14px;color:var(--ink)}
+.it .k{font-size:11px;color:var(--sub)}
+.grab{color:var(--pale);letter-spacing:-2px;margin-right:6px;font-size:14px}
+.placed{font-size:12px;color:var(--sub)}
+.map.m2{min-height:0;flex:1}
+.dblock{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}
+.dblock:first-of-type{border:0;padding-top:0}
+.dblock>h4{font-size:14px;font-weight:700;color:var(--ink)}
+.stay{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.stay div{border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12px;color:var(--sub)}
+.stay div b{display:block;color:var(--ink);font-size:12px}
+.list{display:none;gap:5px}
+.list label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px}
+.tl{display:none;gap:0}
+.tl .s{display:grid;grid-template-columns:48px 1fr;gap:8px;font-size:13px}
+.tl .s time{color:var(--sub);font-size:12px;padding-top:7px}
+.tl .s div{border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.tl .s div b{color:var(--ink)}
+.tl .g{margin:2px 0 2px 56px;font-size:12px;color:var(--sub)}
+.pool{border:1px dashed var(--pale);border-radius:12px;padding:10px;font-size:12px;color:var(--sub)}
+.pool .chip{margin:4px 4px 0 0}
+.d1 .pool,.d2 .pool{display:block}.d3 .pool{display:none}
+.d2 .list,.d1 .list-off{display:grid}
+.d2 .list{display:grid}
+.d3 .tl{display:grid}
+.d1 .only3,.d2 .only3{display:none}
+.d1 .only2,.d3 .only2{display:none}
+
+/* 명세 표 */
+table.spec{width:100%;border-collapse:collapse;margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px}
+table.spec th,table.spec td{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.spec th{background:var(--soft);font-size:12px;color:var(--sub)}
+table.spec td:first-child{width:46px}
+table.spec td:nth-child(2){width:190px;font-weight:700;color:var(--ink)}
+table.spec tr:last-child td{border-bottom:0}
+
+/* 흐름 */
+.flow{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:12px;overflow-x:auto}
+.flow svg{min-width:900px;width:100%;height:auto;display:block}
+.flow .bx{fill:var(--bg);stroke:var(--ink);stroke-width:1.4}
+.flow .bx.s{stroke:var(--pale);stroke-dasharray:4 4}
+.flow text{fill:var(--text);font:600 13px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;text-anchor:middle}
+.flow text.t2{fill:var(--sub);font-weight:500;font-size:11.5px}
+.flow .ln{stroke:var(--ink);stroke-width:1.4;fill:none}
+.flow .ln.d{stroke-dasharray:5 4;stroke:var(--pale)}
+.flow .lb{fill:var(--sub);font-weight:600;font-size:12px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--sub);font-size:13px;margin:12px 2px}
+
+/* 휴대폰 */
+.phones{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.ph{width:340px;border:1px solid var(--line);border-radius:30px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;min-height:700px;position:relative}
+.ph .pt{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ph .pb{padding:14px 16px;display:grid;gap:10px;align-content:start;flex:1}
+.ph .nav{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:10px 8px 14px;font-size:12px;font-weight:600;color:var(--sub)}
+.ph .nav .on{color:var(--ink)}
+.ph .cap{font-size:12px;color:var(--sub);text-align:center;margin-top:8px}
+.ph .img{height:130px}
+.ph .cc .img{height:130px}
+.ph .sum{margin:0;padding:12px 14px}
+.ph .sum .cols{grid-template-columns:1fr;gap:8px}
+.ph .sum .col{border:0;padding:0;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ph .sum .col p{display:none}
+.ph .ptabs{display:flex;background:var(--soft);border-radius:999px;padding:3px}
+.ph .ptabs span{flex:1;text-align:center;padding:6px;font-size:13px;font-weight:600;color:var(--sub);border-radius:999px}
+.ph .ptabs span.on{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.ph .sticky{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--bg)}
+.ph .sticky .btn{flex:1;padding:10px 8px}
+.wtable{margin-top:22px}
+@media print{.tabs,.theme{display:none}.scr[hidden]{display:block}}
+
+/* 새 구조 */
+.sb{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;border:1px solid var(--ink);border-radius:999px;padding:1px 10px;color:var(--ink);white-space:nowrap}
+.sb.warn{border-width:2px}
+.sb.unk{border:1px dashed var(--pale);color:var(--sub);font-weight:600}
+.sb b{font-size:11px}
+.ax{display:grid;gap:4px;padding:2px 4px 0;font-size:12.5px}
+.ax div{display:grid;grid-template-columns:34px 1fr;gap:6px;align-items:baseline}
+.ax em{font-style:normal;font-weight:700;color:var(--ink);font-size:12px}
+.chip.sup{border-style:dashed;border-color:var(--ink);color:var(--ink)}
+.sharp{border:1px solid var(--ink);border-radius:20px;padding:26px 30px;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.5;margin:6px 0 18px}
+.sharp small{display:block;font-size:13px;font-weight:500;color:var(--sub);letter-spacing:0;margin-top:8px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cd{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--bg)}
+.cd>h3{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:8px}
+.cd ul{display:grid;gap:6px}
+.cd li{font-size:14px}
+.cd li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ink);margin-right:8px;vertical-align:2px}
+.cd .tg{font-size:12px;color:var(--sub);font-weight:600;margin-bottom:4px;display:block}
+.ft,.cmp,.gt{width:100%;border-collapse:collapse;font-size:13.5px}
+.ft th,.ft td,.cmp th,.cmp td,.gt th,.gt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ft th,.cmp th,.gt th{font-size:12px;color:var(--sub);background:var(--soft);font-weight:600}
+.ft .gh td{background:var(--soft);font-weight:700;color:var(--ink);font-size:13px;padding:6px 10px}
+.ft td:first-child{width:130px;font-weight:700;color:var(--ink)}
+.ft tr.unk td:nth-child(2){color:var(--sub)}
+.alt{display:block;font-size:12px;color:var(--sub);margin-top:3px}
+.cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin:6px 0 12px}
+.cardhead h3{font-size:24px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+.srcbox{border:1px solid var(--ink);border-radius:16px;padding:12px 16px;margin-top:12px;font-size:13px;display:grid;gap:4px}
+.srcbox[hidden]{display:none}
+.memo{width:100%;min-height:64px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--text);font:inherit;font-size:13.5px;resize:vertical}
+.in{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--text);font:inherit;font-size:14px;width:100%}
+select.in{width:auto}
+.hint{border:1px dashed var(--pale);border-radius:14px;padding:14px 18px;color:var(--sub);text-align:center}
+.hint b{display:block;color:var(--ink);margin-bottom:2px}
+.cmp th:first-child,.cmp td:first-child{width:150px;font-weight:700;color:var(--ink)}
+.cmp td .v{display:block;margin-bottom:3px}
+.cmp details{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.cmp details summary,.fold summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:14px}
+.fold{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.fold table{margin-top:8px}
+.candchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.gt .gc{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 8px;font-size:12.5px;width:100%;text-align:left}
+.gt tr.sel td{background:var(--soft)}
+.gt td.nm{font-weight:700;color:var(--ink)}
+.gt tr{cursor:pointer}
+.bar3{display:inline-block;height:8px;border-radius:4px;background:var(--ink);vertical-align:middle;margin-right:6px}
+.govmap{border:1px solid var(--line);border-radius:16px;background:var(--soft);overflow:hidden}
+.govmap svg{display:block;width:100%;height:auto}
+.govmap text{font:600 12px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;fill:var(--text)}
+.govmap text.s{fill:var(--sub);font-weight:500;font-size:11px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:12px 0}
+.fgrid label{display:grid;gap:4px;font-size:13px;color:var(--sub);font-weight:600}
+.okline{border:1px solid var(--ink);border-radius:14px;padding:10px 14px;margin-top:12px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.okline[hidden]{display:none}
+.rowsel{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}
+.rowsel .lab{font-weight:700;color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:var(--on-ink);border-radius:999px;padding:10px 20px;font-weight:600;font-size:14px;z-index:40;display:none;max-width:90vw}
+.fixveil{position:fixed;inset:0;background:var(--dim);display:grid;place-items:center;padding:20px;z-index:30}
+.fixveil[hidden]{display:none}
+.axcell{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px;font-size:13px}
+.axcell b{color:var(--ink);font-size:14px}
+.ev{border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;display:grid;gap:3px;margin-top:8px}
+.ev b{color:var(--ink)}
+.slotc{grid-template-columns:48px 1fr auto}
+.slotc .nm2{display:grid;gap:3px}
+.slotc .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.altrow{display:grid;gap:6px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px}
+.altrow b{color:var(--ink);font-size:14px}
+.flow2 svg{min-width:900px}
+.l2{font-size:12px;color:var(--sub)}
+.v2mark{display:inline-block;border:1px dashed var(--pale);border-radius:999px;padding:2px 12px;font-size:12px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="head">
+  <div>
+    <h1>혼행, 1층 핵심 화면 와이어프레임</h1>
+    <p>혼자 여행자가 "혼자 가면 어떨지" 알 수 없어서 포기하는 문제를, 지자체가 빈 사실을 채워 푸는 구조예요. 장소와 시각은 공주 자료의 예시이고, 확인하지 못한 값은 "모름"으로 둬요.</p>
+  </div>
+  <button class="theme" id="theme" type="button">어두운 화면으로 보기</button>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="화면 선택">
+  <button type="button" data-t="glance" aria-selected="true">0 서비스 한눈에</button>
+  <button type="button" data-t="flow" aria-selected="false">1 화면 흐름</button>
+  <button type="button" data-t="browse" aria-selected="false">2 탐색 공간</button>
+  <button type="button" data-t="card" aria-selected="false">3 상황 카드</button>
+  <button type="button" data-t="compare" aria-selected="false">4 내 후보와 나란히 보기</button>
+  <button type="button" data-t="canvas" aria-selected="false">5 하루 캔버스</button>
+  <button type="button" data-t="gov" aria-selected="false">6 지자체 화면</button>
+  <button type="button" data-t="phone" aria-selected="false">7 휴대폰</button>
+</nav>
+
+<!-- ============ 0 서비스 한눈에 ============ -->
+<section class="scr" id="s-glance">
+  <h2>서비스 한눈에</h2>
+  <p class="lead">문제와 해법을 한 장에 담았어요. 여행자와 지자체가 같은 빈칸을 두고 만나요.</p>
+  <div class="sharp">혼자 여행자는 알 수 없어서 지방을 포기합니다. 혼행은 그 빈 정보를 지자체가 채우게 하고, 채워진 사실로 혼자서도 갈 수 있게 합니다.
+    <small>여행자가 모르는 것은 장소 정보가 아니라 "혼자인 내가 그 시간에 겪을 상황"이에요. 이 정보는 어느 플랫폼에도 모여 있지 않아요.</small></div>
+
+  <div class="cols2">
+    <div class="cd"><span class="tg">여행자의 문제</span><h3>알 수 없어서 포기하고, 틀리면 현장에서 다시 짜요</h3>
+      <ul>
+        <li>가고 싶은 곳은 있는데 "혼자 가도 되는지"를 알 길이 없어요</li>
+        <li>지원 조건, 영업 시간, 후기를 여러 플랫폼에서 따로 모아요</li>
+        <li>모르는 것은 위험하다고 읽혀서, 모르는 지방은 후보에서 빠져요</li>
+      </ul></div>
+    <div class="cd"><span class="tg">지자체의 문제 (가설, 지자체 인터뷰 전)</span><h3>지원금과 볼거리가 있어도 오지 않아요</h3>
+      <ul>
+        <li>G1 지원이 있어도 사람들이 지방을 포기해요</li>
+        <li>G2 공공 관광 정보에 여행자가 쓸 사실(영업, 휴무, 혼자 이용, 마지막 교통)이 비어 있어요</li>
+        <li>G3 어느 빈칸 때문에 방문을 잃는지 지자체가 볼 수 없어요</li>
+      </ul></div>
+  </div>
+
+  <div class="sec2"><h3>포기 신호가 지자체의 할 일이 되는 순환</h3>
+    <div class="flow"><svg viewBox="0 0 1080 250" role="img" aria-label="순환 도식">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+      <text class="lb" x="105" y="26">여행자</text><text class="lb" x="525" y="26">서비스</text><text class="lb" x="800" y="26">지자체</text>
+      <g>
+        <rect class="bx" x="20" y="40" width="160" height="78" rx="16"/><text x="100" y="72">상황 카드에서</text><text x="100" y="92">모름 칸을 봐요</text>
+        <rect class="bx" x="210" y="40" width="160" height="78" rx="16"/><text x="290" y="72">모르는 곳은</text><text x="290" y="92">담기 전에 멈춰요</text>
+        <rect class="bx s" x="400" y="40" width="160" height="78" rx="16"/><text x="480" y="66">장소별 모름 칸과</text><text x="480" y="84">담긴 횟수를 모아요</text><text class="t2" x="480" y="104">개인 정보 없음</text>
+        <rect class="bx" x="590" y="40" width="160" height="78" rx="16"/><text x="670" y="72">지자체가 공백 지도로</text><text x="670" y="92">빈칸을 봐요</text>
+        <rect class="bx" x="780" y="40" width="160" height="78" rx="16"/><text x="860" y="72">공식 사실을 입력해요</text><text class="t2" x="860" y="92">등급 가, 확인일 표시</text>
+        <rect class="bx" x="970" y="40" width="100" height="78" rx="16"/><text x="1020" y="72">칸이</text><text x="1020" y="92">확인됨으로</text>
+      </g>
+      <g class="ln"><path d="M180 79H208" marker-end="url(#ar)"/><path d="M370 79H398" marker-end="url(#ar)"/><path d="M560 79H588" marker-end="url(#ar)"/><path d="M750 79H778" marker-end="url(#ar)"/><path d="M940 79H968" marker-end="url(#ar)"/></g>
+      <path class="ln" d="M1020 118C1020 200 100 200 100 120" marker-end="url(#ar)"/>
+      <text class="lb" x="560" y="214">같은 장소를 보는 다음 여행자는 멈추지 않아요</text>
+    </svg></div>
+  </div>
+
+  <div class="sec2"><h3>사실의 등급과 유효 기간</h3>
+    <table class="spec" style="margin-top:0">
+      <thead><tr><th style="white-space:nowrap">등급</th><th>의미</th><th>누가 채우나</th><th>유효 기간</th></tr></thead>
+      <tbody>
+        <tr><td><b>가</b></td><td>공식</td><td>지자체, 업소가 직접 입력하거나 공공 자료</td><td>영업과 휴무 180일, 시간표 90일</td></tr>
+        <tr><td><b>나</b></td><td>직접 확인</td><td>운영자가 현장이나 전화로 확인</td><td>영업과 휴무 180일, 시간표 90일</td></tr>
+        <tr><td><b>다</b></td><td>간접</td><td>공개된 글에서 사람이 확인한 사실</td><td>같은 기준, 지나면 "오래됨"으로 표시</td></tr>
+      </tbody></table>
+  </div>
+
+  <table class="spec">
+    <thead><tr><th>번호</th><th>요소</th><th>규칙</th></tr></thead>
+    <tbody>
+      <tr><td><i class="n">1</i></td><td>뾰족한 한 문장</td><td>문제와 해법을 한 문장으로 먼저 말한다. 여행자 이야기로 시작해 지자체의 역할로 끝난다</td></tr>
+      <tr><td><i class="n">2</i></td><td>두 쪽의 문제</td><td>여행자 문제는 직접 경험 원문에서, 지자체 문제는 가설이다. 지자체 인터뷰 뒤에 고친다</td></tr>
+      <tr><td><i class="n">3</i></td><td>순환 도식</td><td>모름 칸이 포기 신호가 되고, 집계되어 지자체의 할 일이 되고, 채워지면 다음 여행자가 멈추지 않는다. 집계에는 개인을 알 수 있는 정보를 쓰지 않는다</td></tr>
+      <tr><td><i class="n">4</i></td><td>등급</td><td>모든 사실에 등급과 확인일을 붙인다. 유효 기간이 지나면 오래됨으로 보인다</td></tr>
+      <tr><td></td><td>다루는 기능</td><td><span class="links"><span>T-1부터 T-13</span><span>G-1</span><span>G-2</span><span>G-3</span></span> 풀려는 문제 P1부터 P11, G1부터 G3</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 1 화면 흐름 ============ -->
+<section class="scr" id="s-flow" hidden>
+  <h2>화면 흐름</h2>
+  <p class="lead">여행자의 흐름과 지자체의 순환을 한 장에 그렸어요.</p>
+  <div class="flow flow2"><svg viewBox="0 0 1040 430" role="img" aria-label="화면 흐름 도식">
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+    <text class="lb" x="20" y="34" style="text-anchor:start">여행자</text>
+    <text class="lb" x="20" y="272" style="text-anchor:start">지자체</text>
+    <g>
+      <rect class="bx" x="20" y="50" width="140" height="70" rx="14"/><text x="90" y="80">탐색 공간</text><text class="t2" x="90" y="100">끌림, 가능, 편안</text>
+      <rect class="bx" x="190" y="50" width="140" height="70" rx="14"/><text x="260" y="80">상황 카드</text><text class="t2" x="260" y="100">사실 한 줄씩</text>
+      <rect class="bx" x="360" y="50" width="140" height="70" rx="14"/><text x="430" y="80">내 후보</text><text class="t2" x="430" y="100">첫 담기에서 로그인</text>
+      <rect class="bx" x="530" y="50" width="140" height="70" rx="14"/><text x="600" y="80">나란히 보기</text><text class="t2" x="600" y="100">후보 2곳부터</text>
+      <rect class="bx" x="700" y="50" width="140" height="70" rx="14"/><text x="770" y="80">하루 캔버스</text><text class="t2" x="770" y="100">고정, 후보, 빈칸</text>
+      <rect class="bx" x="870" y="50" width="140" height="70" rx="14"/><text x="940" y="80">여기 말고</text><text class="t2" x="940" y="100">여행 중 바꾸기</text>
+      <rect class="bx s" x="190" y="170" width="140" height="60" rx="14"/><text x="260" y="196">모름 칸과 담긴 횟수</text><text class="t2" x="260" y="214">집계, 개인 정보 없음</text>
+      <rect class="bx" x="190" y="290" width="140" height="70" rx="14"/><text x="260" y="320">공백 지도</text><text class="t2" x="260" y="340">G-1</text>
+      <rect class="bx" x="360" y="290" width="140" height="70" rx="14"/><text x="430" y="320">공식 사실 입력</text><text class="t2" x="430" y="340">G-2</text>
+      <rect class="bx" x="530" y="290" width="140" height="70" rx="14"/><text x="600" y="320">지원 정보 관리</text><text class="t2" x="600" y="340">G-3</text>
+    </g>
+    <g class="ln">
+      <path d="M160 85H188" marker-end="url(#ar2)"/><path d="M330 85H358" marker-end="url(#ar2)"/><path d="M500 85H528" marker-end="url(#ar2)"/><path d="M670 85H698" marker-end="url(#ar2)"/><path d="M840 85H868" marker-end="url(#ar2)"/>
+      <path d="M260 120V168" marker-end="url(#ar2)"/><path d="M260 230V288" marker-end="url(#ar2)"/>
+      <path d="M330 325H358" marker-end="url(#ar2)"/><path d="M500 325H528" marker-end="url(#ar2)"/>
+    </g>
+    <path class="ln d" d="M430 290C430 220 350 190 322 120" marker-end="url(#ar2)"/>
+    <text class="lb" x="440" y="230" style="text-anchor:start">모름이 확인됨으로 바뀜</text>
+    <path class="ln d" d="M600 290C600 220 560 200 480 120" marker-end="url(#ar2)"/>
+    <text class="lb" x="620" y="215" style="text-anchor:start">지원 칩의 조건과 확인일</text>
+    <text class="t2" x="700" y="170" style="text-anchor:start">탐색에서 담지 않아도 하루 캔버스에서 바로 짤 수 있어요</text>
+  </svg></div>
+
+  <table class="spec">
+    <thead><tr><th>번호</th><th>화면</th><th>역할, 연결, 정책</th></tr></thead>
+    <tbody>
+      <tr><td><i class="n">1</i></td><td>탐색 공간</td><td><span class="links"><span>T-1</span><span>T-4</span><span>T-5</span></span> 지원 때문에 온 사람과 장소 때문에 온 사람이 같은 화면을 본다. 입구를 고르게 하지 않는다. 풀려는 문제 P1 P6 P7</td></tr>
+      <tr><td><i class="n">2</i></td><td>상황 카드</td><td><span class="links"><span>T-2</span><span>T-3</span><span>T-13</span></span> 끌림, 가능, 편안 세 묶음. 항목마다 값, 출처, 확인일, 상태. 점수와 판정이 없다. P4 P5 P6</td></tr>
+      <tr><td><i class="n">3</i></td><td>내 후보와 나란히 보기</td><td><span class="links"><span>T-6</span><span>T-7</span></span> 담은 곳이 2곳 이상이면 열린다. 다른 항목을 먼저 보이고 같은 항목은 접는다. P2 P3 P9</td></tr>
+      <tr><td><i class="n">4</i></td><td>하루 캔버스</td><td><span class="links"><span>T-8</span><span>T-9</span><span>T-12</span></span> 고정, 후보, 빈칸. 후보 칸은 미리 바꿔 둔 대안이다. 여행 중 "여기 말고"로 같은 칸의 후보와 바꾼다. P6 P10</td></tr>
+      <tr><td><i class="n">5</i></td><td>지자체 화면</td><td><span class="links"><span>G-1</span><span>G-2</span><span>G-3</span></span> 공백 지도에서 빈칸을 보고, 공식 사실을 입력하고, 지원 정보를 관리한다. 입력하면 여행자 카드가 바뀐다. G1 G2 G3</td></tr>
+      <tr><td></td><td>2층 이후</td><td>붙여넣기 읽기(T-10)와 말로 고치기는 2층, 운영자 조사 보조(T-11)는 내부 도구다. 이 화면들에는 넣지 않는다</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 2 탐색 공간 ============ -->
+<section class="scr" id="s-browse" hidden>
+  <h2>탐색 공간</h2>
+  <p class="lead">지원 때문에 온 사람도, 장소 때문에 온 사람도 같은 화면에서 시작해요. 장소마다 끌림, 가능, 편안을 한 줄씩 보여요.</p>
+  <span class="links"><span>T-1</span><span>T-4</span><span>T-5</span><span>P1</span><span>P6</span><span>P7</span></span>
+  <div class="scroll"><div class="frame">
+    <div class="top"><span class="logo">혼행</span><nav class="menu"><a class="on" href="#" data-go="browse">탐색</a><a href="#" data-go="compare">내 후보 <span class="chip" style="padding:0 8px" id="cc1">0</span></a><a href="#" data-go="canvas">하루 캔버스</a></nav><span class="sp"></span><span class="who"><span class="dot"></span>공주</span></div>
+    <div class="body">
+      <div class="row" style="gap:12px;margin-bottom:14px">
+        <input class="in" id="q" type="search" placeholder="장소나 지원 이름으로 찾기" style="flex:1;border-radius:999px;padding:10px 18px" aria-label="찾기">
+        <button class="btn line sm" type="button" id="askdep"><i class="n" style="margin-right:4px">4</i>가는 시간 보기</button>
+      </div>
+      <div class="selbox" id="dep" hidden>
+        <div class="row" style="justify-content:flex-start;gap:10px;flex-wrap:wrap"><b style="color:var(--ink)">어디서 출발하세요?</b><span class="small sub">가는 시간을 볼 때만 물어요. 답하지 않아도 탐색은 그대로예요.</span>
+          <select class="in" id="depsel"><option value="">출발지 고르기</option><option>서울</option><option>대전</option><option>부산</option><option>광주</option></select>
+          <button class="btn line sm" type="button" id="depx">닫기</button></div>
+      </div>
+      <div class="vbar">
+        <div class="seg" id="seg" role="tablist" aria-label="보기 방식">
+          <button type="button" role="tab" aria-selected="true" data-v="feed">장면 피드</button>
+          <button type="button" role="tab" aria-selected="false" data-v="list">코스 보기</button>
+          <button type="button" role="tab" aria-selected="false" data-v="map">동네 지도 보기</button>
+        </div>
+        <div class="bar2" id="bar">
+          <span class="lab">거르기</span>
+          <button class="chip sup" type="button" data-k="sup" aria-pressed="false">지원 있음</button>
+          <button class="chip" type="button" data-k="known" aria-pressed="false">영업 시간이 확인된 곳만</button>
+          <span class="small sub" id="depnote" style="margin-left:auto"></span>
+        </div>
+      </div>
+
+      <div class="selbox" id="sel" hidden>
+        <div class="selhead"><span class="small sub"><i class="n">3</i>고른 장소</span><button class="x" type="button" id="selx" aria-label="닫기">×</button></div>
+        <div class="selmain">
+          <div class="im big"><span>장면</span></div>
+          <div style="display:grid;gap:8px;align-content:start">
+            <h3 id="sn" style="font-size:22px;color:var(--ink);letter-spacing:-.02em"></h3>
+            <span class="small sub" id="sh"></span>
+            <div id="sax" style="display:grid;gap:6px"></div>
+            <div class="row" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" id="selcard">상황 카드 열기</button><button class="btn line sm" type="button" id="seladd">후보로 담기</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="v-feed"><div class="masonry" id="feed"></div><div class="empty" id="emptyf"><strong>켜 둔 조건에 맞는 장소가 아직 없어요</strong>조건을 하나 끄면 다시 보여요.</div></div>
+      <div id="v-list" hidden><div class="grid3" id="courses"></div></div>
+      <div id="v-map" hidden>
+        <div class="mapgrid" style="grid-template-columns:230px 1fr">
+          <div id="hoods"></div>
+          <div class="mp" id="mp"><svg id="mapsvg" viewBox="0 0 700 520" preserveAspectRatio="xMidYMid meet" aria-label="공주 동네 지도 스케치"></svg></div>
+        </div>
+        <p class="small sub" style="margin-top:10px">● 확인됨, ▲ 주의, ○ 모름은 영업 시간 기준이에요. 핀 위치는 배치 예시예요.</p>
+      </div>
+    </div>
+  </div></div>
+  <table class="spec">
+    <thead><tr><th>번호</th><th>요소</th><th>규칙</th></tr></thead>
+    <tbody>
+      <tr><td><i class="n">1</i></td><td>하나의 탐색 화면</td><td>지원을 보고 온 사람과 장소를 보고 온 사람이 같은 화면에서 시작한다. 입구 선택, 시작점 묻기, 한 문장 입력이 없다. 지원은 장소 위의 칩으로만 보인다(T-1, T-5)</td></tr>
+      <tr><td><i class="n">2</i></td><td>세 줄과 지원 칩</td><td>장소 카드는 끌림(무엇을 하는 곳), 가능(영업 시간 상태), 편안(혼자 이용 상태)을 한 줄씩 보인다. 상태는 색이 아니라 모양(● 확인됨, ▲ 주의, ○ 모름)으로 구분하고 점수는 없다. 지원 칩은 코스에 붙는 혜택이 있을 때만 뜬다</td></tr>
+      <tr><td><i class="n">3</i></td><td>고른 장소</td><td>카드를 누르면 위에 펼친다. "상황 카드 열기"로 사실 전체를 보고, "후보로 담기"로 담는다. 첫 담기에서 로그인한다</td></tr>
+      <tr><td><i class="n">4</i></td><td>가는 시간 보기</td><td>출발지는 가는 시간을 보려 할 때 처음 묻는다(T-4). 고르면 카드마다 "약 ○분, 확인 필요" 줄이 붙는다. 이동 시간 자료의 출처는 아직 정하지 않았다</td></tr>
+      <tr><td><i class="n">5</i></td><td>보기 방식</td><td>장면 피드가 기본이고 코스 보기, 동네 지도 보기로 바꿔도 고른 거르기는 그대로다. 코스는 담으면 안의 장소가 후보로 모인다. 장소 사진은 직접 만들거나 사용 권한을 받은 것만 쓴다</td></tr>
+      <tr><td><i class="n">6</i></td><td>거르기</td><td>"지원 있음"과 "영업 시간이 확인된 곳만"은 겹쳐 켤 수 있다. 맞는 곳이 없으면 빈 화면 대신 안내를 보인다</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 3 상황 카드 ============ -->
+<section class="scr" id="s-card" hidden>
+  <h2>상황 카드</h2>
+  <p class="lead">혼자 간다면 어떤 상황인지를 사실 한 줄씩 보여요. 모르는 것은 모른다고 쓰고, 가까운 확인된 곳을 같이 보여요.</p>
+  <span class="links"><span>T-2</span><span>T-3</span><span>T-5</span><span>T-13</span><span>P4</span><span>P5</span><span>P6</span><span>P7</span></span>
+  <div class="scroll"><div class="frame">
+    <div class="top"><span class="logo">혼행</span><nav class="menu"><a href="#" data-go="browse">탐색</a><a href="#" data-go="compare">내 후보 <span class="chip" style="padding:0 8px" id="cc2">0</span></a><a href="#" data-go="canvas">하루 캔버스</a></nav><span class="sp"></span><span class="who" id="who"><span class="dot"></span><span id="whotxt">로그인 전</span></span></div>
+    <div class="body">
+      <div class="rowsel"><span class="lab">장소</span><select class="in" id="cardsel" aria-label="장소 고르기"></select><span class="small sub">탐색에서 고른 장소가 여기로 와요</span></div>
+      <div class="cardhead">
+        <div><h3 id="cn"></h3><div class="small sub" id="ch"></div><div class="row" style="justify-content:flex-start;gap:8px;margin-top:8px;flex-wrap:wrap" id="cchips"></div></div>
+        <div class="acts"><button class="btn line sm" type="button" id="csrc"><i class="n" style="margin-right:4px">3</i>출처 열기</button><button class="btn" type="button" id="cadd"><i class="n" style="margin-right:4px;background:var(--on-ink);color:var(--ink)">4</i>후보로 담기</button></div>
+      </div>
+      <div class="srcbox" id="srcbox" hidden></div>
+      <div class="supbox srcbox" id="supbox" hidden><b style="color:var(--ink)">지원 조건</b><span>대상, 신청 기간, 신청 방법은 지자체가 올린 공고를 기준으로 보여요. 항목마다 확인일이 붙고, 180일이 지나면 "오래됨"으로 바뀌어요.</span><span class="sub">지원 정보 관리 화면에서 지자체가 입력해요.</span></div>
+      <table class="ft" style="margin-top:10px">
+        <thead><tr><th>항목</th><th>값</th><th>출처와 등급</th><th>확인일</th><th>상태</th></tr></thead>
+        <tbody id="ctb"></tbody>
+      </table>
+      <p class="small sub" style="margin-top:10px" id="cnote"></p>
+      <div style="margin-top:14px"><b style="color:var(--ink)"><i class="n">5</i>내 메모</b><textarea class="memo" id="memo" aria-label="내 메모" style="margin-top:6px"></textarea><span class="small sub">메모는 이 기기에서 장소별로 남고, 로그인하면 다른 기기에서도 보여요.</span></div>
+    </div>
+  </div></div>
+  <table class="spec">
+    <thead><tr><th>번호</th><th>요소</th><th>규칙</th></tr></thead>
+    <tbody>
+      <tr><td><i class="n">1</i></td><td>세 묶음</td><td>끌림, 가능, 편안으로 나눠 사실 한 줄씩 보인다. 장소에 대한 종합 점수나 "혼자 가기 좋은 곳" 같은 판정을 쓰지 않는다. 판단은 여행자가 한다</td></tr>
+      <tr><td><i class="n">2</i></td><td>항목 한 줄</td><td>값, 출처와 등급(가 공식, 나 직접 확인, 다 간접), 확인일, 상태를 항상 같이 보인다. 상태는 확인됨, 주의(알지만 불리한 값 또는 자료끼리 다름), 모름이다</td></tr>
+      <tr><td><i class="n">3</i></td><td>모름의 처리</td><td>모름 칸은 "아직 확인된 자료가 없어요"로 쓰고, 같은 항목이 확인된 가까운 곳을 바로 아래 보인다. 가까운 곳이 없으면 없다고 쓴다. 모름을 중립이나 안전으로 읽게 두지 않는다</td></tr>
+      <tr><td><i class="n">3</i></td><td>출처 열기</td><td>값마다 출처 이름, 등급, 확인일, 유효 기간을 연다(T-13). 유효 기간이 지나면 "오래됨"으로 바꾼다</td></tr>
+      <tr><td><i class="n">4</i></td><td>후보로 담기</td><td>처음 담는 순간에 로그인을 묻고, 마치면 방금 누른 장소가 담겨 있다. 담긴 횟수는 개인을 알 수 없게 장소별로만 모아 지자체 공백 지도로 간다</td></tr>
+      <tr><td><i class="n">5</i></td><td>내 메모</td><td>장소별로 한 칸. 사실과 섞이지 않게 카드 아래 따로 둔다</td></tr>
+      <tr><td></td><td>지원 칩</td><td>조건은 일반 문구로만 보이고, 구체적인 금액과 기간은 지자체 입력을 거친 값만 쓴다(T-5)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 4 내 후보와 나란히 보기 ============ -->
+<section class="scr" id="s-compare" hidden>
+  <h2>내 후보와 나란히 보기</h2>
+  <p class="lead">담은 곳이 2곳 이상이 되면 나란히 보기가 열려요. 서로 다른 항목을 먼저 보여요.</p>
+  <span class="links"><span>T-6</span><span>T-7</span><span>P2</span><span>P3</span><span>P9</span></span>
+  <div class="scroll"><div class="frame">
+    <div class="top"><span class="logo">혼행</span><nav class="menu"><a href="#" data-go="browse">탐색</a><a class="on" href="#" data-go="compare">내 후보 <span class="chip" style="padding:0 8px" id="cc3">0</span></a><a href="#" data-go="canvas">하루 캔버스</a></nav><span class="sp"></span><span class="who"><span class="dot"></span>공주</span></div>
+    <div class="body">
+      <b style="color:var(--ink)"><i class="n">1</i>내 후보</b>
+      <div class="candchips" id="candchips"></div>
+      <div id="cmpwrap"></div>
+    </div>
+  </div></div>
+  <table class="spec">
+    <thead><tr><th>번호</th><th>요소</th><th>규칙</th></tr></thead>
+    <tbody>
+      <tr><td><i class="n">1</i></td><td>내 후보</td><td>담은 장소가 모인다. 칩을 누르면 후보에서 빼고 뺀 것은 다시 담을 수 있다. 하루 캔버스는 이 후보를 먼저 보여 준다(T-6)</td></tr>
+      <tr><td><i class="n">2</i></td><td>열리는 때</td><td>후보가 1곳이면 그 장소의 확인 화면(상황 카드)으로 안내하고, 2곳 이상이면 나란히 보기가 열린다. 같은 흐름에서 후보 수만 다르다</td></tr>
+      <tr><td><i class="n">3</i></td><td>다른 항목 먼저</td><td>값이 후보끼리 다른 항목을 맨 위에 둔다. 값이 모두 같은 항목은 접어 두고, 모두 모름인 항목은 따로 모아 "아직 아무도 모르는 항목"으로 보인다. 점수 합산과 순위는 없다(T-7)</td></tr>
+      <tr><td><i class="n">4</i></td><td>상태 표시</td><td>값마다 확인됨, 주의, 모름 모양을 붙인다. 일부만 모르는 항목은 다른 항목으로 취급한다</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 5 하루 캔버스 ============ -->
+<section class="scr" id="s-canvas" hidden>
+  <h2>하루 캔버스</h2>
+  <p class="lead">정한 곳은 고정, 대안으로 둔 곳은 후보, 못 정한 시간은 빈칸이에요. 후보 칸은 미리 바꿔 둔 대안이라 여행 중에 바로 바꿀 수 있어요.</p>
+  <span class="links"><span>T-8</span><span>T-9</span><span>T-12</span><span>P6</span><span>P10</span></span>
+  <div class="scroll"><div class="frame">
+    <div class="top"><span class="logo">혼행</span><nav class="menu"><a href="#" data-go="browse">탐색</a><a href="#" data-go="compare">내 후보 <span class="chip" style="padding:0 8px" id="cc4">0</span></a><a class="on" href="#" data-go="canvas">하루 캔버스</a></nav><span class="sp"></span><span class="who"><span class="dot"></span>공주</span></div>
+    <div class="body">
+      <div class="wb-top" style="margin-bottom:10px"><h2 style="margin:0">공주 1박 2일</h2><span class="meter" id="meter"></span><span class="v2mark"><i class="n" style="margin-right:4px">6</i>말로 고치기는 2층에서 다뤄요</span></div>
+      <div class="wb3">
+        <div class="pane"><h3>내 후보</h3><div id="pcands" class="small sub"></div></div>
+        <div class="pane" id="days" style="gap:14px"></div>
+        <div class="pane" id="rp"><h3 id="rph">후보 열기</h3><p class="small sub" id="rpt">고정이나 후보 칸의 "여기 말고", 빈칸의 "후보 열기"를 누르면 같은 칸에 들어갈 수 있는 곳이 여기에 나와요.</p><div class="cl" id="rpl"></div></div>
+      </div>
+      <div class="chk"><h3><i class="n">4</i>세 축 사실</h3>
+        <div class="chkgrid" style="grid-template-columns:repeat(3,1fr)" id="axes"></div></div>
+    </div>
+  </div></div>
+  <table class="spec">
+    <thead><tr><th>번호</th><th>요소</th><th>규칙</th></tr></thead>
+    <tbody>
+      <tr><td><i class="n">1</i></td><td>세 가지 칸</td><td>고정(실선, 정한 곳), 후보(점선, 바꿔 둔 대안), 빈칸(옅은 점선, 못 정한 시간). 모양으로 구분한다. 고정과 후보는 서로 바꿀 수 있다(T-12)</td></tr>
+      <tr><td><i class="n">2</i></td><td>후보 열기</td><td>빈칸에서 열면 같은 칸에 들어갈 수 있는 곳을 세 줄(끌림, 가능, 편안)과 함께 보인다. 내 후보에 담은 곳이 먼저 나온다. 고르면 고정된다</td></tr>
+      <tr><td><i class="n">3</i></td><td>여기 말고</td><td>고정이나 후보 칸에서 누르면 같은 종류의 칸에 들어갈 수 있는 후보를 보이고, 고르면 바꾸고 세 축 사실을 다시 센다. 되돌리기를 준다(T-9). 후보는 미리 바꿔 둔 대안이라 현장에서 새로 찾지 않는다</td></tr>
+      <tr><td><i class="n">4</i></td><td>세 축 사실</td><td>끌림, 가능, 편안을 한 줄씩 센 사실만 쓴다. 평가 문장과 ●◐○ 표시를 쓰지 않는다. 일정을 바꾸면 바로 다시 센다</td></tr>
+      <tr><td><i class="n">5</i></td><td>저녁 구간 사실</td><td>해 지는 시각, 마지막 장소가 끝나는 시각, 돌아오는 교통을 하루마다 보인다. 자료가 없으면 "아직 확인된 자료가 없어요"로 쓴다(T-8)</td></tr>
+      <tr><td><i class="n">6</i></td><td>2층 표시</td><td>"말로 고치기"는 2층 기능이라 이 화면에서는 표시만 둔다</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 6 지자체 화면 ============ -->
+<section class="scr" id="s-gov" hidden>
+  <h2>지자체 화면</h2>
+  <p class="lead">여행자가 멈춘 곳이 어디인지 보고, 공식 사실을 입력하면 여행자의 모름 칸이 바뀌어요.</p>
+  <span class="links"><span>G-1</span><span>G-2</span><span>G-3</span><span>G1</span><span>G2</span><span>G3</span></span>
+  <div class="scroll"><div class="frame">
+    <div class="top"><span class="logo">혼행 지자체</span>
+      <div class="seg" id="gseg" style="background:var(--soft)"><button type="button" aria-pressed="true" data-g="map">공백 지도</button><button type="button" aria-pressed="false" data-g="in">공식 사실 입력</button><button type="button" aria-pressed="false" data-g="sup">지원 정보 관리</button></div>
+      <span class="sp"></span><span class="who"><span class="dot"></span>공주 담당</span></div>
+    <div class="body">
+      <!-- G-1 -->
+      <div id="g-map">
+        <div class="cols2" style="grid-template-columns:1fr 1.1fr;align-items:start">
+          <div>
+            <b style="color:var(--ink)"><i class="n">1</i>장소별 공백</b>
+            <p class="small sub" style="margin:4px 0 8px">담긴 횟수가 많고 빈칸이 많은 곳이 위에 있어요. 줄을 누르면 입력 화면으로 가요.</p>
+            <table class="gt"><thead><tr><th>장소</th><th>담긴 횟수</th><th>영업 시간</th><th>휴무</th><th>혼자 이용</th><th>마지막 교통</th><th>빈칸</th></tr></thead><tbody id="gtb"></tbody></table>
+          </div>
+          <div>
+            <b style="color:var(--ink)"><i class="n">2</i>동네별 모아 보기</b>
+            <div class="govmap" style="margin-top:8px"><svg viewBox="0 0 700 330" id="govsvg" aria-label="동네별 공백 스케치"></svg></div>
+            <p class="small sub" style="margin-top:8px">담긴 횟수는 장소별로만 모아요. 누가 담았는지는 저장하지 않아요. 숫자는 화면 구성을 보이는 예시예요.</p>
+          </div>
+        </div>
+      </div>
+      <!-- G-2 -->
+      <div id="g-in" hidden>
+        <b style="color:var(--ink)"><i class="n">3</i>공식 사실 입력</b>
+        <div class="rowsel"><span class="lab">장소</span><select class="in" id="gplace"></select><span class="small sub">입력한 칸만 바뀌고, 비워 둔 칸은 그대로예요.</span></div>
+        <div class="fgrid">
+          <label>영업 시간<input class="in" id="gi-hours" placeholder="예: 09:00~18:00"></label>
+          <label>휴무<input class="in" id="gi-off" placeholder="예: 매주 월요일"></label>
+          <label>혼자 이용<input class="in" id="gi-solo" placeholder="예: 1인 이용 가능"></label>
+          <label>마지막 교통<input class="in" id="gi-ret" placeholder="예: 막차 시각"></label>
+        </div>
+        <div class="row" style="justify-content:flex-start;gap:10px"><button class="btn" type="button" id="gsave">공식 사실로 올리기</button><span class="small sub">올리면 등급 가, 오늘 날짜의 확인일이 붙어요.</span></div>
+        <div class="okline" id="gok" hidden><span id="gokt"></span><button class="btn line sm" type="button" id="gsee">여행자 화면에서 보기</button></div>
+      </div>
+      <!-- G-3 -->
+      <div id="g-sup" hidden>
+        <b style="color:var(--ink)"><i class="n">4</i>지원 정보 관리</b>
+        <table class="gt" style="margin-top:8px"><thead><tr><th>지원 이름</th><th>대상 조건</th><th>신청 기간</th><th>확인일</th><th>상태</th></tr></thead><tbody id="stb">
+          <tr><td class="nm">코스에 붙는 혜택 1종</td><td>지자체 입력 전</td><td>지자체 입력 전</td><td>없음</td><td><span class="sb unk"><b>○</b>모름</span></td></tr></tbody></table>
+        <div class="fgrid" style="margin-top:14px">
+          <label>지원 이름<input class="in" id="si-n"></label>
+          <label>대상 조건 한 줄<input class="in" id="si-c"></label>
+          <label>신청 기간<input class="in" id="si-p"></label>
+          <label style="align-content:end"><button class="btn" type="button" id="ssave">지원 정보 올리기</button></label>
+        </div>
+        <p class="small sub">올리면 탐색 화면의 지원 칩에서 조건과 확인일을 볼 수 있어요. 확인일이 180일을 넘으면 "오래됨"으로 바뀌어요.</p>
+      </div>
+    </div>
+  </div></div>
+  <table class="spec">
+    <thead><tr><th>번호</th><th>요소</th><th>규칙</th></tr></thead>
+    <tbody>
+      <tr><td><i class="n">1</i></td><td>공백 지도(G-1)</td><td>장소마다 영업 시간, 휴무, 혼자 이용, 마지막 교통 네 칸의 상태와 담긴 횟수를 보인다. 담긴 횟수와 빈칸이 많은 곳부터 정렬한다. 장소별 합계만 쓰고 개인을 알 수 있는 정보는 모으지 않는다. 풀려는 문제 G3</td></tr>
+      <tr><td><i class="n">2</i></td><td>동네별 모아 보기</td><td>빈칸 수와 담긴 횟수를 동네 단위로 합쳐 어느 동네부터 채울지 보인다</td></tr>
+      <tr><td><i class="n">3</i></td><td>공식 사실 입력(G-2)</td><td>지자체나 업소가 영업 시간, 휴무, 혼자 이용 여부, 마지막 교통을 직접 입력한다. 올린 값은 등급 가와 확인일이 붙고 여행자의 상황 카드에 바로 반영된다. 풀려는 문제 G2</td></tr>
+      <tr><td><i class="n">4</i></td><td>지원 정보 관리(G-3)</td><td>지원의 이름, 대상 조건, 신청 기간을 입력한다. 확인일이 지나면 오래됨으로 표시한다. 풀려는 문제 G1</td></tr>
+      <tr><td></td><td>전제</td><td>이 화면은 지자체 인터뷰 전의 가설에 기반한다. 지자체나 업소가 실제로 입력할지는 인터뷰에서 확인한다</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 7 휴대폰 ============ -->
+<section class="scr" id="s-phone" hidden>
+  <h2>휴대폰</h2>
+  <p class="lead">탐색과 상황 카드를 휴대폰 너비로 줄였어요. 하루 캔버스와 지자체 화면은 컴퓨터 화면을 기준으로 해요.</p>
+  <div class="phones">
+    <div>
+      <div class="ph">
+        <div class="pt"><span class="logo">혼행</span><span class="chip">지원 있음</span></div>
+        <div class="pb">
+          <div class="srch small sub">장소나 지원 이름으로 찾기</div>
+          <div class="cc"><div class="img"><span>장면</span></div><div class="cb" style="padding:10px 12px;gap:6px"><h3 style="font-size:16px">공산성</h3><div class="ax"><div><em>끌림</em><span>산성</span></div><div><em>가능</em><span><span class="sb"><b>●</b>확인됨</span> 동절기 09:00~17:00</span></div><div><em>편안</em><span><span class="sb unk"><b>○</b>모름</span> 혼자 이용</span></div></div></div></div>
+          <div class="cc"><div class="img"><span>장면</span></div><div class="cb" style="padding:10px 12px;gap:6px"><h3 style="font-size:16px">책방 잇다</h3><div class="ax"><div><em>끌림</em><span>책방</span></div><div><em>가능</em><span><span class="sb unk"><b>○</b>모름</span> 영업 시간</span></div><div><em>편안</em><span><span class="sb unk"><b>○</b>모름</span> 혼자 이용</span></div></div></div></div>
+        </div>
+        <div class="nav"><span class="on">탐색</span><span>내 후보</span><span>하루 캔버스</span></div>
+      </div>
+      <p class="cap">탐색, 카드가 한 줄로 쌓여요</p>
+    </div>
+    <div>
+      <div class="ph">
+        <div class="pt"><b style="color:var(--ink)">책방 잇다</b><button class="btn line sm" type="button">출처 열기</button></div>
+        <div class="pb">
+          <div class="grp">끌림</div>
+          <div class="it"><div class="r"><b>종류</b><span class="sb"><b>●</b>확인됨</span></div><span class="small sub">책방</span></div>
+          <div class="grp">가능</div>
+          <div class="it"><div class="r"><b>영업 시간</b><span class="sb unk"><b>○</b>모름</span></div><span class="small sub">아직 확인된 자료가 없어요</span><span class="small">가까운 확인된 곳: 제민천, 상시 개방</span></div>
+          <div class="grp">편안</div>
+          <div class="it"><div class="r"><b>혼자 이용</b><span class="sb unk"><b>○</b>모름</span></div><span class="small sub">아직 확인된 자료가 없어요</span></div>
+        </div>
+        <div class="sticky"><button class="btn line" type="button">내 메모</button><button class="btn" type="button">후보로 담기</button></div>
+      </div>
+      <p class="cap">상황 카드, 항목 한 줄씩 보여요</p>
+    </div>
+  </div>
+  <table class="spec wtable">
+    <thead><tr><th colspan="2">화면 너비</th><th>달라지는 것</th></tr></thead>
+    <tbody>
+      <tr><td></td><td>컴퓨터</td><td>메뉴는 위. 탐색은 카드 네 줄, 상황 카드는 표로 보인다. 나란히 보기는 후보를 가로로 늘어놓는다</td></tr>
+      <tr><td></td><td>태블릿</td><td>탐색은 카드 두세 줄. 나란히 보기는 후보 3곳까지 가로로 보인다</td></tr>
+      <tr><td></td><td>휴대폰</td><td>메뉴는 아래. 탐색은 카드 한 줄, 상황 카드는 항목 카드를 세로로 쌓는다. 나란히 보기는 후보 2곳씩 넘겨 본다. 지자체 화면은 컴퓨터를 기준으로 한다</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</div>
+
+<div class="fixveil" id="login" hidden>
+  <div class="modal" role="dialog" aria-label="로그인">
+    <h3>담으려면 로그인해요</h3>
+    <div class="ctx" id="loginctx"></div>
+    <p class="small sub">담은 것이 어느 기기에서나 보여요.</p>
+    <div class="stack"><button class="btn" type="button" id="logok">로그인하고 담기</button><button class="btn line" type="button" id="logno">나중에</button></div>
+    <p class="fine">로그인은 담는 순간에만 물어요. 둘러보기에는 필요 없어요.</p>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;
+$('#theme').addEventListener('click',()=>{const d=root.dataset.theme==='dark';root.dataset.theme=d?'light':'dark';$('#theme').textContent=d?'어두운 화면으로 보기':'밝은 화면으로 보기'});
+
+const TODAY='12월 21일',KR='한국관광공사',U={st:'unk'};
+const mk=(v,st,tier,src,d)=>({v,st,tier,src,d:d||'12월 18일'});
+const TIER={'가':'공식','나':'직접 확인','다':'간접'};
+const LAB={hours:'영업 시간',off:'휴무',close:'마지막 입장',solo:'혼자 이용',ret:'돌아오는 교통',crowd:'혼잡한 시간'};
+const VALID={hours:'180일',off:'180일',close:'180일',solo:'180일',ret:'90일',crowd:'90일'};
+const P=[
+{n:'공산성',h:'산성시장, 공산성 일대',k:'산성',c:[1,3],x:440,y:230,end:'17:00',cnt:18,f:{hours:mk('동절기 09:00~17:00','ok','가',KR),off:mk('1월 1일, 설과 추석 당일','ok','가',KR),close:mk('입장 마감 16:30','warn','가',KR)}},
+{n:'북경탕수육',h:'산성시장, 공산성 일대',k:'중식당',c:[1],x:500,y:220,end:'15:00',cnt:10,f:{hours:mk('평일 08:30~15:00, 자료끼리 달라요','warn','가',KR),off:mk('월요일과 목요일 휴무, 자료끼리 달라요','warn','가',KR)}},
+{n:'책방 잇다',h:'제민천 골목',k:'책방',c:[2],x:130,y:140,cnt:14,f:{}},
+{n:'공주산성시장',h:'산성시장, 공산성 일대',k:'시장',c:[1],x:520,y:290,cnt:8,f:{hours:mk('점포마다 달라요','warn','가',KR)}},
+{n:'제민천',h:'제민천 골목',k:'하천 길',c:[2],x:250,y:150,cnt:9,f:{hours:mk('상시 개방','ok','가',KR),off:mk('연중무휴','ok','가',KR)}},
+{n:'베이커리 밤마을',h:'산성시장, 공산성 일대',k:'빵집',c:[1],x:560,y:330,end:'21:00',cnt:7,f:{hours:mk('09:00~21:00','ok','가',KR),off:mk('연중무휴','ok','가',KR)}},
+{n:'단편선',h:'제민천 골목',k:'종류 확인 필요',c:[2],x:200,y:190,cnt:6,f:{}},
+{n:'무령왕릉과 왕릉원',h:'무령왕릉과 왕릉원 일대',k:'유적',c:[3],x:560,y:440,end:'17:00',cnt:5,f:{hours:mk('동절기 09:00~17:00','ok','가',KR)}},
+{n:'광장순대',h:'산성시장, 공산성 일대',k:'순대 식당',c:[1],x:400,y:300,cnt:11,f:{}},
+{n:'부자떡집',h:'제민천 골목',k:'떡집',c:[2],x:160,y:215,cnt:4,f:{}}
+];
+const get=n=>P.find(p=>p.n===n);
+const val=(p,k)=>p.f[k]||U;
+const hasSup=p=>p.c.includes(1)||p.c.includes(3);
+const G={ok:'●',warn:'▲',unk:'○'},GT={ok:'확인됨',warn:'주의',unk:'모름'};
+const sb=st=>`<span class="sb ${st==='ok'?'':st}"><b>${G[st]}</b>${GT[st]}</span>`;
+const supchip=p=>hasSup(p)?'<span class="chip sup">지원 있음</span>':'';
+const GAPK=['hours','off','solo','ret'];
+const gaps=p=>GAPK.filter(k=>val(p,k).st==='unk').length;
+let login=false,pend=null,cand=[],cur='공산성',selName=null,DEP='',lastGov=null,SUPS=[];
+const Q={sup:false,known:false,q:''},memos={};
+let toastT;
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',2600)}
+
+/* 화면 전환 */
+const TABS=['glance','flow','browse','card','compare','canvas','gov','phone'];
+function show(t){if(!TABS.includes(t))t='glance';$$('.scr').forEach(s=>s.hidden=s.id!=='s-'+t);$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));history.replaceState(null,'','#'+t);window.scrollTo(0,0);renderAll()}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();show(a.dataset.go)}});
+
+/* 담기와 로그인 */
+function addCand(names){
+  if(!login){pend=names;$('#loginctx').textContent='방금 누른 것: '+names.join(', ');$('#login').hidden=false;return}
+  let add=0;names.forEach(n=>{if(!cand.includes(n)){cand.push(n);get(n).cnt++;add++}});
+  toast(add?names.length===1?'후보에 담았어요: '+names[0]:'후보에 '+add+'곳을 담았어요':'이미 후보에 있어요');renderAll();
+}
+$('#logok').addEventListener('click',()=>{login=true;$('#login').hidden=true;const n=pend;pend=null;if(n)addCand(n);else renderAll()});
+$('#logno').addEventListener('click',()=>{$('#login').hidden=true;pend=null});
+
+/* 2 탐색 */
+const HT=[230,170,200,150,210,180,160,220,170,190];
+function pass(p){
+  if(Q.sup&&!hasSup(p))return false;
+  if(Q.known&&val(p,'hours').st!=='ok')return false;
+  if(Q.q){const q=Q.q.trim();if(q&&!(p.n.includes(q)||p.h.includes(q)||p.k.includes(q)||(q.includes('지원')&&hasSup(p))))return false}
+  return true;
+}
+function axes(p,full){
+  const h=val(p,'hours'),s=val(p,'solo');
+  return `<span class="ax"><span style="display:grid;grid-template-columns:34px 1fr;gap:6px"><em>끌림</em><span>${p.k}</span></span><span style="display:grid;grid-template-columns:34px 1fr;gap:6px"><em>가능</em><span>${sb(h.st)} ${full&&h.v?h.v:'영업 시간'}</span></span><span style="display:grid;grid-template-columns:34px 1fr;gap:6px"><em>편안</em><span>${sb(s.st)} ${full&&s.v?s.v:'혼자 이용'}</span></span>${DEP?'<span style="display:grid;grid-template-columns:34px 1fr;gap:6px"><em>시간</em><span class="sub">'+DEP+'에서 약 ○분, 확인 필요</span></span>':''}</span>`;
+}
+function rBrowse(){
+  const list=P.filter(pass);
+  $('#feed').innerHTML=list.map(p=>`<div class="sc" role="button" tabindex="0" data-n="${p.n}" aria-pressed="${selName===p.n}" style="--ht:${HT[P.indexOf(p)]}px"><span class="im"><span>장면</span></span><b>${p.n}</b>${hasSup(p)?'<span style="padding:0 4px">'+supchip(p)+'</span>':''}${axes(p)}</div>`).join('');
+  $('#emptyf').style.display=list.length?'none':'block';
+  // 코스
+  const CO=[{id:1,t:'공주 1박 2일 먹놀코스',s:'1박 2일'},{id:2,t:'제민천 책방과 소품샵 코스',s:'당일'},{id:3,t:'공산성과 무령왕릉 역사 걷기',s:'당일'}];
+  $('#courses').innerHTML=CO.filter(c=>!Q.sup||c.id===1||c.id===3).map(c=>{
+    const ps=P.filter(p=>p.c.includes(c.id)),n=k=>ps.filter(p=>val(p,k).st==='ok').length,u=k=>ps.filter(p=>val(p,k).st==='unk').length;
+    return `<article class="cc"><div class="img"><span>대표 장면</span></div><div class="cb"><h3>${c.t}</h3><p class="small sub">${c.s}, 장소 ${ps.length}곳</p>${c.id!==2?'<span><span class="chip sup">지원 있음</span></span>':''}<div class="clues"><span class="small"><b style="color:var(--ink)">끌림</b> 장소 ${ps.length}곳</span><span class="small"><b style="color:var(--ink)">가능</b> 영업 시간 확인됨 ${n('hours')}곳, 모름 ${u('hours')}곳</span><span class="small"><b style="color:var(--ink)">편안</b> 혼자 이용 확인됨 ${n('solo')}곳, 모름 ${u('solo')}곳</span></div><div class="row"><span></span><button class="btn line sm" type="button" data-course="${c.id}">코스 담기</button></div></div></article>`}).join('');
+  // 동네 지도
+  const hoods=[...new Set(P.map(p=>p.h))];
+  $('#hoods').innerHTML=hoods.map(h=>{const ps=P.filter(p=>p.h===h),c=s=>ps.filter(p=>val(p,'hours').st===s).length;return `<div class="dn"><h4>${h}</h4><p class="small sub">장소 ${ps.length}곳, ● ${c('ok')} ▲ ${c('warn')} ○ ${c('unk')}</p></div>`}).join('')+'<p class="small sub" style="margin-top:8px">동네마다 영업 시간 상태를 개수로 그대로 보여요.</p>';
+  let s='<g stroke="var(--line)"><path d="M0 130H700M0 260H700M0 390H700M140 0V520M280 0V520M420 0V520M560 0V520"/></g>';
+  s+='<ellipse cx="190" cy="170" rx="130" ry="90" fill="none" stroke="var(--pale)" stroke-dasharray="6 6"/><text x="190" y="64" text-anchor="middle" style="font:700 12px sans-serif;fill:var(--sub)">제민천 골목</text><ellipse cx="470" cy="260" rx="150" ry="100" fill="none" stroke="var(--pale)" stroke-dasharray="6 6"/><text x="470" y="150" text-anchor="middle" style="font:700 12px sans-serif;fill:var(--sub)">산성시장, 공산성 일대</text><ellipse cx="560" cy="440" rx="90" ry="50" fill="none" stroke="var(--pale)" stroke-dasharray="6 6"/><text x="560" y="500" text-anchor="middle" style="font:700 12px sans-serif;fill:var(--sub)">무령왕릉과 왕릉원 일대</text>';
+  P.forEach(p=>{const st=val(p,'hours').st,x=p.x,y=p.y;let sh=st==='ok'?`<circle cx="${x}" cy="${y}" r="11" fill="var(--ink)"/>`:st==='warn'?`<path d="M${x} ${y-12}L${x+11} ${y+9}L${x-11} ${y+9}Z" fill="var(--ink)"/>`:`<circle cx="${x}" cy="${y}" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`;
+    s+=`<g class="pin" data-n="${p.n}" style="cursor:pointer;opacity:${pass(p)?1:.2}">${sh}<text x="${x+16}" y="${y+4}">${p.n}</text></g>`});
+  $('#mapsvg').innerHTML=s;
+  if(selName)fillSel(selName);
+}
+function fillSel(n){
+  const p=get(n);selName=n;$('#sel').hidden=false;$('#sn').textContent=p.n;$('#sh').textContent=p.h;
+  const h=val(p,'hours'),s=val(p,'solo');
+  $('#sax').innerHTML=`<div>${supchip(p)}</div><div><b style="color:var(--ink)">끌림</b> ${p.k}</div><div><b style="color:var(--ink)">가능</b> ${sb(h.st)} ${h.v||'아직 확인된 자료가 없어요'}</div><div><b style="color:var(--ink)">편안</b> ${sb(s.st)} ${s.v||'아직 확인된 자료가 없어요'}</div>`;
+}
+$('#feed').addEventListener('click',e=>{const t=e.target.closest('.sc');if(t){fillSel(t.dataset.n);rBrowse()}});
+$('#feed').addEventListener('keydown',e=>{if(e.key==='Enter'){const t=e.target.closest('.sc');if(t){fillSel(t.dataset.n);rBrowse()}}});
+$('#mapsvg').addEventListener('click',e=>{const g=e.target.closest('.pin');if(g){fillSel(g.dataset.n);rBrowse()}});
+$('#selx').addEventListener('click',()=>{selName=null;$('#sel').hidden=true;rBrowse()});
+$('#selcard').addEventListener('click',()=>{cur=selName;show('card')});
+$('#seladd').addEventListener('click',()=>addCand([selName]));
+$('#courses').addEventListener('click',e=>{const b=e.target.closest('[data-course]');if(b)addCand(P.filter(p=>p.c.includes(+b.dataset.course)).map(p=>p.n))});
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#seg button').forEach(x=>x.setAttribute('aria-selected',x===b));['feed','list','map'].forEach(v=>$('#v-'+v).hidden=v!==b.dataset.v)});
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;Q[k]=!Q[k];b.setAttribute('aria-pressed',Q[k]);b.classList.toggle('on',Q[k]);rBrowse()});
+$('#q').addEventListener('input',e=>{Q.q=e.target.value;rBrowse()});
+$('#askdep').addEventListener('click',()=>{$('#dep').hidden=!$('#dep').hidden});
+$('#depx').addEventListener('click',()=>{$('#dep').hidden=true});
+$('#depsel').addEventListener('change',e=>{DEP=e.target.value;$('#depnote').textContent=DEP?'출발지 '+DEP:'';rBrowse()});
+
+/* 3 상황 카드 */
+$('#cardsel').innerHTML=P.map(p=>`<option>${p.n}</option>`).join('');
+$('#cardsel').addEventListener('change',e=>{cur=e.target.value;rCard()});
+function alt(p,k){
+  const o=P.filter(q=>q!==p&&q.f[k]&&q.f[k].st==='ok');
+  const a=o.find(q=>q.h===p.h);if(a)return `같은 동네에서 확인된 곳: ${a.n}, ${a.f[k].v}`;
+  if(o[0])return `다른 동네에서 확인된 곳: ${o[0].n}, ${o[0].f[k].v}`;
+  return '같은 항목이 확인된 곳이 아직 없어요';
+}
+function rowH(p,lab,k){
+  const f=val(p,k);
+  if(f.st==='unk')return `<tr class="unk"><td>${lab}</td><td>아직 확인된 자료가 없어요<span class="alt">${alt(p,k)}</span></td><td class="sub">없음</td><td class="sub">없음</td><td>${sb('unk')}</td></tr>`;
+  return `<tr><td>${lab}</td><td>${f.v}</td><td>${f.src}, 등급 ${f.tier} ${TIER[f.tier]}</td><td>${f.d}</td><td>${sb(f.st)}</td></tr>`;
+}
+function rCard(){
+  const p=get(cur);$('#cardsel').value=cur;$('#cn').textContent=p.n;$('#ch').textContent=p.h;
+  $('#cchips').innerHTML=hasSup(p)?'<button class="chip sup" type="button" id="supb">지원 있음, 조건 보기</button>':'<span class="small sub">붙은 지원이 없어요</span>';
+  const same=P.filter(q=>q!==p&&q.h===p.h).map(q=>q.n).join(', ');
+  let h='<tr class="gh"><td colspan="5">끌림</td></tr>';
+  h+=`<tr><td>종류</td><td>${p.k}</td><td>장소 이름 기준, 등급 다 간접</td><td>12월 18일</td><td>${sb('ok')}</td></tr><tr><td>같은 동네</td><td>${same||'없음'}</td><td>동네 기준, 등급 다 간접</td><td>12월 18일</td><td>${sb('ok')}</td></tr>`;
+  h+='<tr class="gh"><td colspan="5">가능</td></tr>'+rowH(p,'영업 시간','hours')+rowH(p,'휴무','off');
+  if(p.f.close)h+=rowH(p,'마지막 입장','close');
+  h+=rowH(p,'돌아오는 교통','ret');
+  h+='<tr class="gh"><td colspan="5">편안</td></tr>'+rowH(p,'혼자 이용','solo')+rowH(p,'혼잡한 시간','crowd');
+  $('#ctb').innerHTML=h;
+  const u=['hours','off','solo','ret','crowd'].filter(k=>val(p,k).st==='unk').length;
+  $('#cnote').textContent=u?`모름 ${u}칸. 담으면 이 장소의 담긴 횟수(${p.cnt}회)에 더해져 지자체가 볼 수 있어요. 누가 담았는지는 저장하지 않아요.`:'모든 칸이 확인되어 있어요.';
+  const rows=Object.keys(p.f).filter(k=>p.f[k].st!=='unk');
+  $('#srcbox').innerHTML='<b style="color:var(--ink)">출처</b>'+(rows.length?rows.map(k=>`<span>${LAB[k]}: ${p.f[k].src}, 등급 ${p.f[k].tier} ${TIER[p.f[k].tier]}, 확인일 ${p.f[k].d}, 유효 ${VALID[k]}</span>`).join(''):'<span class="sub">열 수 있는 출처가 아직 없어요</span>');
+  $('#supbox').innerHTML='<b style="color:var(--ink)">지원 조건</b><span>대상, 신청 기간, 신청 방법은 지자체가 올린 공고를 기준으로 보여요. 항목마다 확인일이 붙고, 180일이 지나면 "오래됨"으로 바뀌어요.</span>'+(SUPS.length?SUPS.map(s=>`<span>${s.n}: ${s.c}, 신청 기간 ${s.p}, 확인일 ${TODAY}</span>`).join(''):'<span class="sub">지원 정보 관리 화면에서 지자체가 입력해요.</span>');
+  $('#memo').value=memos[cur]||'';
+  $('#cadd').lastChild.textContent=cand.includes(cur)?'담았어요':'후보로 담기';
+}
+$('#cchips').addEventListener('click',e=>{if(e.target.closest('#supb')){const b=$('#supbox');b.hidden=!b.hidden}});
+$('#csrc').addEventListener('click',()=>{const b=$('#srcbox');b.hidden=!b.hidden});
+$('#cadd').addEventListener('click',()=>addCand([cur]));
+$('#memo').addEventListener('input',e=>{memos[cur]=e.target.value});
+
+/* 4 나란히 보기 */
+const ROWS=[{l:'동네',g:p=>({v:p.h,st:'ok'})},{l:'종류',g:p=>({v:p.k,st:'ok'})},{l:'영업 시간',g:p=>val(p,'hours')},{l:'휴무',g:p=>val(p,'off')},{l:'마지막 입장',g:p=>val(p,'close')},{l:'혼자 이용',g:p=>val(p,'solo')},{l:'돌아오는 교통',g:p=>val(p,'ret')}];
+function cell(f){return `<span class="v">${f.st==='unk'?'<span class="sub">아직 확인된 자료가 없어요</span>':f.v}</span>${sb(f.st)}`}
+function rCmp(){
+  $('#candchips').innerHTML=P.map(p=>`<button class="chip ${cand.includes(p.n)?'on':''}" type="button" data-n="${p.n}" aria-pressed="${cand.includes(p.n)}">${cand.includes(p.n)?'':'+ '}${p.n}</button>`).join('');
+  const w=$('#cmpwrap');
+  if(cand.length<2){
+    w.innerHTML=cand.length===0?'<div class="hint"><b>아직 담은 곳이 없어요</b>탐색에서 담거나 위 칩을 눌러 후보를 모아요. 2곳 이상이면 나란히 볼 수 있어요.</div>':`<div class="hint"><b>후보가 1곳이에요</b>1곳일 때는 그 장소의 상황 카드로 확인해요. 2곳 이상 담으면 나란히 보기가 열려요.<br><button class="btn sm" type="button" id="onecard" style="margin-top:10px">${cand[0]} 상황 카드 열기</button></div>`;
+    return;
+  }
+  const ps=cand.map(get),diff=[],same=[],unk=[];
+  ROWS.forEach(r=>{const v=ps.map(r.g);if(v.every(x=>x.st==='unk'))unk.push(r);else if(v.every(x=>x.st===v[0].st&&x.v===v[0].v))same.push({r,v});else diff.push({r,v})});
+  const head='<thead><tr><th>항목</th>'+ps.map(p=>`<th>${p.n} ${supchip(p)}</th>`).join('')+'</tr></thead>';
+  let h=`<b style="color:var(--ink)"><i class="n">3</i>다른 항목 ${diff.length}개</b><table class="cmp" style="margin-top:8px">${head}<tbody>`+diff.map(d=>`<tr><td>${d.r.l}</td>${d.v.map(x=>`<td>${cell(x)}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
+  if(!diff.length)h=`<div class="hint"><b>다른 항목이 없어요</b>고른 후보끼리 값이 모두 같거나 모두 모름이에요.</div>`;
+  if(same.length)h+=`<details class="fold"><summary>같은 항목 ${same.length}개 펼치기</summary><table class="cmp">${head}<tbody>`+same.map(d=>`<tr><td>${d.r.l}</td>${d.v.map(x=>`<td>${cell(x)}</td>`).join('')}</tr>`).join('')+'</tbody></table></details>';
+  if(unk.length)h+=`<div class="fold"><b style="color:var(--ink)">아직 아무도 모르는 항목 ${unk.length}개</b><div class="small sub" style="margin-top:4px">${unk.map(r=>r.l).join(', ')}</div></div>`;
+  w.innerHTML=h;
+}
+$('#candchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const n=b.dataset.n;if(cand.includes(n)){cand=cand.filter(x=>x!==n);renderAll()}else addCand([n])});
+$('#cmpwrap').addEventListener('click',e=>{if(e.target.closest('#onecard')){cur=cand[0];show('card')}});
+
+/* 5 하루 캔버스 */
+const K={'식사':['광장순대','북경탕수육','베이커리 밤마을','공주산성시장'],'걷기':['공산성','제민천','무령왕릉과 왕릉원','책방 잇다'],'저녁':['베이커리 밤마을','광장순대']};
+const D=[{t:'1일차',s:[{tm:'12:00',kd:'식사',n:'광장순대',m:'fx'},{tm:'14:00',kd:'걷기',n:'책방 잇다',m:'op'},{tm:'18:00',kd:'저녁',n:null,m:'gap'}]},{t:'2일차',s:[{tm:'09:30',kd:'식사',n:'북경탕수육',m:'fx'},{tm:'11:00',kd:'걷기',n:'공산성',m:'fx'},{tm:'18:00',kd:'저녁',n:null,m:'gap'}]}];
+let UNDO=null,PANEL=null;
+const allSlots=()=>D.flatMap(d=>d.s);
+function stLine(p){const h=val(p,'hours');return sb(h.st)+' '+(h.v||'영업 시간')}
+function rCanvas(){
+  $('#pcands').innerHTML=cand.length?'<div class="candchips" style="margin:0">'+cand.map(n=>`<span class="chip">${n}</span>`).join('')+'</div><p style="margin-top:8px">담은 곳이 후보 열기에서 먼저 나와요.</p>':'탐색에서 담으면 여기에 쌓여요. 담지 않아도 빈칸에서 바로 고를 수 있어요.';
+  $('#days').innerHTML=D.map((d,di)=>{
+    let h=`<div class="dblock"><h4>${d.t}</h4>`;
+    d.s.forEach((s,si)=>{
+      const p=s.n?get(s.n):null;
+      if(s.m==='gap'){
+        const prev=d.s.slice(0,si).reverse().find(x=>x.n&&get(x.n).end);
+        const note=prev&&get(prev.n).end<s.tm?`<span class="sub">${prev.n}은 ${get(prev.n).end}에 닫아요</span>`:'';
+        h+=`<div class="slotc gap"><time>${s.tm}</time><div class="nm2"><span class="sub">빈칸, 아직 못 정했어요</span>${note}</div><div class="btns"><button class="btn line sm" type="button" data-a="open" data-d="${di}" data-i="${si}">후보 열기</button></div></div>`;
+      }else{
+        const fx=s.m==='fx';
+        h+=`<div class="slotc ${s.m}"><time>${s.tm}</time><div class="nm2"><b>${s.n}</b><span>${stLine(p)}</span></div><div class="btns"><span class="mk" style="font-size:12px;font-weight:700;color:var(--ink);align-self:center">${fx?'고정':'후보'}</span><button class="btn line sm" type="button" data-a="away" data-d="${di}" data-i="${si}">여기 말고</button><button class="btn line sm" type="button" data-a="tog" data-d="${di}" data-i="${si}">${fx?'고정 풀기':'고정하기'}</button></div></div>`;
+      }
+    });
+    const last=[...d.s].reverse().find(x=>x.n);let lt='고정이나 후보로 정한 곳이 없어요',rt='아직 확인된 자료가 없어요';
+    if(last){const q=get(last.n);lt=q.end?`${q.n} ${q.end}`:`${q.n}, 종료 시각은 아직 확인된 자료가 없어요`;const r=val(q,'ret');if(r.st!=='unk')rt=`${r.v} ${sb(r.st)}`}
+    h+=`<div class="ev"><b><i class="n">5</i>${d.t} 저녁 구간</b><span>해 지는 시각: 아직 확인된 자료가 없어요</span><span>마지막 장소가 끝나는 시각: ${lt}</span><span>돌아오는 교통: ${rt}</span></div></div>`;
+    return h;
+  }).join('');
+  const sl=allSlots(),pl=sl.filter(s=>s.n),fx=sl.filter(s=>s.m==='fx').length,op=sl.filter(s=>s.m==='op').length,gp=sl.filter(s=>s.m==='gap').length;
+  $('#meter').innerHTML=`고정 <b>${fx}</b> 후보 <b>${op}</b> 빈칸 <b>${gp}</b>`;
+  const c=(k,s)=>pl.filter(x=>val(get(x.n),k).st===s).length;
+  $('#axes').innerHTML=`<div class="axcell"><b>끌림</b><span>고정 ${fx}곳, 후보 ${op}곳, 빈칸 ${gp}칸</span></div><div class="axcell"><b>가능</b><span>영업 시간 확인됨 ${c('hours','ok')}곳, 주의 ${c('hours','warn')}곳, 모름 ${c('hours','unk')}곳</span><span>돌아오는 교통 확인됨 ${c('ret','ok')}곳, 모름 ${c('ret','unk')}곳</span></div><div class="axcell"><b>편안</b><span>혼자 이용 확인됨 ${c('solo','ok')}곳, 모름 ${c('solo','unk')}곳</span></div>`;
+  rPanel();
+}
+function rPanel(){
+  if(!PANEL){$('#rph').textContent='후보 열기';$('#rpt').textContent='고정이나 후보 칸의 "여기 말고", 빈칸의 "후보 열기"를 누르면 같은 칸에 들어갈 수 있는 곳이 여기에 나와요.';$('#rpl').innerHTML='';return}
+  const s=D[PANEL.d].s[PANEL.i],gap=s.m==='gap';
+  $('#rph').textContent=gap?'후보 열기':'여기 말고';
+  $('#rpt').textContent=`${D[PANEL.d].t} ${s.tm} ${s.kd} 칸${s.n?', 지금은 '+s.n:''}`;
+  const used=allSlots().map(x=>x.n);
+  const list=K[s.kd].filter(n=>!used.includes(n)).sort((a,b)=>cand.includes(b)-cand.includes(a));
+  $('#rpl').innerHTML=(list.length?list:[]).map(n=>{const p=get(n),h=val(p,'hours'),so=val(p,'solo');return `<div class="altrow"><div class="row" style="justify-content:flex-start;gap:6px"><b>${n}</b>${cand.includes(n)?'<span class="chip">내 후보</span>':''}${supchip(p)}</div><span><b style="color:var(--ink)">끌림</b> ${p.k}</span><span><b style="color:var(--ink)">가능</b> ${sb(h.st)} ${h.v||'영업 시간'}</span><span><b style="color:var(--ink)">편안</b> ${sb(so.st)} 혼자 이용</span><button class="btn sm" type="button" data-pick="${n}">${gap?'이곳으로 고정':'이곳으로 바꾸기'}</button></div>`}).join('')||'<div class="hint">같은 칸에 넣을 수 있는 곳이 더 없어요.</div>';
+  if(UNDO)$('#rpl').insertAdjacentHTML('afterbegin',`<div class="okline"><span>${UNDO.msg}</span><button class="btn line sm" type="button" id="undo">되돌리기</button></div>`);
+}
+$('#days').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d,i=+b.dataset.i,s=D[d].s[i];
+  if(b.dataset.a==='tog'){s.m=s.m==='fx'?'op':'fx';renderAll()}
+  else{PANEL={d,i};UNDO=null;renderAll()}
+});
+$('#rpl').addEventListener('click',e=>{
+  if(e.target.closest('#undo')&&UNDO){const u=UNDO,s=D[u.d].s[u.i];s.n=u.pn;s.m=u.pm;UNDO=null;PANEL=null;renderAll();toast('되돌렸어요');return}
+  const b=e.target.closest('[data-pick]');if(!b||!PANEL)return;
+  const s=D[PANEL.d].s[PANEL.i],pn=s.n,pm=s.m;
+  s.n=b.dataset.pick;if(s.m==='gap')s.m='fx';
+  UNDO={d:PANEL.d,i:PANEL.i,pn,pm,msg:pn?`바꿨어요. 이전 ${pn}, 지금 ${s.n}. 세 축 사실을 다시 셌어요.`:`고정했어요: ${s.n}. 세 축 사실을 다시 셌어요.`};
+  renderAll();
+});
+
+/* 6 지자체 */
+$('#gplace').innerHTML=P.map(p=>`<option>${p.n}</option>`).join('');
+function badge(f){return `<span class="sb ${f.st==='ok'?'':f.st}" style="padding:0 7px"><b>${G[f.st]}</b></span>`}
+function rGov(){
+  const ord=[...P].sort((a,b)=>b.cnt*gaps(b)-a.cnt*gaps(a));
+  $('#gtb').innerHTML=ord.map(p=>`<tr data-n="${p.n}" class="${p.n===lastGov?'sel':''}"><td class="nm">${p.n}<div class="small sub" style="font-weight:500">${p.h}</div></td><td><span class="bar3" style="width:${p.cnt*3}px"></span>${p.cnt}회</td>${GAPK.map(k=>`<td>${badge(val(p,k))}</td>`).join('')}<td>${gaps(p)}칸</td></tr>`).join('');
+  const hs=[['제민천 골목',150,165],['산성시장, 공산성 일대',430,150],['무령왕릉과 왕릉원 일대',560,265]];
+  let s='<g stroke="var(--line)"><path d="M0 110H700M0 220H700M175 0V330M350 0V330M525 0V330"/></g>';
+  hs.forEach(([h,x,y])=>{const ps=P.filter(p=>p.h===h),g=ps.reduce((a,p)=>a+gaps(p),0),c=ps.reduce((a,p)=>a+p.cnt,0),r=Math.min(52,14+g*2.2);
+    s+=`<ellipse cx="${x}" cy="${y}" rx="125" ry="82" fill="none" stroke="var(--pale)" stroke-dasharray="6 6"/><circle cx="${x}" cy="${y-8}" r="${r}" fill="var(--ink)"/><text x="${x}" y="${y-3}" text-anchor="middle" style="fill:var(--on-ink);font-size:15px;font-weight:700">${g}</text><text x="${x}" y="${y-100+14}" text-anchor="middle">${h}</text><text class="s" x="${x}" y="${y+Math.max(r,30)+14}" text-anchor="middle">빈칸 ${g}칸, 담긴 ${c}회</text>`});
+  $('#govsvg').innerHTML=s;
+}
+$('#gtb').addEventListener('click',e=>{const t=e.target.closest('tr');if(!t)return;lastGov=t.dataset.n;$('#gplace').value=lastGov;gtab('in')});
+function gtab(g){$$('#gseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));['map','in','sup'].forEach(x=>$('#g-'+x).hidden=x!==g);if(g==='map')rGov()}
+$('#gseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)gtab(b.dataset.g)});
+$('#gsave').addEventListener('click',()=>{
+  const p=get($('#gplace').value),ch=[];
+  GAPK.forEach(k=>{const el=$('#gi-'+k),v=el.value.trim();if(v){p.f[k]=mk(v,'ok','가','지자체 입력',TODAY);ch.push(LAB[k]);el.value=''}});
+  $('#gok').hidden=false;lastGov=p.n;
+  $('#gokt').textContent=ch.length?`${p.n}의 ${ch.join(', ')} 칸이 확인됨으로 바뀌었어요. 여행자 카드에 바로 보여요.`:'입력한 칸이 없어요. 바꿀 칸에 값을 적어 주세요.';
+  $('#gsee').hidden=!ch.length;renderAll();
+});
+$('#gsee').addEventListener('click',()=>{cur=$('#gplace').value;show('card')});
+$('#ssave').addEventListener('click',()=>{
+  const n=$('#si-n').value.trim(),c=$('#si-c').value.trim(),p=$('#si-p').value.trim();
+  if(!n){toast('지원 이름을 적어 주세요');return}
+  if(!SUPS.length)$('#stb').innerHTML='';SUPS.push({n,c:c||'입력 없음',p:p||'입력 없음'});
+  $('#stb').insertAdjacentHTML('beforeend',`<tr><td class="nm">${n}</td><td>${c||'입력 없음'}</td><td>${p||'입력 없음'}</td><td>${TODAY}</td><td>${sb('ok')}</td></tr>`);
+  ['n','c','p'].forEach(k=>$('#si-'+k).value='');toast('지원 정보를 올렸어요');
+});
+
+function renderAll(){
+  $$('#cc1,#cc2,#cc3,#cc4').forEach(e=>e.textContent=cand.length);
+  $('#whotxt').textContent=login?'로그인함':'로그인 전';
+  if(!$('#s-browse').hidden)rBrowse();
+  if(!$('#s-card').hidden)rCard();
+  if(!$('#s-compare').hidden)rCmp();
+  if(!$('#s-canvas').hidden)rCanvas();
+  if(!$('#s-gov').hidden&&!$('#g-map').hidden)rGov();
+}
+show(TABS.includes(location.hash.slice(1))?location.hash.slice(1):'glance');
+})();
+</script>
+</body>
+</html>
