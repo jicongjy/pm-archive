@@ -148,12 +148,24 @@ create table public.plan_items (
   kind              text not null check (kind in ('place','move','stay','memo')),
   place_id          text references public.places,
   custom_name       text,
-  details           jsonb not null default '{}'::jsonb,   -- 이동 수단, 숙소, 예약 메모
+  details           jsonb not null default '{}'::jsonb check (octet_length(details::text) <= 2000),   -- 이동 수단, 숙소, 예약 메모
   visited_at        timestamptz,
   original_place_id text references public.places,
   check (kind <> 'place' or place_id is not null or custom_name is not null)
 );
 create index plan_items_plan on public.plan_items (plan_id, day_no, start_min);
+
+-- 후기의 선택 답은 화면에 있는 항목과 문구만 받는다. 화면 문구가 바뀌면 여기도 바꾼다
+create function public.valid_answers(a jsonb) returns boolean
+language sql immutable set search_path = '' as $$
+  select case when jsonb_typeof(a) <> 'object' then false else not exists (
+    select 1 from jsonb_each(a) as x(k, v)
+    where not coalesce(case k
+      when 'seat'   then v in ('"1인분이 됐어요"', '"혼자 앉을 자리가 있었어요"', '"혼자 앉기 어려웠어요"')
+      when 'people' then v in ('"혼자 온 사람이 있었어요"', '"한적했어요"', '"붐벼서 눈치가 보였어요"')
+      when 'way'    then v in ('"큰길로 돌아왔어요"', '"어두운 길이 있었어요"')
+    end, false)) end
+$$;
 
 create table public.reviews (
   id            uuid primary key default gen_random_uuid(),
@@ -163,7 +175,7 @@ create table public.reviews (
   plan_item_id  uuid references public.plan_items on delete set null,
   visit_month   date not null check (extract(day from visit_month) = 1),
   visit_part    text not null check (visit_part in ('early','mid','late')),
-  answers       jsonb not null default '{}'::jsonb check (jsonb_typeof(answers) = 'object'),
+  answers       jsonb not null default '{}'::jsonb check (public.valid_answers(answers)),
   body          text check (char_length(body) <= 300),
   hidden        boolean not null default false,
   hidden_at     timestamptz,
@@ -175,9 +187,17 @@ create table public.reviews (
 );
 create index reviews_place on public.reviews (place_id) where not hidden;
 
+create table public.review_blocks (                 -- 숨겨진 후기를 지웠을 때, 같은 곳 같은 때 다시 쓰지 못하게 남긴다
+  user_id       uuid not null references public.profiles on delete cascade,
+  place_id      text,
+  collection_id text,
+  visit_month   date not null,
+  visit_part    text not null
+);
+
 create table public.reports (
   id          uuid primary key default gen_random_uuid(),
-  review_id   uuid not null references public.reviews on delete cascade,
+  review_id   uuid references public.reviews on delete set null,     -- 후기가 지워져도 신고 기록은 남는다
   reporter_id uuid default auth.uid() references public.profiles on delete set null,
   reason      text not null check (reason in ('personal','defamation','ad','wrong','other')),
   detail      text check (char_length(detail) <= 300),
@@ -191,7 +211,7 @@ declare t text;
 begin
   foreach t in array array['places','opening_hours','closed_dates','verified_facts','collections',
     'collection_places','banners','support_guides','sync_log','profiles','saved_places','trips',
-    'plans','plan_items','reviews','reports']
+    'plans','plan_items','reviews','review_blocks','reports']
   loop
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on table public.%I from anon, authenticated', t);
@@ -200,15 +220,23 @@ begin
 end $$;
 
 -- 모두 읽기
-grant select on public.places, public.opening_hours, public.closed_dates, public.verified_facts,
+grant select on public.places, public.opening_hours, public.closed_dates,
   public.collections, public.collection_places, public.banners, public.support_guides
   to anon, authenticated;
+-- 확인한 정보의 source_note는 운영자 메모라 내보내지 않는다
+grant select (place_id, item, value, checked_on, method) on public.verified_facts to anon, authenticated;
 create policy read_all on public.places         for select using (not hidden and source_visible);
-create policy read_all on public.opening_hours  for select using (true);
-create policy read_all on public.closed_dates   for select using (true);
-create policy read_all on public.verified_facts for select using (true);
+-- 아래 안쪽 조회에도 장소와 코스의 읽기 규칙이 적용되어, 숨긴 것의 하위 줄은 함께 가려진다
+create policy read_all on public.opening_hours for select
+  using (exists (select 1 from public.places p where p.id = opening_hours.place_id));
+create policy read_all on public.closed_dates for select
+  using (exists (select 1 from public.places p where p.id = closed_dates.place_id));
+create policy read_all on public.verified_facts for select
+  using (exists (select 1 from public.places p where p.id = verified_facts.place_id));
 create policy read_all on public.collections    for select using (not hidden);
-create policy read_all on public.collection_places for select using (true);
+create policy read_all on public.collection_places for select
+  using (exists (select 1 from public.collections c where c.id = collection_places.collection_id)
+     and exists (select 1 from public.places p where p.id = collection_places.place_id));
 create policy read_all on public.banners        for select using (not hidden);
 create policy read_all on public.support_guides for select using (not hidden);
 
@@ -239,8 +267,34 @@ create policy own on public.plan_items for all to authenticated
 grant select, delete on public.reviews to authenticated;
 grant insert (place_id, collection_id, plan_item_id, visit_month, visit_part, answers, body) on public.reviews to authenticated;
 grant update (visit_month, visit_part, answers, body) on public.reviews to authenticated;
-create policy own on public.reviews for all to authenticated
-  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy own_read on public.reviews for select to authenticated using (user_id = (select auth.uid()));
+create policy own_insert on public.reviews for insert to authenticated with check (user_id = (select auth.uid()));
+-- 숨겨진 후기는 고칠 수 없다. 지우는 것은 된다
+create policy own_update on public.reviews for update to authenticated
+  using (user_id = (select auth.uid()) and not hidden) with check (user_id = (select auth.uid()));
+create policy own_delete on public.reviews for delete to authenticated using (user_id = (select auth.uid()));
+
+create function public.guard_review() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if tg_op = 'DELETE' then
+    if old.hidden and exists (select 1 from public.profiles p where p.id = old.user_id) then
+      insert into public.review_blocks values
+        (old.user_id, old.place_id, old.collection_id, old.visit_month, old.visit_part);
+    end if;
+    return old;
+  end if;
+  if exists (select 1 from public.review_blocks b where b.user_id = new.user_id
+             and b.place_id is not distinct from new.place_id
+             and b.collection_id is not distinct from new.collection_id
+             and b.visit_month = new.visit_month and b.visit_part = new.visit_part) then
+    raise exception 'review_blocked';
+  end if;
+  return new;
+end $$;
+revoke all on function public.guard_review() from public, anon, authenticated;
+create trigger guard_review before insert or update or delete on public.reviews
+  for each row execute function public.guard_review();
 
 grant insert (review_id, reason, detail) on public.reports to authenticated;
 create policy own_insert on public.reports for insert to authenticated
@@ -252,7 +306,12 @@ create view public.public_reviews as
          coalesce(p.display_name, '탈퇴한 사용자') as author
   from public.reviews r
   left join public.profiles p on p.id = r.user_id
-  where not r.hidden;
+  where not r.hidden
+    -- 표 주인의 권한으로 읽으므로, 숨긴 장소와 코스의 후기는 여기서 직접 거른다
+    and (r.place_id is null or exists (select 1 from public.places x
+          where x.id = r.place_id and not x.hidden and x.source_visible))
+    and (r.collection_id is null or exists (select 1 from public.collections c
+          where c.id = r.collection_id and not c.hidden));
 revoke all on public.public_reviews from anon, authenticated;
 grant select on public.public_reviews to anon, authenticated, service_role;
 

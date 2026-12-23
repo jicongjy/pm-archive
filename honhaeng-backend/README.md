@@ -5,7 +5,7 @@
 | 순서 | 할 일 | 확인 |
 |---|---|---|
 | 1 | Supabase 프로젝트를 만든다(서울, Free) | 대시보드에 프로젝트가 보인다 |
-| 2 | SQL Editor에 `001_tables.sql` 전체를 붙여 넣고 실행 | Table Editor에 `places` 등 16개 표 |
+| 2 | SQL Editor에 `001_tables.sql` 전체를 붙여 넣고 실행 | Table Editor에 `places` 등 17개 표 |
 | 3 | 저장소의 `.env`에 `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` 두 줄 추가 | 비밀 키는 대화창이나 화면 코드에 넣지 않는다 |
 | 4 | `python3 honhaeng-backend/load_places.py --details` | 다섯 지역 983곳 |
 | 5 | `python3 honhaeng-backend/load_places.py` | 전국 약 52,000곳 |
@@ -24,7 +24,7 @@
 
 2026-12-23에 이 컴퓨터의 임시 DB에서 Supabase의 로그인 부분을 흉내 내어 시험했다.
 
-- 확인함: 표 생성, 접근 제한과 탈퇴 26가지, 받아 넣기 코드의 다시 실행(운영자 칸 유지), 전국 52,145곳 받기(저장 없이)
+- 확인함: 표 생성, 접근 제한과 탈퇴 38가지, 받아 넣기 코드의 다시 실행(운영자 칸 유지), 전국 52,145곳 받기(저장 없이)
 - 확인 못 함: 실제 Supabase에서의 실행, 구글 로그인, 탈퇴 함수의 권한, 전국 저장
 
 ## 아직 없는 것
