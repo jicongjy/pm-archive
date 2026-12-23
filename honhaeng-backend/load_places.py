@@ -126,7 +126,8 @@ def send(env, table, rows, upsert=True):
                "Prefer": "return=minimal" + (",resolution=merge-duplicates" if upsert else "")}
     if not key.startswith("sb_"):  # 예전 방식의 키는 이 줄이 더 필요하다
         headers["Authorization"] = "Bearer " + key
-    url = env["SUPABASE_URL"].rstrip("/") + "/rest/v1/" + table + ("?on_conflict=id" if upsert else "")
+    base = re.sub(r"/rest/v1$", "", env["SUPABASE_URL"].rstrip("/"))  # API 주소를 적어도 된다
+    url = base + "/rest/v1/" + table + ("?on_conflict=id" if upsert else "")
     request = urllib.request.Request(url, data=json.dumps(rows).encode(), headers=headers, method="POST")
     try:
         urllib.request.urlopen(request, timeout=60).close()
