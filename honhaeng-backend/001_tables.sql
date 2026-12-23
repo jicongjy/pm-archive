@@ -277,6 +277,12 @@ create policy own_delete on public.reviews for delete to authenticated using (us
 create function public.guard_review() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
+  -- 같은 사람의 지우기와 다시 쓰기가 동시에 들어와도 한 번에 하나씩 처리한다
+  if tg_op = 'DELETE' then
+    perform pg_advisory_xact_lock(hashtextextended(old.user_id::text, 0));
+  else
+    perform pg_advisory_xact_lock(hashtextextended(new.user_id::text, 0));
+  end if;
   if tg_op = 'DELETE' then
     if old.hidden and exists (select 1 from public.profiles p where p.id = old.user_id) then
       insert into public.review_blocks values
