@@ -16,12 +16,18 @@
 
 `sync_places.py`가 지난 성공일 하루 전부터 오늘까지 바뀐 곳만 받아 반영한다. 내려간 곳은 지우지 않고 가린다. 직접 실행: `python3 honhaeng-backend/sync_places.py`
 
-자동 실행은 `.github/workflows/honhaeng-sync.yml`(매일 04:30)이다. 켜려면 두 가지가 필요하다.
+자동 실행은 개발용 Mac의 예약(매일 10:00)이다. 잠자던 Mac은 깨어날 때 실행하고, 전원이 꺼져 있던 날의 변경은 다음 실행 때 함께 받는다.
 
-| 순서 | 할 일 |
+| 항목 | 내용 |
 |---|---|
-| 1 | GitHub 저장소의 Settings, Secrets and variables, Actions에서 `PUBLIC_DATA`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` 세 개를 만든다. 값은 `.env`의 것 |
-| 2 | 워크플로와 `honhaeng-backend` 폴더를 `main` 브랜치에 올린다. 그전에는 예약이 돌지 않는다 |
+| 예약 파일 | `~/Library/LaunchAgents/com.honhaeng.sync.plist`(저장소 밖) |
+| 기록 | `~/Library/Logs/honhaeng-sync.log`, 실패하면 Mac 알림 |
+| 바로 실행 | `launchctl kickstart gui/$(id -u)/com.honhaeng.sync` |
+| 끄기 | `launchctl bootout gui/$(id -u)/com.honhaeng.sync` 뒤 예약 파일 삭제 |
+
+예약은 저장소 폴더의 코드와 `.env`를 그대로 쓴다. 폴더를 옮기면 예약 파일의 경로도 고친다.
+
+GitHub Actions 예약(`.github/workflows/honhaeng-sync.yml`)은 꺼 두었다. 2026-12-23에 두 번 모두 공공데이터 접속이 끊겼다(해외 서버 차단으로 추정, 확인 못 함). 서비스를 공개할 때 한국에 있는 서버로 옮긴다.
 
 31일 넘게 받지 못하면 멈춘다. 그때는 `load_places.py`로 전체를 다시 받는다.
 
@@ -44,6 +50,6 @@
 
 ## 아직 없는 것
 
-- 매일 받기의 자동 예약 켜기(손으로 실행은 12-23에 성공: 고친 곳 1,967, 상세 다시 받음 21). GitHub 서버에서 공공데이터에 접속되는지, 실제로 가려지는 장소가 있을 때의 동작은 확인 못 함
+- 서비스용 서버에서 매일 받기(지금은 Mac 예약. 12-23 예약 실행 성공: 고친 곳 1,967, 상세 다시 받음 21). 실제로 가려지는 장소가 있을 때의 동작, 10:00 자동 시작은 확인 못 함
 - 전국 장소의 영업시간 같은 상세 정보(곳마다 따로 불러야 한다)
 - 사진이 없는 곳, 지역 코드가 없는 곳(약 1,000곳) 처리
