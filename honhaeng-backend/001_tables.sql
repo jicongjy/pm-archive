@@ -166,6 +166,8 @@ language sql immutable set search_path = '' as $$
       when 'way'    then v in ('"큰길로 돌아왔어요"', '"어두운 길이 있었어요"')
     end, false)) end
 $$;
+-- 새 항목의 자동 공개를 끈 프로젝트에서도 후기 저장이 되도록 직접 허용한다
+grant execute on function public.valid_answers(jsonb) to authenticated, service_role;
 
 create table public.reviews (
   id            uuid primary key default gen_random_uuid(),
