@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>혼행 로딩과 오류 화면</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--canvas:#DEDEDB;--bg:#FFFFFF;--ink:#161616;--sub:#767676;--line:#E9E9E6;--soft:#F3F3F1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,figure,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.35}
+h1{font-size:26px}h2{font-size:20px}h3{font-size:18px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+main{max-width:1120px;margin:0 auto;padding:32px 20px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.card{background:var(--bg);border-radius:20px;padding:22px;min-width:0}
+header.card p,.lead{color:var(--sub)}
+section{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.shot{display:flex;flex-direction:column;gap:8px;min-width:0}
+figcaption{font-weight:700}
+.screen{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-height:440px}
+.top{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.top b{font-size:17px;letter-spacing:-.03em}
+.menu{display:flex;margin-left:auto}
+.menu span{font-size:12px;font-weight:600;color:var(--sub);padding:5px 9px;border-radius:999px;white-space:nowrap}
+.menu span.on{background:var(--soft);color:var(--ink)}
+.body{flex:1;display:flex;flex-direction:column;padding:18px}
+.msg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.msg svg{max-width:100%;margin-bottom:8px}
+.s{color:var(--sub)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#FFFFFF;border-radius:999px;padding:10px 20px;font-weight:600;min-height:44px}
+.btn.line{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.band{background:var(--soft);border-radius:16px;padding:10px 14px;text-align:center;font-weight:600;font-size:14px}
+.search{display:flex;gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--sub)}
+.pick{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.links{display:grid;gap:8px;margin-top:12px}
+.links button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--soft);border:0;border-radius:16px;padding:14px 16px}
+.links b,.links em{display:block}.links em{font-style:normal;color:var(--sub);font-size:13px}
+/* 1안 */
+.draw .bar{animation:drop 2.4s ease-in-out infinite}
+.draw .ring{stroke-dasharray:34;transform:rotate(-90deg);transform-origin:14px 17px;animation:draw 2.4s ease-in-out infinite}
+@keyframes drop{0%{opacity:0;transform:translateY(-4px)}20%,85%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes draw{0%,15%{stroke-dashoffset:34;opacity:0}20%{opacity:1}65%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+/* 2안 */
+.spin .ring{stroke-dasharray:24 10;transform-origin:14px 17px;animation:turn 1.2s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+/* 3안 */
+.sk{display:block;border-radius:16px;background:linear-gradient(100deg,var(--soft) 35%,var(--bg) 50%,var(--soft) 65%) 0 0/300% 100%;animation:shine 1.6s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.hero{height:150px}.head{height:18px;width:45%;margin:18px 0 12px}
+.sk-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sk.img{aspect-ratio:4/3}.sk.t{height:12px;margin-top:8px}.sk.u{height:10px;width:60%;margin-top:6px}
+/* 표와 흐름 */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--sub);font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700}
+.flow ol{display:grid;gap:22px;margin:16px 0 12px}
+.flow li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);gap:10px;align-items:center}
+.flow .q{border:1px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:600}
+.flow li+li::before{content:"\2193";position:absolute;left:18px;top:-23px;color:var(--sub)}
+.flow .no{color:var(--sub);font-size:13px;text-align:center}
+.flow .no::after{content:" \2192"}
+.flow b{background:var(--soft);border-radius:16px;padding:10px 14px}
+.end{color:var(--sub)}
+@media (max-width:640px){
+ main{padding:20px 12px 48px;gap:32px}
+ .card{padding:16px}
+ h1{font-size:22px}
+ thead{display:none}
+ table,tbody,tr,td{display:block}
+ tr{border-bottom:1px solid var(--line);padding:10px 0}
+ tbody tr:last-child{border-bottom:0}
+ td{border:0;padding:3px 0}
+ td::before{content:attr(data-h);display:block;color:var(--sub);font-size:12px;font-weight:600}
+ .flow li{grid-template-columns:minmax(0,1fr);gap:4px}
+ .flow .no{text-align:left;padding-left:14px}
+ .flow .no::after{content:" \2193"}
+ .flow b{margin-left:14px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .draw .ring{stroke-dasharray:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="card"><h1>혼행 로딩과 오류 화면</h1><p>기다릴 때, 길을 잃었을 때, 문제가 생겼을 때, 아직 비어 있을 때 보이는 화면이에요.</p></header>
+<div class="card flow"><h2>어떤 화면이 나오나</h2>
+<ol>
+<li><span class="q">주소에 맞는 화면이 있나요?</span><span class="no">없으면</span><b>없는 주소 화면</b></li>
+<li><span class="q">인터넷이 연결돼 있나요?</span><span class="no">끊겼으면</span><b>인터넷 끊김 화면</b></li>
+<li><span class="q">정보를 받아 왔나요?</span><span class="no">기다리는 중이면</span><b>로딩 화면</b></li>
+<li><span class="q">받아 오는 데 성공했나요?</span><span class="no">실패하면</span><b>불러오기 실패 화면</b></li>
+<li><span class="q">볼 수 있는 기록인가요?</span><span class="no">아니면</span><b>권한 없음 화면</b></li>
+<li><span class="q">보여 줄 내용이 있나요?</span><span class="no">없으면</span><b>빈 화면</b></li>
+</ol><p class="end">모두 통과하면 원래 화면을 보여요.</p></div>
+<section id="loading"><h2>로딩 애니메이션 3안</h2><p class="lead">화면을 처음 불러오는 동안 보이는 모습이에요.</p><div class="grid"><figure class="shot"><figcaption>1안. 심볼 그리기</figcaption>
+<div class="screen "><div class="top"><svg class="" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect class="bar" x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="#161616"/><circle class="ring" cx="14" cy="17" r="5.4" fill="none" stroke="#161616" stroke-width="2.6"/></svg><b>혼행</b><div class="menu"><span class="on">홈</span><span class="">탐색</span><span class="">일정 짜기</span></div></div><div class="body"><div class="msg" role="status"><svg class="draw" width="96" height="96" viewBox="0 0 28 28" aria-hidden="true"><rect class="bar" x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="#161616"/><circle class="ring" cx="14" cy="17" r="5.4" fill="none" stroke="#161616" stroke-width="2.6"/></svg><p class="s">불러오고 있어요</p></div></div></div></figure><figure class="shot"><figcaption>2안. 도는 동그라미</figcaption>
+<div class="screen "><div class="top"><svg class="" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect class="bar" x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="#161616"/><circle class="ring" cx="14" cy="17" r="5.4" fill="none" stroke="#161616" stroke-width="2.6"/></svg><b>혼행</b><div class="menu"><span class="on">홈</span><span class="">탐색</span><span class="">일정 짜기</span></div></div><div class="body"><div class="msg" role="status"><svg class="spin" width="96" height="96" viewBox="0 0 28 28" aria-hidden="true"><rect class="bar" x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="#161616"/><circle class="ring" cx="14" cy="17" r="5.4" fill="none" stroke="#161616" stroke-width="2.6"/></svg><p class="s">불러오고 있어요</p></div></div></div></figure><figure class="shot"><figcaption>3안. 회색 빈 틀</figcaption>
+<div class="screen "><div class="top"><svg class="" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect class="bar" x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="#161616"/><circle class="ring" cx="14" cy="17" r="5.4" fill="none" stroke="#161616" stroke-width="2.6"/></svg><b>혼행</b><div class="menu"><span class="on">홈</span><span class="">탐색</span><span class="">일정 짜기</span></div></div><div class="body"><div role="status" aria-label="불러오고 있어요"><i class="sk hero"></i><i class="sk head"></i><div class="sk-row"><div class="sk-card"><i class="sk img"></i><i class="sk t"></i><i class="sk u"></i></div><div class="sk-card"><i class="sk img"></i><i class="sk t"></i><i class="sk u"></i></div><div class="sk-card"><i class="sk img"></i><i class="sk t"></i><i class="sk u"></i></div></div></div></div></div></figure></div><div class="card"><table><thead><tr><th>안</th><th>움직임</th><th>어울리는 곳</th><th>약점</th></tr></thead><tbody><tr><td data-h="안">1안. 심볼 그리기</td><td data-h="움직임">가로획이 내려앉고 동그라미가 그려져요</td><td data-h="어울리는 곳">처음 들어올 때</td><td data-h="약점">짧게 끝나면 그리다 만 것처럼 보여요</td></tr><tr><td data-h="안">2안. 도는 동그라미</td><td data-h="움직임">가로획은 그대로, 동그라미 선이 돌아요</td><td data-h="어울리는 곳">버튼을 누른 뒤처럼 짧은 기다림</td><td data-h="약점">화면 구조를 미리 알 수 없어요</td></tr><tr><td data-h="안">3안. 회색 빈 틀</td><td data-h="움직임">실제 배치와 같은 틀 위로 옅은 빛이 지나가요</td><td data-h="어울리는 곳">홈, 탐색처럼 카드가 많은 화면</td><td data-h="약점">화면마다 틀을 따로 만들어야 해요</td></tr></tbody></table></div></section><section id="notfound"><h2>없는 주소 화면 3안</h2><p class="lead">주소가 잘못됐거나 사라진 화면에 들어왔을 때예요.</p><div class="grid"><figure class="shot"><figcaption>1안. 심볼과 한 문장</figcaption>
+<div class="screen "><div class="top"><svg class="" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect class="bar" x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="#161616"/><circle class="ring" cx="14" cy="17" r="5.4" fill="none" stroke="#161616" stroke-width="2.6"/></svg><b>혼행</b><div class="menu"><span class="">홈</span><span class="">탐색</span><span class="">일정 짜기</span></div></div><div class="body"><div class="msg"><svg class="" width="88" height="88" viewBox="0 0 28 28" aria-hidden="true"><rect class="bar" x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="#161616"/><circle class="ring" cx="14" cy="17" r="5.4" fill="none" stroke="#161616" stroke-width="2.6"/></svg><h3>찾는 화면이 없어요</h3><p class="s">주소가 바뀌었거나 잘못 적혔을 수 있어요.</p><div class="btns"><button type="button" class="btn">홈으로</button></div></div></div></div></figure><figure class="shot"><figcaption>2안. 끊긴 길</figcaption>
+<div class="screen "><div class="top"><svg class="" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect class="bar" x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="#161616"/><circle class="ring" cx="14" cy="17" r="5.4" fill="none" stroke="#161616" stroke-width="2.6"/></svg><b>혼행</b><div class="menu"><span class="">홈</span><span class="">탐색</span><span class="">일정 짜기</span></div></div><div class="body"><div class="msg"><svg class="art" width="160" height="118" viewBox="0 0 120 88" fill="none" stroke="#161616" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 74C34 74 30 46 56 46" /><path d="M64 45c10-1 14-4 18-8" stroke-dasharray="1 8"/><circle cx="8" cy="74" r="4" fill="#161616"/><path d="M98 34c0 0-11-10-11-18a11 11 0 0 1 22 0c0 8-11 18-11 18Z" stroke="#767676" stroke-dasharray="4 5"/></svg><h3>이 주소에는 화면이 없어요</h3><p class="s">아래에서 갈 곳을 골라 주세요.</p><div class="btns"><button type="button" class="btn">홈으로</button><button type="button" class="btn line">탐색 보기</button></div></div></div></div></figure><figure class="shot"><figcaption>3안. 갈 곳 고르기</figcaption>
+<div class="screen "><div class="top"><svg class="" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect class="bar" x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="#161616"/><circle class="ring" cx="14" cy="17" r="5.4" fill="none" stroke="#161616" stroke-width="2.6"/></svg><b>혼행</b><div class="menu"><span class="">홈</span><span class="">탐색</span><span class="">일정 짜기</span></div></div><div class="body"><div class="pick"><h3>찾는 화면이 없어요</h3><p class="s">대신 여기로 갈 수 있어요.</p><ul class="links"><li><button type="button"><span><b>홈</b><em>처음 화면으로 가요</em></span><span aria-hidden="true">&rarr;</span></button></li><li><button type="button"><span><b>탐색</b><em>여러 지역의 장소를 구경해요</em></span><span aria-hidden="true">&rarr;</span></button></li><li><button type="button"><span><b>코스 목록</b><em>다녀올 코스를 골라요</em></span><span aria-hidden="true">&rarr;</span></button></li></ul></div></div></div></figure></div><div class="card"><table><thead><tr><th>안</th><th>특징</th><th>버튼</th><th>약점</th></tr></thead><tbody><tr><td data-h="안">1안. 심볼과 한 문장</td><td data-h="특징">가장 단순해요</td><td data-h="버튼">홈으로</td><td data-h="약점">갈 곳이 하나뿐이에요</td></tr><tr><td data-h="안">2안. 끊긴 길</td><td data-h="특징">여행 길이 끊긴 그림이에요</td><td data-h="버튼">홈으로, 탐색 보기</td><td data-h="약점">그림이 글보다 먼저 눈에 들어와요</td></tr><tr><td data-h="안">3안. 갈 곳 고르기</td><td data-h="특징">갈 수 있는 화면을 나열해요</td><td data-h="버튼">홈, 탐색, 코스 목록</td><td data-h="약점">읽을 것이 가장 많아요</td></tr></tbody></table></div></section><section id="error"><h2>오류 화면</h2><p class="lead">원인 설명이나 오류 번호는 보이지 않고, 다음에 할 일을 알려 줘요.</p><div class="grid"><figure class="shot"><figcaption>인터넷 끊김</figcaption>
+<div class="screen "><div class="top"><svg class="" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect class="bar" x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="#161616"/><circle class="ring" cx="14" cy="17" r="5.4" fill="none" stroke="#161616" stroke-width="2.6"/></svg><b>혼행</b><div class="menu"><span class="on">홈</span><span class="">탐색</span><span class="">일정 짜기</span></div></div><div class="body"><div class="band" role="alert">인터넷 연결이 끊겼어요</div><div class="msg"><svg class="art" width="120" height="88" viewBox="0 0 120 88" fill="none" stroke="#161616" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 34a40 40 0 0 1 52 0M45 47a24 24 0 0 1 30 0"/><circle cx="60" cy="64" r="4" fill="#161616"/><path d="M28 74 92 14"/></svg><h3>인터넷 연결이 끊겼어요</h3><p class="s">연결을 확인한 뒤 다시 눌러 주세요.</p><div class="btns"><button type="button" class="btn">다시 시도</button></div></div></div></div></figure><figure class="shot"><figcaption>불러오기 실패</figcaption>
+<div class="screen "><div class="top"><svg class="" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect class="bar" x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="#161616"/><circle class="ring" cx="14" cy="17" r="5.4" fill="none" stroke="#161616" stroke-width="2.6"/></svg><b>혼행</b><div class="menu"><span class="">홈</span><span class="on">탐색</span><span class="">일정 짜기</span></div></div><div class="body"><div class="msg"><svg class="art" width="120" height="88" viewBox="0 0 120 88" fill="none" stroke="#161616" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="28" y="16" width="64" height="56" rx="12"/><path d="M28 34h64"/><path d="M50 48l8 8M58 48l-8 8M68 56h10" /></svg><h3>정보를 불러오지 못했어요</h3><p class="s">잠시 뒤에 다시 눌러 주세요.</p><div class="btns"><button type="button" class="btn">다시 시도</button><button type="button" class="btn line">홈으로</button></div></div></div></div></figure><figure class="shot"><figcaption>권한 없음</figcaption>
+<div class="screen "><div class="top"><svg class="" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect class="bar" x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="#161616"/><circle class="ring" cx="14" cy="17" r="5.4" fill="none" stroke="#161616" stroke-width="2.6"/></svg><b>혼행</b><div class="menu"><span class="">홈</span><span class="">탐색</span><span class="on">일정 짜기</span></div></div><div class="body"><div class="msg"><svg class="art" width="120" height="88" viewBox="0 0 120 88" fill="none" stroke="#161616" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="36" y="40" width="48" height="36" rx="10"/><path d="M46 40V30a14 14 0 0 1 28 0v10"/><path d="M60 54v8"/></svg><h3>이 기록은 볼 수 없어요</h3><div class="btns"><button type="button" class="btn">홈으로</button></div></div></div></div></figure></div><div class="card"><table><thead><tr><th>상황</th><th>보이는 때</th><th>문구</th><th>버튼</th><th>지킬 것</th></tr></thead><tbody><tr><td data-h="상황">인터넷 끊김</td><td data-h="보이는 때">연결이 끊겼고 읽어 둔 내용이 없을 때. 내용이 있으면 위쪽 알림 띠만 보여요</td><td data-h="문구">인터넷 연결이 끊겼어요</td><td data-h="버튼">다시 시도</td><td data-h="지킬 것">저장하지 않고, 적던 내용은 그대로 남겨요</td></tr><tr><td data-h="상황">불러오기 실패</td><td data-h="보이는 때">정보를 받아 오지 못했을 때</td><td data-h="문구">정보를 불러오지 못했어요</td><td data-h="버튼">다시 시도, 홈으로</td><td data-h="지킬 것">실패한 영역만 바꾸고 나머지는 그대로 둬요</td></tr><tr><td data-h="상황">권한 없음</td><td data-h="보이는 때">내 것이 아닌 기록을 열었을 때</td><td data-h="문구">이 기록은 볼 수 없어요</td><td data-h="버튼">홈으로</td><td data-h="지킬 것">남의 것인지 없는 것인지 알려 주지 않아요</td></tr></tbody></table></div></section><section id="empty"><h2>빈 화면</h2><p class="lead">아직 보여 줄 내용이 없을 때, 채우는 방법을 함께 알려 줘요.</p><div class="grid"><figure class="shot"><figcaption>저장 없음</figcaption>
+<div class="screen "><div class="top"><svg class="" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect class="bar" x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="#161616"/><circle class="ring" cx="14" cy="17" r="5.4" fill="none" stroke="#161616" stroke-width="2.6"/></svg><b>혼행</b><div class="menu"><span class="">홈</span><span class="">탐색</span><span class="">일정 짜기</span></div></div><div class="body"><div class="msg"><svg class="art" width="120" height="88" viewBox="0 0 120 88" fill="none" stroke="#161616" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M60 72S34 56 34 37a14 14 0 0 1 26-7 14 14 0 0 1 26 7c0 19-26 35-26 35Z"/></svg><h3>아직 담은 곳이 없어요</h3><p class="s">마음에 드는 곳의 ♡를 눌러 보세요.</p><div class="btns"><button type="button" class="btn">탐색 보기</button></div></div></div></div></figure><figure class="shot"><figcaption>일정 없음</figcaption>
+<div class="screen "><div class="top"><svg class="" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect class="bar" x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="#161616"/><circle class="ring" cx="14" cy="17" r="5.4" fill="none" stroke="#161616" stroke-width="2.6"/></svg><b>혼행</b><div class="menu"><span class="">홈</span><span class="">탐색</span><span class="on">일정 짜기</span></div></div><div class="body"><div class="msg"><svg class="art" width="120" height="88" viewBox="0 0 120 88" fill="none" stroke="#161616" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="30" y="18" width="60" height="56" rx="12"/><path d="M30 36h60M46 12v12M74 12v12"/><path d="M60 46v16M52 54h16" stroke="#767676"/></svg><h3>아직 만든 여행이 없어요</h3><div class="btns"><button type="button" class="btn">새 여행 만들기</button></div></div></div></div></figure><figure class="shot"><figcaption>후기 없음</figcaption>
+<div class="screen "><div class="top"><svg class="" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect class="bar" x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="#161616"/><circle class="ring" cx="14" cy="17" r="5.4" fill="none" stroke="#161616" stroke-width="2.6"/></svg><b>혼행</b><div class="menu"><span class="">홈</span><span class="on">탐색</span><span class="">일정 짜기</span></div></div><div class="body"><div class="msg"><svg class="art" width="120" height="88" viewBox="0 0 120 88" fill="none" stroke="#161616" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 24a10 10 0 0 1 10-10h44a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H56L40 76V64h-2a10 10 0 0 1-10-10Z"/><path d="M44 33h32M44 46h20" stroke="#767676"/></svg><h3>아직 후기가 없어요</h3><p class="s">첫 후기를 남겨 주세요.</p><div class="btns"><button type="button" class="btn">후기 쓰기</button></div></div></div></div></figure><figure class="shot"><figcaption>검색 결과 없음</figcaption>
+<div class="screen "><div class="top"><svg class="" width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect class="bar" x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="#161616"/><circle class="ring" cx="14" cy="17" r="5.4" fill="none" stroke="#161616" stroke-width="2.6"/></svg><b>혼행</b><div class="menu"><span class="on">홈</span><span class="">탐색</span><span class="">일정 짜기</span></div></div><div class="body"><div class="search"><span aria-hidden="true">&#8981;</span><span>검색어</span></div><div class="msg"><svg class="art" width="120" height="88" viewBox="0 0 120 88" fill="none" stroke="#161616" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="54" cy="40" r="24"/><path d="M72 58l18 18"/><path d="M45 40h18" stroke="#767676"/></svg><h3>맞는 곳이 없어요</h3><p class="s">장소 이름이나 카페, 책방 같은 말로 찾아 보세요.</p><div class="btns"><button type="button" class="btn">홈으로</button></div></div></div></div></figure></div><div class="card"><table><thead><tr><th>상황</th><th>보이는 곳</th><th>문구</th><th>버튼</th></tr></thead><tbody><tr><td data-h="상황">저장 없음</td><td data-h="보이는 곳">내 프로필, 일정 짜기의 담은 곳</td><td data-h="문구">아직 담은 곳이 없어요</td><td data-h="버튼">탐색 보기</td></tr><tr><td data-h="상황">일정 없음</td><td data-h="보이는 곳">내 프로필, 일정에 넣기 창</td><td data-h="문구">아직 만든 여행이 없어요</td><td data-h="버튼">새 여행 만들기</td></tr><tr><td data-h="상황">후기 없음</td><td data-h="보이는 곳">장소 창, 코스 창</td><td data-h="문구">아직 후기가 없어요</td><td data-h="버튼">후기 쓰기</td></tr><tr><td data-h="상황">검색 결과 없음</td><td data-h="보이는 곳">홈의 검색 결과</td><td data-h="문구">맞는 곳이 없어요</td><td data-h="버튼">홈으로</td></tr></tbody></table></div></section>
+</main>
+</body>
+</html>
