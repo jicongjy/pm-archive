@@ -61,9 +61,18 @@ for head, body in zip(blocks[1::2], blocks[2::2]):
                     "titles": titles, "intro": clean(intro), "note": clean(note[1]) if note else "",
                     "places": items, "hidden": True, "updated_at": 1})
 
-data = PHONE.sub("", json.dumps({"places": places, "courses": courses}, ensure_ascii=False, separators=(",", ":"))).replace("<", "\\u003c").replace("\u00b7", ", ")
-html = (ROOT / "honhaeng-admin/template.html").read_text(encoding="utf-8").replace("/*DATA*/null", data)
+# 지원 안내: 지원정책 문서 1번 표
+guides = []
+section = (ROOT / "docs/261224_혼행_지원정책_홍지영.md").read_text(encoding="utf-8").split("## 1. ")[1].split("\n## ")[0]
+for name, regions, _, line, end in re.findall(r"^\| \*\*(.+?)\*\* \| (.*?) \| (.*?) \| (.*?) \| (.*?) \|$", section, flags=re.M):
+    day = re.search(r"\d{4}-\d{2}-\d{2}", end)
+    guides.append({"id": f"g{len(guides) + 1}", "title": name, "regions": [r.strip() for r in regions.split(",") if r.strip() in {c["region"] for c in courses}],
+                   "body": clean(line), "link": "", "checked_on": "2026-12-24", "ends_on": day[0] if day else "", "hidden": False})
+
+data = PHONE.sub("", json.dumps({"places": places, "courses": courses, "guides": guides}, ensure_ascii=False, separators=(",", ":"))).replace("<", "\\u003c").replace("\u00b7", ", ")
+html = (ROOT / "honhaeng-admin/template.html").read_text(encoding="utf-8").replace("/*DATA*/null", data).replace("/*MORE*/", (ROOT / "honhaeng-admin/more.js").read_text(encoding="utf-8"))
 assert "\u00b7" not in html and not PHONE.search(html)
 OUT.write_text(html, encoding="utf-8")
 print(f"코스 {len(courses)}개, 장소 {len(places)}곳, {OUT.stat().st_size // 1024}KB")
+print(f"지원 안내 {len(guides)}개")
 print("장소를 못 찾은 코스:", missing or "없음")

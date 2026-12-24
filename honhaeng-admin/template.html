@@ -7,7 +7,8 @@
 <title>혼행 운영자</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:light;--ink:#161616;--text:#232323;--sub:#767676;--line:#DDDDDA;--soft:#F3F3F1}
+:root{color-scheme:light;--ink:#161616;--text:#232323;--sub:#767676;--line:#DDDDDA;--soft:#F3F3F1;
+  --blue:#1536E8;--blue-bg:#E8ECFD;--red:#C4291C;--red-bg:#FDECEA;--orange:#9A5200;--orange-bg:#FFF1DC;--green:#157347;--green-bg:#E3F4EA}
 *{box-sizing:border-box;margin:0}
 body{background:#fff;color:var(--text);font:13px/1.5 'Pretendard Variable',Pretendard,system-ui,sans-serif;word-break:keep-all}
 h1,h2,h3{color:var(--ink);font-weight:700}
@@ -15,15 +16,19 @@ h1{font-size:14px}h2{font-size:15px}h3{font-size:13px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:4px;padding:3px 10px;white-space:nowrap}
 button:hover{background:var(--soft)}
-button.main{background:var(--ink);border-color:var(--ink);color:#fff}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+button.main:hover{background:#0F2BC0}
+button.danger{color:var(--red);border-color:var(--red)}
 button:disabled{opacity:.35;cursor:default}
 :focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 input,select,textarea{border:1px solid var(--line);border-radius:4px;padding:4px 8px;background:#fff;width:100%}
 .shell{padding:0 16px 48px}
 header{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0}
-header nav{display:flex;gap:2px;margin-right:auto}
+header nav{display:flex;flex-wrap:wrap;min-width:0;gap:2px;margin-right:auto}
+header nav button{padding:3px 8px}
 header nav button{border:0}
-header nav button.on{background:var(--soft);font-weight:700}
+header nav button.on{background:var(--blue-bg);color:var(--blue);font-weight:700}
+.count{display:inline-block;min-width:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:18px;text-align:center;margin-left:4px;padding:0 5px}
 .sub{color:var(--sub);font-size:12px}
 .filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .filters select{width:auto}
@@ -33,11 +38,15 @@ table{width:100%;border-collapse:collapse}
 th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:middle;white-space:nowrap}
 th{font-weight:600;color:var(--sub);font-size:12px;background:var(--soft)}
 td.wide{white-space:normal;width:100%;min-width:220px}
-td .open{border:0;background:none;padding:0;text-align:left;white-space:normal;color:var(--ink)}
+td .open{border:0;background:none;padding:0;text-align:left;white-space:normal;color:var(--blue)}
 td .open:hover{text-decoration:underline;background:none}
-.tag{font-size:12px;color:var(--sub);white-space:nowrap}
-.tag.on{color:var(--ink);font-weight:700}
-.tag.warn{color:var(--ink);text-decoration:underline}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--sub);background:var(--soft);border-radius:4px;padding:1px 7px;white-space:nowrap}
+.tag.green{color:var(--green);background:var(--green-bg)}
+.tag.red{color:var(--red);background:var(--red-bg)}
+.tag.orange{color:var(--orange);background:var(--orange-bg)}
+.tag.blue{color:var(--blue);background:var(--blue-bg)}
+.num{color:var(--orange);font-weight:700}
+tr.hot{background:#FFFAF9}
 .edit{display:grid;gap:20px;margin-top:10px;max-width:960px}
 .fields{display:grid;gap:8px}
 .fields label{display:grid;grid-template-columns:60px minmax(0,1fr);gap:8px;align-items:start;color:var(--sub)}
@@ -45,15 +54,16 @@ td .open:hover{text-decoration:underline;background:none}
 .fields select{width:auto;justify-self:start}
 .chips{display:flex;gap:4px;flex-wrap:wrap;padding-left:68px}
 .chips button{white-space:normal;text-align:left;font-size:12px}
-.chips button.on{background:var(--soft);border-color:var(--ink)}
-.day{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.chips button.on{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+.day{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--blue);padding-bottom:4px}
+.day h3{color:var(--blue)}
 .stop{border-bottom:1px solid var(--line);padding:8px 0;display:grid;gap:4px}
 .stop .top{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .stop .top b{color:var(--ink)}
 .stop .top .tag{margin-right:auto;margin-left:4px}
 .stop .line{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;align-items:start}
 .info{font-size:12px;color:var(--sub);white-space:pre-line}
-.alert{font-size:12px;color:var(--ink);font-weight:600}
+.alert{font-size:12px;color:var(--orange);background:var(--orange-bg);border-radius:4px;padding:4px 8px;font-weight:600}
 .bar{position:sticky;bottom:0;display:flex;gap:6px;align-items:center;background:#fff;border-top:1px solid var(--line);padding:8px 0}
 .bar span{margin-right:auto}
 dialog{border:1px solid var(--line);border-radius:6px;padding:16px;width:min(560px,calc(100vw - 32px));max-height:80vh}
@@ -70,9 +80,9 @@ dialog .actions{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
 <main class="shell">
   <header>
     <h1>혼행 운영자</h1>
-    <nav><button data-go="list">코스</button><button data-go="log">바꾼 기록</button></nav>
-    <span class="sub">지금은 이 브라우저에만 저장돼요</span>
-    <button id="reset">처음 상태로</button>
+    <nav><button data-go="todo">할 일</button><button data-go="reports">신고</button><button data-go="list">코스</button><button data-go="places">장소</button><button data-go="guides">지원 안내</button><button data-go="banners">배너</button><button data-go="log">변경 이력</button></nav>
+    <span class="sub">이 브라우저에만 저장됨</span>
+    <button id="reset">초기화</button>
   </header>
   <div id="view"></div>
 </main>
@@ -80,6 +90,16 @@ dialog .actions{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
 <div id="toast" role="status"></div>
 <script>
 const SEED = /*DATA*/null;
+// 신고와 답은 아직 실제 자료가 없어 지어낸 예시다. 실제 가게 이름을 쓰지 않는다
+const SAMPLE = {
+  reports: [
+    {id:'r1', at:'2026-12-22', reason:'personal', detail:'직원 이름이 그대로 적혀 있어요', status:'new', note:'', notified:'', until:'', review:{id:'v1', place:'예시 식당 가', author:'여행자1', body:'(예시) 직원 아무개 씨가 불친절했어요', answers:'혼자 앉을 자리가 있었어요'}},
+    {id:'r2', at:'2026-12-23', reason:'personal', detail:'', status:'new', note:'', notified:'', until:'', review:{id:'v1', place:'예시 식당 가', author:'여행자1', body:'(예시) 직원 아무개 씨가 불친절했어요', answers:'혼자 앉을 자리가 있었어요'}},
+    {id:'r3', at:'2026-12-23', reason:'ad', detail:'같은 글이 여러 곳에 있어요', status:'new', note:'', notified:'', until:'', review:{id:'v2', place:'예시 카페 나', author:'여행자2', body:'(예시) 여기 말고 옆 가게가 훨씬 좋아요. 꼭 가세요', answers:''}},
+    {id:'r4', at:'2026-11-28', reason:'defamation', detail:'사실이 아니에요', status:'temp', note:'가게 쪽 확인 중', notified:'', until:'2026-12-28', review:{id:'v3', place:'예시 숙소 다', author:'여행자3', body:'(예시) 청소를 안 한 것 같았어요', answers:''}}
+  ],
+  hours: []
+};
 const KEY = 'honhaeng-admin-v1';
 const WHEN = [[480,'아침'],[600,'오전'],[720,'점심'],[840,'오후'],[1080,'저녁'],[1200,'밤']];
 const DAYS = {1:'당일',2:'1박 2일',3:'2박 3일'};
@@ -91,8 +111,8 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 /* 저장소: 실제 DB의 함수(admin_courses, save_course, set_course_hidden)와 같은 규칙과 오류 이름을 쓴다 */
 const store = {
   read(){
-    try{ const s = localStorage.getItem(KEY); if(s) return JSON.parse(s); }catch(e){}
-    return {courses: clone(SEED.courses), log: []};
+    const base = {courses: clone(SEED.courses), log: [], places: {}, guides: clone(SEED.guides), banners: [], reports: clone(SAMPLE.reports), hoursAnswers: clone(SAMPLE.hours)};
+    try{ return Object.assign(base, JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){ return base; }
   },
   write(s){ localStorage.setItem(KEY, JSON.stringify(s)); },
   courses(){ return this.read().courses; },
@@ -115,7 +135,7 @@ const store = {
       next.hidden = s.courses[i].hidden;
       s.courses[i] = next;
     }
-    s.log.unshift({at: Date.now(), what: c.id ? '고침' : '새 코스', title: next.title, region: next.region});
+    s.log.unshift({at: Date.now(), what: c.id ? '코스 수정' : '코스 등록', title: next.title, region: next.region});
     this.write(s);
     return next;
   },
@@ -123,18 +143,18 @@ const store = {
     const s = this.read(), c = s.courses.find(x => x.id === id);
     if(!c) throw new Error('not_found');
     c.hidden = hidden; c.updated_at = Date.now();
-    s.log.unshift({at: Date.now(), what: hidden ? '숨김' : '화면에 보임', title: c.title, region: c.region});
+    s.log.unshift({at: Date.now(), what: hidden ? '숨김' : '노출', title: c.title, region: c.region});
     this.write(s);
     return c;
   }
 };
 const SAY = {
-  title_required:'제목을 적어 주세요', too_few_places:'장소를 2곳 이상 넣어 주세요', duplicate_in_day:'같은 날에 같은 장소가 두 번 있어요',
-  bad_day:'기간보다 뒤의 날에 장소가 있어요', changed:'그사이 바뀌었어요. 다시 불러왔어요', not_found:'코스를 찾을 수 없어요'
+  title_required:'제목을 입력해 주세요', too_few_places:'장소를 2곳 이상 넣어 주세요', duplicate_in_day:'같은 날에 같은 장소가 두 번 있어요',
+  bad_day:'코스 기간을 벗어난 일차에 장소가 있어요', changed:'다른 곳에서 먼저 수정돼 최신 내용을 불러왔어요', not_found:'코스를 찾을 수 없어요'
 };
 
 const blocked = c => c.places.filter(x => !P[x.place_id] || P[x.place_id].blocked);
-const status = c => c.hidden ? '숨김' : blocked(c).length ? '사라짐' : '보임';
+const status = c => c.hidden ? '숨김' : blocked(c).length ? '노출 중단' : '노출';
 const km = (a,b) => {
   if(!a || !b || a.lat == null || b.lat == null) return null;
   const r = Math.PI/180, h = Math.sin((b.lat-a.lat)*r/2)**2 + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lng-a.lng)*r/2)**2;
@@ -146,8 +166,8 @@ function toast(text){
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.style.display = 'none', 2800);
 }
 
-let page = 'list', filter = {region:'', state:'', days:''}, draft = null, original = '', expected = null;
-const dirty = () => draft && JSON.stringify(draft) !== original;
+let page = 'todo', filter = {region:'', state:'', days:''}, draft = null, original = '', expected = null;
+const dirty = () => (draft && JSON.stringify(draft) !== original) || formDirty;
 
 function ask(title, body, yes, run){
   const d = $('#dialog');
@@ -156,8 +176,8 @@ function ask(title, body, yes, run){
   d.querySelector('[data-y]').onclick = () => { d.close(); run(); };
   d.showModal();
 }
-function leave(run){ dirty() ? ask('저장하지 않고 나갈까요?', '고친 내용이 사라져요', '나가기', () => { draft = null; run(); }) : (draft = null, run()); }
-function go(p){ leave(() => { page = p; render(); window.scrollTo(0,0); }); }
+function leave(run){ const out = () => { draft = null; formDirty = false; run(); }; dirty() ? ask('저장하지 않고 나갈까요?', '저장하지 않은 내용은 사라져요', '나가기', out) : out(); }
+function go(p){ leave(() => { page = p; sel = null; render(); window.scrollTo(0,0); }); }
 
 function open(course){
   draft = clone(course); original = JSON.stringify(draft); expected = course.updated_at; page = 'edit'; render(); window.scrollTo(0,0);
@@ -166,8 +186,8 @@ function open(course){
 function toggle(id){
   const c = store.courses().find(x => x.id === id);
   const next = store.setHidden(id, !c.hidden);
-  if(!next.hidden && blocked(next).length) toast(`${blocked(next).map(x => P[x.place_id]?.name || '장소').join(', ')} 때문에 아직 화면에 안 보여요`);
-  else toast(next.hidden ? '숨겼어요' : '화면에 보여요');
+  if(!next.hidden && blocked(next).length) toast(`${blocked(next).map(x => P[x.place_id]?.name || '장소').join(', ')} 숨김 상태라 아직 노출되지 않아요`);
+  else toast(next.hidden ? '숨겼어요' : '노출했어요');
   return next;
 }
 
@@ -179,19 +199,19 @@ function renderList(){
     <div class="filters">
       <select data-f="region" aria-label="지역">${opt('', '모든 지역', filter.region)}${regions.map(r => opt(r, r, filter.region)).join('')}</select>
       <select data-f="days" aria-label="기간">${opt('', '모든 기간', filter.days)}${[1,2,3].map(n => opt(n, DAYS[n], filter.days)).join('')}</select>
-      <select data-f="state" aria-label="상태">${opt('', '모든 상태', filter.state)}${['보임','숨김','사라짐'].map(s => opt(s, s, filter.state)).join('')}</select>
-      <span class="sub">${rows.length}개, 화면에 보임 ${all.filter(c => status(c) === '보임').length}개</span>
-      <button class="main end" data-new>새 코스</button>
+      <select data-f="state" aria-label="상태">${opt('', '모든 상태', filter.state)}${['노출','숨김','노출 중단'].map(s => opt(s, s, filter.state)).join('')}</select>
+      <span class="sub">검색 결과 ${rows.length}개, 노출 ${all.filter(c => status(c) === '노출').length}개</span>
+      <button class="main end" data-new>코스 등록</button>
     </div>
     <div class="scroll"><table>
-      <thead><tr><th>제목</th><th>지역</th><th>기간</th><th>장소</th><th>5km 넘음</th><th>상태</th><th></th></tr></thead>
+      <thead><tr><th>제목</th><th>지역</th><th>기간</th><th>장소 수</th><th>5km 초과 구간</th><th>상태</th><th></th></tr></thead>
       <tbody>${rows.map(c => `<tr>
         <td class="wide"><button class="open" data-open="${c.id}">${esc(c.title)}</button></td>
-        <td>${esc(c.region)}</td><td>${DAYS[c.days]}</td><td>${c.places.length}</td><td>${far(c) || ''}</td>
-        <td><span class="tag ${status(c) === '보임' ? 'on' : status(c) === '사라짐' ? 'warn' : ''}">${status(c)}</span></td>
-        <td><button data-toggle="${c.id}">${c.hidden ? '보이기' : '숨기기'}</button></td>
+        <td>${esc(c.region)}</td><td>${DAYS[c.days]}</td><td>${c.places.length}</td><td class="num">${far(c) || ''}</td>
+        <td><span class="tag ${status(c) === '노출' ? 'green' : status(c) === '노출 중단' ? 'red' : ''}">${status(c)}</span></td>
+        <td><button data-toggle="${c.id}">${c.hidden ? '노출하기' : '숨기기'}</button></td>
       </tr>`).join('')}</tbody>
-    </table></div>${rows.length ? '' : '<p class="empty">조건에 맞는 코스가 없어요</p>'}`;
+    </table></div>${rows.length ? '' : '<p class="empty">검색 결과가 없어요</p>'}`;
 }
 const far = c => c.places.filter((x,i) => i && c.places[i-1].day === x.day && km(P[c.places[i-1].place_id], P[x.place_id]) > 5).length;
 
@@ -201,7 +221,7 @@ function renderEdit(){
   let body = '';
   for(let day = 1; day <= lastDay; day++){
     const list = c.places.map((x,i) => ({x,i})).filter(o => o.x.day === day);
-    body += `<section ><div class="day"><h3>${day}일${day > c.days ? ' (기간 밖)' : ''}</h3><button data-add="${day}">장소 더하기</button></div>
+    body += `<section ><div class="day"><h3>${day}일차${day > c.days ? ' (기간 초과)' : ''}</h3><button data-add="${day}">장소 추가</button></div>
       ${list.map(({x,i}, n) => {
         const p = P[x.place_id] || {name:'없는 장소'}, prev = n ? P[list[n-1].x.place_id] : null, d = km(prev, p);
         const dup = list.some(o => o.i !== i && o.x.place_id === x.place_id);
@@ -209,21 +229,21 @@ function renderEdit(){
           <div class="top"><b>${esc(p.name)}</b>${p.kind ? `<span class="tag">${esc(p.kind)}</span>` : ''}
             <button data-up="${i}" aria-label="${esc(p.name)} 위로" ${i === 0 && day === 1 ? 'disabled' : ''}>위로</button>
             <button data-down="${i}" aria-label="${esc(p.name)} 아래로" ${i === c.places.length-1 && day >= c.days ? 'disabled' : ''}>아래로</button>
-            <button data-swap="${i}">바꾸기</button><button data-del="${i}">빼기</button></div>
-          ${d != null ? (d > 5 ? `<div class="alert">앞 장소에서 ${d.toFixed(1)}km예요. 걷기 어려워요</div>` : `<div class="info">앞 장소에서 직선거리 ${d.toFixed(1)}km</div>`) : ''}
+            <button data-swap="${i}">변경</button><button class="danger" data-del="${i}">제외</button></div>
+          ${d != null ? (d > 5 ? `<div class="alert">이전 장소에서 ${d.toFixed(1)}km예요. 걷기 어려워요</div>` : `<div class="info">이전 장소에서 직선거리 ${d.toFixed(1)}km</div>`) : ''}
           ${dup ? '<div class="alert">이 날에 이미 있는 장소예요</div>' : ''}
-          ${p.blocked ? '<div class="alert">가려진 장소예요</div>' : ''}
-          <div class="info">${esc([p.hours && '시간: ' + p.hours, p.closed && '쉬는 날: ' + p.closed].filter(Boolean).join('\n') || '아직 확인된 영업시간이 없어요')}</div>
-          <div class="line"><select data-when="${i}" aria-label="때"><option value="">때 없음</option>${WHEN.map(([v,l]) => `<option value="${v}"${x.start_min === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
-            <textarea data-tip="${i}" rows="2" aria-label="넣은 이유" placeholder="넣은 이유">${esc(x.tip)}</textarea></div>
+          ${p.blocked ? '<div class="alert">숨긴 장소예요</div>' : ''}
+          <div class="info">${esc([p.hours && '영업시간: ' + p.hours, p.closed && '휴무일: ' + p.closed].filter(Boolean).join('\n') || '아직 확인된 영업시간이 없어요')}</div>
+          <div class="line"><select data-when="${i}" aria-label="시간대"><option value="">시간대 미정</option>${WHEN.map(([v,l]) => `<option value="${v}"${x.start_min === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
+            <textarea data-tip="${i}" rows="2" aria-label="추천 이유" placeholder="추천 이유">${esc(x.tip)}</textarea></div>
         </div>`;
-      }).join('') || '<p class="empty">이 날에는 장소가 없어요</p>'}</section>`;
+      }).join('') || '<p class="empty">등록된 장소가 없어요</p>'}</section>`;
   }
   $('#view').innerHTML = `<div class="edit">
     <div><button data-go="list">목록으로</button></div>
     <section class="fields">
-      <h2>${c.id ? '코스 고치기' : '새 코스'}</h2>
-      ${c.note ? `<div class="alert">쉬는 날 주의: ${esc(c.note)}</div>` : ''}
+      <h2>${c.id ? '코스 수정' : '코스 등록'}</h2>
+      ${c.note ? `<div class="alert">휴무일 주의: ${esc(c.note)}</div>` : ''}
       <label>제목<input data-title value="${esc(c.title)}"></label>
       ${c.titles?.length ? `<div class="chips">${c.titles.map((t,i) => `<button data-pick="${i}" class="${t === c.title ? 'on' : ''}">${esc(t)}</button>`).join('')}</div>` : ''}
       <label>소개<textarea data-intro rows="2">${esc(c.intro)}</textarea></label>
@@ -231,7 +251,7 @@ function renderEdit(){
     </section>
     ${body}
     <div class="bar"><span id="state"></span>
-      ${saved ? `<button data-toggle="${c.id}">${saved.hidden ? '화면에 보이기' : '숨기기'}</button>` : ''}
+      ${saved ? `<button data-toggle="${c.id}">${saved.hidden ? '노출하기' : '숨기기'}</button>` : ''}
       <button class="main" data-save>저장</button></div>
   </div>`;
   mark();
@@ -244,24 +264,25 @@ function mark(){
 
 function renderLog(){
   const log = store.log();
-  $('#view').innerHTML = log.length ? `<div class="scroll"><table><thead><tr><th>언제</th><th>한 일</th><th>지역</th><th>코스</th></tr></thead><tbody>${log.map(l => `<tr><td>${new Date(l.at).toLocaleString('ko-KR', {month:'numeric', day:'numeric', hour:'numeric', minute:'2-digit'})}</td><td>${esc(l.what)}</td><td>${esc(l.region)}</td><td class="wide">${esc(l.title)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">아직 바꾼 것이 없어요</p>';
+  $('#view').innerHTML = log.length ? `<div class="scroll"><table><thead><tr><th>일시</th><th>작업</th><th>지역</th><th>대상</th></tr></thead><tbody>${log.map(l => `<tr><td>${new Date(l.at).toLocaleString('ko-KR', {month:'numeric', day:'numeric', hour:'numeric', minute:'2-digit'})}</td><td>${esc(l.what)}</td><td>${esc(l.region)}</td><td class="wide">${esc(l.title)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">변경 이력이 없어요</p>';
 }
 
 function render(){
   document.querySelectorAll('header nav button').forEach(b => b.classList.toggle('on', b.dataset.go === (page === 'edit' ? 'list' : page)));
-  ({list: renderList, edit: renderEdit, log: renderLog})[page]();
+  badge();
+  ({list: renderList, edit: renderEdit, log: renderLog, todo: renderTodo, reports: renderReports, places: renderPlaces, guides: () => renderForm('guides'), banners: () => renderForm('banners')})[page]();
 }
 
 function picker(day, index){
   const d = $('#dialog');
   const prev = index != null ? draft.places[index-1] : [...draft.places].reverse().find(x => x.day === day);
   const from = prev && prev.day === day ? P[prev.place_id] : null;
-  d.innerHTML = `<h3>${index != null ? '장소 바꾸기' : '장소 더하기'}</h3><input id="q" placeholder="장소 이름" aria-label="장소 이름" style="margin-top:10px"><div id="found"></div><div class="actions"><button data-x>닫기</button></div>`;
+  d.innerHTML = `<h3>${index != null ? '장소 변경' : '장소 추가'}</h3><input id="q" placeholder="장소 이름" aria-label="장소 이름" style="margin-top:10px"><div id="found"></div><div class="actions"><button data-x>닫기</button></div>`;
   const list = () => {
     const q = d.querySelector('#q').value.trim().toLowerCase();
     const found = Object.entries(P).filter(([id,p]) => p.region === draft.region && p.name.toLowerCase().includes(q) && !draft.places.some(x => x.day === day && x.place_id === id))
       .map(([id,p]) => [id, p, km(from, p)]).sort((a,b) => (a[2] ?? 1e9) - (b[2] ?? 1e9) || a[1].name.localeCompare(b[1].name, 'ko')).slice(0, 30);
-    d.querySelector('#found').innerHTML = found.map(([id,p,dist]) => `<div class="pick"><div><b>${esc(p.name)}</b><div class="sub">${esc([p.kind, dist != null && `앞 장소에서 ${dist.toFixed(1)}km`, p.closed && '쉬는 날 ' + p.closed].filter(Boolean).join(', '))}</div></div><button data-id="${id}">이 장소로</button></div>`).join('') || '<p class="empty">찾는 장소가 없어요</p>';
+    d.querySelector('#found').innerHTML = found.map(([id,p,dist]) => `<div class="pick"><div><b>${esc(p.name)}</b><div class="sub">${esc([p.kind, dist != null && `이전 장소에서 ${dist.toFixed(1)}km`, p.closed && '휴무일 ' + p.closed].filter(Boolean).join(', '))}</div></div><button data-id="${id}">선택</button></div>`).join('') || '<p class="empty">찾는 장소가 없어요</p>';
   };
   d.querySelector('#q').oninput = list;
   d.querySelector('[data-x]').onclick = () => d.close();
@@ -287,9 +308,9 @@ function save(){
   try{
     const next = store.save(draft, expected);
     draft = null; open(next);
-    toast(!next.hidden && blocked(next).length ? '저장했어요. 가려진 장소가 있어 아직 화면에 안 보여요' : '저장했어요');
+    toast(!next.hidden && blocked(next).length ? '저장했어요. 숨긴 장소가 있어 아직 노출되지 않아요' : '저장했어요');
   }catch(e){
-    toast(SAY[e.message] || '저장하지 못했어요. 적은 내용은 그대로 있어요');
+    toast(SAY[e.message] || '저장하지 못했어요. 입력한 내용은 남아 있어요');
     if(e.message === 'changed'){ const fresh = store.courses().find(x => x.id === draft.id); draft = null; open(fresh); }
   }
 }
@@ -312,7 +333,7 @@ document.addEventListener('click', e => {
   else if('up' in d){ move(+d.up, -1); render(); }
   else if('down' in d){ move(+d.down, 1); render(); }
   else if('pick' in d){ draft.title = draft.titles[+d.pick]; render(); }
-  else if(b.id === 'reset') ask('처음 상태로 되돌릴까요?', '이 브라우저에서 고친 것과 기록이 모두 사라져요', '되돌리기', () => { localStorage.removeItem(KEY); draft = null; page = 'list'; render(); });
+  else if(b.id === 'reset') ask('초기화할까요?', '이 브라우저의 수정 내용과 변경 이력이 모두 삭제돼요', '초기화', () => { localStorage.removeItem(KEY); draft = null; sel = null; formDirty = false; page = 'todo'; applyHidden(); render(); });
 });
 document.addEventListener('input', e => {
   const t = e.target.dataset; if(!draft) return;
@@ -327,7 +348,7 @@ document.addEventListener('change', e => {
   else if(draft && 'days' in t){ draft.days = +e.target.value; render(); }
   else if(draft && 'when' in t){ draft.places[+t.when].start_min = e.target.value ? +e.target.value : null; mark(); }
 });
-window.addEventListener('beforeunload', e => { if(dirty()) e.preventDefault(); });
+window.addEventListener('beforeunload', e => { if(draft && JSON.stringify(draft) !== original) e.preventDefault(); });
 
 function newCourse(){
   const regions = [...new Set(SEED.courses.map(c => c.region))], d = $('#dialog');
@@ -336,6 +357,7 @@ function newCourse(){
   d.querySelector('[data-y]').onclick = () => { const region = d.querySelector('#r').value; d.close(); open({id:null, region, days:1, title:'', titles:[], intro:'', note:'', places:[], hidden:true, updated_at:null}); };
   d.showModal();
 }
+/*MORE*/
 render();
 </script>
 </body>
