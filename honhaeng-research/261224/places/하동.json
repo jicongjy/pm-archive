@@ -1,0 +1,580 @@
+{
+ "region": "하동",
+ "places": [
+  {
+   "id": "126185",
+   "name": "칠불사(하동)",
+   "kind": "볼 곳",
+   "intro": "지리산 해발 약 800m에 자리한, 아자방으로 알려진 절",
+   "hook": "아자방(亞字房)",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/77/4121877_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126221",
+   "name": "하동 고소성",
+   "kind": "볼 곳",
+   "intro": "섬진강을 굽어보는 산줄기에 돌로 쌓은 신라 때 산성",
+   "hook": "섬진강을 굽어보는 옛 산성",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/66/4124666_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "산 중턱에 있음. 서남쪽 일부 구간은 성벽이 허물어짐"
+  },
+  {
+   "id": "126233",
+   "name": "하동송림공원",
+   "kind": "볼 곳",
+   "intro": "1745년 바람을 막으려 조성한 섬진강 가의 노송 숲",
+   "hook": "약 900그루 소나무 숲과 백사장",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource_photo/88/3312688_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126631",
+   "name": "삼성궁",
+   "kind": "볼 곳",
+   "intro": "해발 850m에 1,500여 개 돌탑이 숲과 어우러진 곳",
+   "hook": "1,500여 개 돌탑",
+   "hours": "08:30~16:40",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/06/4065606_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "산길을 1.5km가량 걸어야 함"
+  },
+  {
+   "id": "127664",
+   "name": "최참판댁",
+   "kind": "볼 곳",
+   "intro": "소설 토지의 배경을 한옥 14동으로 구현한 평사리의 집",
+   "hook": "소설 토지 속 최참판댁",
+   "hours": "09:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/51/4111351_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "128146",
+   "name": "쌍계사(하동)",
+   "kind": "볼 곳",
+   "intro": "벚꽃과 최치원의 친필 쌍계석문으로 알려진 차 인연의 절",
+   "hook": "쌍계석문과 차 시배 추원비",
+   "hours": "08:00~17:30",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/55/4075655_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2746554",
+   "name": "동정호",
+   "kind": "볼 곳",
+   "intro": "약 1km 둘레 산책로를 따라 걷기 좋은 자연 습지 호수",
+   "hook": "호수 둘레 산책로",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "http://tong.visitkorea.or.kr/cms/resource/27/3530827_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "1323182",
+   "name": "평사리들판",
+   "kind": "볼 곳",
+   "intro": "소설 토지의 무대가 된 섬진강 가의 너른 들판",
+   "hook": "83만여 평 평사리 들판",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/40/3550440_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2656462",
+   "name": "스타웨이하동",
+   "kind": "볼 곳",
+   "intro": "섬진강 위 150m에 세운 별 모양 전망대",
+   "hook": "별 모양 전망대와 스카이워크",
+   "hours": "09:30~18:30 ※ 마감 30분 전 입장 마감 ※ 시설물 개, 보수 시 개방 제한될 수 있음 ※ 기상악화 및 안전 등의 이유로 관람시간 및 동선이 변경될 수 있음",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/52/4106452_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "기상이나 시설 보수에 따라 개방이 제한될 수 있음"
+  },
+  {
+   "id": "2784764",
+   "name": "화개동천 야생차밭",
+   "kind": "볼 곳",
+   "intro": "정자에서 구름 모양 차나무 밭을 내려다보는 화개의 차밭",
+   "hook": "정금다원 근처 정자에서 보는 야생 차밭",
+   "hours": "상시 개방 ※ 자세한 사항은 전화문의 요망",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/83/4124683_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "128503",
+   "name": "의신마을",
+   "kind": "볼 곳",
+   "intro": "화개동 골짜기 상류에 있는 서산대사 옛길의 마을",
+   "hook": "서산대사 옛길",
+   "hours": "10:00~17:30",
+   "closed": "매주 월요일, 금요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/67/3550367_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "4061294",
+   "name": "박경리문학관",
+   "kind": "볼 곳",
+   "intro": "박경리의 유품 41점과 토지 전질을 전시한 문학관",
+   "hook": "작가 유품과 토지 속 인물지도",
+   "hours": "09:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/85/4061285_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2033055",
+   "name": "이병주문학관",
+   "kind": "볼 곳",
+   "intro": "작가 이병주의 작품과 유품을 상설 전시하는 문학관",
+   "hook": "소설 지리산 장면 디오라마",
+   "hours": "하절기(3월~10월) 09:00~18:00, 동절기(11월~2월) 09:00~17:00",
+   "closed": "매주 월요일 (단, 월요일이 법정공휴일인 경우 다음날 휴무) / 1월 1일 / 설, 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/39/3549439_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2515791",
+   "name": "지리산생태과학관",
+   "kind": "볼 곳",
+   "intro": "지리산과 섬진강의 생태를 전시와 관찰로 보는 과학관",
+   "hook": "곤충전시실과 야생화단지",
+   "hours": "[하절기(3월~10월)]09:00~17:30, [동절기(11월~2월)]09:00~17:00",
+   "closed": "매주 월요일 (단, 월요일이 공휴일인 경우 그 다음날) / 1월 1일 / 설, 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/32/4110032_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "어린이 대상 시설이 함께 있음"
+  },
+  {
+   "id": "1019307",
+   "name": "[하동 박경리 토지길 1코스] 섬진강 평사리공원~화개장터",
+   "kind": "체험",
+   "intro": "평사리공원에서 화개장터까지 섬진강을 따라 걷는 길",
+   "hook": "토지길 1코스 18km 걷기",
+   "hours": "",
+   "closed": "연중 무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/89/3070389_image2_1.JPG",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "긴 도보 코스. 이용 시간 정보 비어 있음"
+  },
+  {
+   "id": "231958",
+   "name": "하동야생차박물관",
+   "kind": "체험",
+   "intro": "차 문화를 전시로 보고 다례와 덖음을 해 보는 박물관",
+   "hook": "다례, 찻잎따기, 덖음 체험",
+   "hours": "하절기(3월~10월) 10:00~18:00 (입장 마감 17:30), 동절기(11월~2월) 10:00~17:00 (입장 마감 16:30)",
+   "closed": "매주 월요일 / 1월 1일 / 설, 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/59/4106459_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "혼자 체험 신청 가능 여부와 예약 필요 여부 미확인"
+  },
+  {
+   "id": "130885",
+   "name": "매암차박물관",
+   "kind": "체험",
+   "intro": "차 만드는 과정과 이야기를 직접 겪어 보는 차 박물관",
+   "hook": "악양의 다원에 있는 체험형 차 박물관",
+   "hours": "화요일~일요일 10:00~18:00",
+   "closed": "매주 월요일 ※ 임시휴관 등은 전화 문의",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/97/3556697_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "매암제다원과 같은 곳에서 이어짐. 혼자 체험 가능 여부 미확인"
+  },
+  {
+   "id": "1343713",
+   "name": "한밭제다",
+   "kind": "체험",
+   "intro": "정자와 물레방아가 있는 다원에서 하는 차 만들기 체험",
+   "hook": "녹차 만들기 체험",
+   "hours": "09:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/20/4067020_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "원자료 분류는 쇼핑. 혼자 체험 가능 여부와 예약 필요 여부 미확인"
+  },
+  {
+   "id": "2781622",
+   "name": "매암제다원",
+   "kind": "카페",
+   "intro": "녹차 밭을 보며 차를 마시고 차 박물관도 보는 다원",
+   "hook": "녹차 밭 앞 매암다방",
+   "hours": "",
+   "closed": "",
+   "photo_url": "http://tong.visitkorea.or.kr/cms/resource/72/3549472_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "이용 시간과 쉬는 날 정보 비어 있음. 매암차박물관과 같은 곳"
+  },
+  {
+   "id": "1578292",
+   "name": "찻잎마술",
+   "kind": "카페",
+   "intro": "차 이야기를 들으며 티코스를 즐기는 고즈넉한 찻집",
+   "hook": "차씨 찻자리 티코스",
+   "hours": "09:00~23:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/18/4131318_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "티코스 1인 이용 가능 여부 미확인"
+  },
+  {
+   "id": "4107444",
+   "name": "숲속",
+   "kind": "카페",
+   "intro": "통유리 너머 숲길을 보며 수제 녹차와 디저트를 맛보는 곳",
+   "hook": "통유리창 숲 전망과 하동 녹차",
+   "hours": "09:30~18:00",
+   "closed": "매주 수요일~목요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/44/4106444_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2868122",
+   "name": "쌍계명차",
+   "kind": "카페",
+   "intro": "직영 다원의 차를 마시고 2층 차 박물관도 보는 찻집",
+   "hook": "직영 다원 차와 2층 차 박물관",
+   "hours": "09:00~20:00, 마지막 주문 18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/11/3578011_image2_1.JPG",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2788913",
+   "name": "플래닛1020",
+   "kind": "카페",
+   "intro": "손님 앞에서 우유 거품을 올려 주는 정원 카페",
+   "hook": "클래식 카푸치노와 정원",
+   "hours": "10:00~17:00 (마지막 주문 16:30)",
+   "closed": "매주 월요일~화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/70/4131370_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2870730",
+   "name": "브릿지130",
+   "kind": "카페",
+   "intro": "화개천과 녹차밭을 앞에 두고 핸드드립을 마시는 카페",
+   "hook": "녹차밭을 앞에 둔 야외 자리",
+   "hours": "10:00~19:00",
+   "closed": "매주 화요일, 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/15/2870715_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2868101",
+   "name": "더로드101",
+   "kind": "카페",
+   "intro": "십리벚꽃길 끝자락에서 지리산을 보는 대형 카페",
+   "hook": "지리산 라떼와 지리산 전망",
+   "hours": "[평일] 10:00~18:00, 마지막 주문 17:30 [주말] 10:00~18:00, 마지막 주문 18:30",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/16/4131216_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "어린이 놀이터와 단체석이 있음"
+  },
+  {
+   "id": "2841685",
+   "name": "고하버거 하동본점",
+   "kind": "식당",
+   "intro": "직접 만든 브리오슈번을 쓰는 고전면 수제버거집",
+   "hook": "수제 브리오슈번 버거",
+   "hours": "[평일] 11:30~17:30, 준비시간 15:00~15:40, 마지막 주문 16:30 [주말] 11:30~18:00, 준비시간 15:00~15:40, 마지막 주문 17:00 ※ 수/목/금 16:30~17:00 포장주문만 가능",
+   "closed": "매주 월요일~화요일 / 설, 추석",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/16/4124616_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "번호표를 받고 대기할 수 있음"
+  },
+  {
+   "id": "134111",
+   "name": "동흥식당",
+   "kind": "식당",
+   "intro": "섬진강 자연산 재첩으로 요리하는 재첩 전문점",
+   "hook": "재첩회덮밥과 재첩국",
+   "hours": "08:30~19:30",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/15/1743015_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인"
+  },
+  {
+   "id": "2782728",
+   "name": "해성재첩식당",
+   "kind": "식당",
+   "intro": "재첩국, 재첩회무침, 참게장이 한 상에 나오는 식당",
+   "hook": "재첩 모둠 정식",
+   "hours": "08:00~20:00, 마지막 주문 19:30 ※ 봄에는 22:00까지 영업",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/08/4131408_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인"
+  },
+  {
+   "id": "2786098",
+   "name": "꽃님",
+   "kind": "식당",
+   "intro": "녹차와 숙성 미소 소스를 쓰는 화개의 돈가스 전문점",
+   "hook": "화개녹차 돈가스",
+   "hours": "11:30~20:00 (마지막 주문 19:00) ※ 재료 소진 시 조기 마감",
+   "closed": "매주 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/30/4130930_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2868116",
+   "name": "쉬어가기좋은날식당",
+   "kind": "식당",
+   "intro": "하동 쌀과 손수 담근 매실 장아찌를 내는 쌍계사 앞 식당",
+   "hook": "재첩더덕정식",
+   "hours": "08:30~20:00, 마지막 주문 19:15",
+   "closed": "매주 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/12/2868112_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인"
+  },
+  {
+   "id": "132146",
+   "name": "하동 화개장터",
+   "kind": "쇼핑",
+   "intro": "섬진강과 화개천이 만나는 곳에 선 상설 전통시장",
+   "hook": "산나물과 약재를 파는 화개장터",
+   "hours": "점포별로 상이함",
+   "closed": "점포별로 상이함",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/01/4110001_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "점포마다 영업시간과 쉬는 날이 다름"
+  },
+  {
+   "id": "2784260",
+   "name": "하동공설시장",
+   "kind": "쇼핑",
+   "intro": "읍내 장터에서 이어져 1977년에 정식 개설한 시장",
+   "hook": "읍내 장터의 내력",
+   "hours": "점포별로 상이함",
+   "closed": "점포별로 상이함",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/86/4121886_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "점포마다 영업시간과 쉬는 날이 다름"
+  },
+  {
+   "id": "1343990",
+   "name": "경남 하동군 으뜸상품홍보관",
+   "kind": "쇼핑",
+   "intro": "하동 특산물을 모아 팔고 차를 시음할 수 있는 홍보관",
+   "hook": "특산물과 차 시음",
+   "hours": "09:00~18:00",
+   "closed": "매주 토요일~일요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/07/4124607_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "주말 휴무"
+  },
+  {
+   "id": "2720430",
+   "name": "하동 편백자연휴양림",
+   "kind": "숙소",
+   "intro": "편백나무 숲길 사이에 숲속의 집이 있는 휴양림",
+   "hook": "편백 숲 삼림욕",
+   "hours": "입실 15:00, 퇴실 11:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/54/3530854_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "예약 방법과 1인 요금 미확인"
+  },
+  {
+   "id": "2708658",
+   "name": "최참판댁 한옥숙박시설",
+   "kind": "숙소",
+   "intro": "평사리 풍경 속 방과 거실, 주방을 갖춘 한옥 숙소",
+   "hook": "최참판댁 인근 한옥 6동",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/75/4126175_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "이용 시간과 쉬는 날 정보 비어 있음. 1인 이용 조건 미확인"
+  },
+  {
+   "id": "4162920",
+   "name": "한국전통문화체험관 청학동 풍교헌",
+   "kind": "숙소",
+   "intro": "하루 10여 명만 묵고 꽃차와 다도를 겪는 서당형 한옥",
+   "hook": "1박 2식과 다도 체험",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/06/4162506_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "이용 시간 정보 비어 있음. 1인 예약 가능 여부 미확인"
+  },
+  {
+   "id": "137799",
+   "name": "온천호텔사우나",
+   "kind": "숙소",
+   "intro": "유황 광천수 온천과 편백 마감 객실이 있는 숙소",
+   "hook": "유황 광천수 온천",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/08/4126208_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "이용 시간과 쉬는 날 정보 비어 있음. 운영 여부 확인 필요"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "평사리공원",
+   "reason": "야영장과 운동 시설 중심이며 어린이 체험 안내 위주"
+  },
+  {
+   "name": "대도어촌체험마을",
+   "reason": "배를 타는 섬 체험마을로 아이와 함께하는 물놀이와 갯벌 체험 중심"
+  },
+  {
+   "name": "한산사(하동)",
+   "reason": "절이 이미 여럿 포함되어 있고 할 일로 내세울 소재가 약함"
+  },
+  {
+   "name": "대도",
+   "reason": "배편이 필요하고 물놀이와 해양 체험 중심"
+  },
+  {
+   "name": "남해대교",
+   "reason": "다리 조망 위주이며 주변 안내가 남해 쪽에 치우침"
+  },
+  {
+   "name": "구재봉자연휴양림",
+   "reason": "온 가족 레저시설 중심이며 숙소는 편백자연휴양림을 넣음"
+  },
+  {
+   "name": "옥종불소유황천",
+   "reason": "워터파크를 함께 둔 가족 물놀이 시설 중심"
+  },
+  {
+   "name": "악양대봉감 정보화마을",
+   "reason": "혼자 방문해 할 수 있는 일이 확인되지 않음"
+  },
+  {
+   "name": "하동문화예술회관",
+   "reason": "공연 일정에 따라 이용하는 시설로 여행 소재가 약함"
+  },
+  {
+   "name": "버들횟집",
+   "reason": "회와 매운탕 중심이며 1인 식사 여부 미확인, 비정기 휴무"
+  },
+  {
+   "name": "청운식당",
+   "reason": "식당이 겹치며 안내 문장에 고유 소재가 약함"
+  },
+  {
+   "name": "섬진강식당",
+   "reason": "영업시간과 쉬는 날 정보가 없고 단체 식사 위주 안내"
+  },
+  {
+   "name": "늘봄식당",
+   "reason": "비성수기에는 예약 손님 위주 운영이며 단체 모임 중심"
+  },
+  {
+   "name": "만지횟집",
+   "reason": "재첩 식당이 겹치며 1인 주문 여부 미확인"
+  },
+  {
+   "name": "조양숯불갈비",
+   "reason": "고기 구이 중심으로 혼자 식사 여부 미확인, 비정기 휴무"
+  },
+  {
+   "name": "삼성궁맛집 성남식당",
+   "reason": "단체 모임 안내 중심이며 식당이 겹침"
+  },
+  {
+   "name": "벚굴식당",
+   "reason": "벚꽃 피는 2월부터 4월 말까지만 영업"
+  },
+  {
+   "name": "라라북천",
+   "reason": "좌석 안내가 4인 이상 중심"
+  },
+  {
+   "name": "신진식당",
+   "reason": "백숙 중심이라 혼자 먹기 부담스럽고 가족 물놀이 위주"
+  },
+  {
+   "name": "하동 코리아 짚와이어",
+   "reason": "가족 놀이시설 성격의 탑승 시설"
+  },
+  {
+   "name": "[하동 박경리 토지길 2코스] 십리벚꽃길~국사암",
+   "reason": "이용 시간과 쉬는 날 정보가 비어 있고 1코스를 대표로 넣음"
+  },
+  {
+   "name": "연우펜션",
+   "reason": "취사와 고기 구이 중심 펜션이며 운영 정보가 비어 있음"
+  },
+  {
+   "name": "비바체리조트",
+   "reason": "대형 수영장과 세미나실을 갖춘 리조트로 가족, 단체 이용 중심"
+  }
+ ]
+}

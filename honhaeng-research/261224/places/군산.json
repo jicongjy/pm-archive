@@ -1,0 +1,579 @@
+{
+ "region": "군산",
+ "places": [
+  {
+   "id": "129509",
+   "name": "동국사(군산)",
+   "kind": "볼 곳",
+   "intro": "국내에 남은 유일한 일본식 사찰",
+   "hook": "장식 없는 처마의 일본식 사찰",
+   "hours": "하절기 08:00~19:00, 동절기 08:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/15/4088715_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "1597942",
+   "name": "월명공원",
+   "kind": "볼 곳",
+   "intro": "봄 벚꽃과 동백, 가을 단풍이 있는 도심 공원",
+   "hook": "벚꽃과 동백의 시민 공원",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/00/4090300_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "129382",
+   "name": "은파 물빛다리",
+   "kind": "볼 곳",
+   "intro": "은파 호수를 가로지르는 길이 370m 보도 현수교",
+   "hook": "밤에 조명이 켜지는 호수 다리",
+   "hours": "상시 개방 (야간 조명 일몰~일출)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/04/4087604_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126299",
+   "name": "장자도",
+   "kind": "볼 곳",
+   "intro": "해안 산책로와 스카이워크가 있는 고군산군도의 섬",
+   "hook": "걸어서 건너는 장자교 스카이워크",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource_photo/00/3414700_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126294",
+   "name": "야미도",
+   "kind": "볼 곳",
+   "intro": "새만금 사업으로 육지와 이어진 일출 일몰의 섬마을",
+   "hook": "일출과 일몰의 섬마을",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/82/3556482_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126011",
+   "name": "금강하구둑(군산)",
+   "kind": "볼 곳",
+   "intro": "충남과 전북을 잇는 하구둑, 겨울 철새가 찾는 곳",
+   "hook": "겨울 철새도래지",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/80/4143680_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "겨울에 고니, 청둥오리 등이 서식하는 것으로 조사됨"
+  },
+  {
+   "id": "2606116",
+   "name": "군산호수 둘레길",
+   "kind": "볼 곳",
+   "intro": "오래 상수원 보호구역이던 호수를 따라 걷는 길",
+   "hook": "가을 억새숲 수변 산책로",
+   "hours": "",
+   "closed": "",
+   "photo_url": "http://tong.visitkorea.or.kr/cms/resource/18/3573318_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "전체를 걸으면 4시간 정도. 운영시간 정보 없음"
+  },
+  {
+   "id": "2605927",
+   "name": "초원사진관",
+   "kind": "볼 곳",
+   "intro": "1998년 개봉 영화의 촬영지로 복원한 사진관",
+   "hook": "영화 속 사진기와 앨범이 남은 사진관",
+   "hours": "화요일~일요일 09:00~18:00",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource_photo/57/3052357_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "무료 개방"
+  },
+  {
+   "id": "126392",
+   "name": "옥구향교",
+   "kind": "볼 곳",
+   "intro": "1403년에 처음 세운 조선시대 지방 교육기관",
+   "hook": "명륜당 앞 배롱나무",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/29/3505929_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "배롱나무 꽃은 여름에 핌"
+  },
+  {
+   "id": "4059097",
+   "name": "우체통거리 홍보관",
+   "kind": "볼 곳",
+   "intro": "폐우체통을 손질해 만든 우체통거리의 거점",
+   "hook": "1년 뒤 도착하는 느린 우체통",
+   "hours": "10:00~18:00",
+   "closed": "매주 토요일, 일요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/02/4059002_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "무료"
+  },
+  {
+   "id": "2468978",
+   "name": "군산근대미술관",
+   "kind": "볼 곳",
+   "intro": "옛 일본 18은행 군산지점 건물을 살린 미술관",
+   "hook": "은행 금고동 전시",
+   "hours": "09:00~18:00",
+   "closed": "매주 월요일 / 1월 1일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/58/4108858_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2469034",
+   "name": "근대건축관 (구)조선은행군산지점",
+   "kind": "볼 곳",
+   "intro": "1923년에 지은 옛 조선은행 건물의 건축 전시관",
+   "hook": "소설 탁류에 나오는 은행 건물",
+   "hours": "하절기 09:00~18:00, 동절기 09:00~17:00 (입장마감 30분 전)",
+   "closed": "1월 1일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/03/4133903_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "1684836",
+   "name": "군산근대역사박물관",
+   "kind": "볼 곳",
+   "intro": "군산의 근대문화와 해양문화를 다루는 박물관",
+   "hook": "3층 근대생활관",
+   "hours": "하절기 09:00~18:00, 동절기 09:00~17:00",
+   "closed": "매주 월요일, 1월 1일, 시장이 휴관일로 정한 날",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/13/3304813_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2633952",
+   "name": "일제강점기 군산역사관",
+   "kind": "볼 곳",
+   "intro": "일제의 수탈 역사를 자료와 유물로 전하는 역사관",
+   "hook": "수탈의 기억을 담은 역사관",
+   "hours": "하절기 09:00~18:00, 동절기 09:00~17:00 (입장마감 30분 전)",
+   "closed": "매주 월요일, 설과 추석 당일, 1월 1일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/40/4088740_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2704650",
+   "name": "군산 3.1운동 100주년 기념관",
+   "kind": "볼 곳",
+   "intro": "한강 이남 최초의 군산 3.1 만세운동 기념관",
+   "hook": "옛 영명학교를 재현한 건물",
+   "hours": "하절기 09:00~18:00, 동절기 09:00~17:00 (입장마감 30분 전)",
+   "closed": "매주 월요일, 1월 1일, 시장이 휴관일로 정한 날",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/71/4109271_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "원 이름의 가운데 점은 마침표로 바꿔 적음"
+  },
+  {
+   "id": "2605928",
+   "name": "군산평화박물관",
+   "kind": "볼 곳",
+   "intro": "시민 후원으로 운영하는 작은 평화 주제 박물관",
+   "hook": "동국사 옆 시민 평화박물관",
+   "hours": "13:00~17:00",
+   "closed": "매주 월요일~수요일, 공휴일, 12월~2월",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/56/4088756_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "12월부터 2월까지 휴관"
+  },
+  {
+   "id": "3546106",
+   "name": "마리서사",
+   "kind": "쇼핑",
+   "intro": "1920년대 적산가옥을 꾸민 서점",
+   "hook": "적산가옥 속 서점",
+   "hours": "화요일~토요일 11:00~19:30, 일요일 11:00~18:00",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/21/3545821_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "4171855",
+   "name": "심리서점 쓰담",
+   "kind": "쇼핑",
+   "intro": "구옥을 고쳐 심리와 위로 책을 고른 독립서점",
+   "hook": "질문 카드 한 장과 마음 책방",
+   "hours": "12:00~19:00",
+   "closed": "매주 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/21/4167721_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "3580759",
+   "name": "한길문고",
+   "kind": "쇼핑",
+   "intro": "1987년 녹두서점에서 시작한 군산의 서점",
+   "hook": "수해를 시민과 함께 이겨낸 서점",
+   "hours": "10:00~21:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/60/3580760_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "132313",
+   "name": "군산 공설시장",
+   "kind": "쇼핑",
+   "intro": "1918년 개설된 군산의 대표 전통시장",
+   "hook": "100년 가까운 마트형 전통시장",
+   "hours": "09:00~21:00 (업체에 따라 다름)",
+   "closed": "매월 첫째, 셋째 일요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/16/4059016_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2811482",
+   "name": "장미칼국수",
+   "kind": "식당",
+   "intro": "1983년부터 멸치육수 칼국수를 내는 집",
+   "hook": "멸치칼국수와 돌솥비빔밥",
+   "hours": "10:00~16:00 (마지막 주문 15:30)",
+   "closed": "매주 수요일, 설과 추석 연휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/81/2811481_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "1827859",
+   "name": "복성루",
+   "kind": "식당",
+   "intro": "해산물과 야채로 국물을 낸 짬뽕집",
+   "hook": "짬뽕과 물짜장",
+   "hours": "10:00~16:00",
+   "closed": "매주 일요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/09/3083009_image2_1.png",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "줄 서서 먹는 곳으로 소개됨"
+  },
+  {
+   "id": "2616289",
+   "name": "쌍용반점",
+   "kind": "식당",
+   "intro": "바지락, 동죽 등 조개를 넣은 해물짬뽕집",
+   "hook": "조개짬뽕",
+   "hours": "11:30~19:00 (재료 소진 시 조기 마감)",
+   "closed": "매월 둘째, 넷째 주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/40/2616340_image2_1.JPG",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2616290",
+   "name": "운정식당",
+   "kind": "식당",
+   "intro": "개복동 골목에서 녹두 삼계탕을 내는 식당",
+   "hook": "녹두 삼계탕과 녹두죽",
+   "hours": "11:00~20:00 (준비시간 15:00~17:00)",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/43/2616343_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2752485",
+   "name": "왕산반점",
+   "kind": "식당",
+   "intro": "콩나물 짬뽕으로 알려진 중화요리집",
+   "hook": "특허받은 콩나물 짬뽕",
+   "hours": "10:00~18:00",
+   "closed": "매주 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/73/2752473_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2010167",
+   "name": "군산중동호떡",
+   "kind": "식당",
+   "intro": "3대째 기름 없이 호떡을 굽는 가게",
+   "hook": "흰찰보리 속 중동호떡",
+   "hours": "월요일~토요일 10:00~19:00, 일요일 13:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/71/3040571_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2010199",
+   "name": "이성당",
+   "kind": "카페",
+   "intro": "단팥빵과 야채빵으로 알려진 오래된 빵집",
+   "hook": "단팥빵과 야채빵",
+   "hours": "일~목 08:00~21:30, 금~토 08:00~22:00",
+   "closed": "연중무휴 (비정기 휴무 있음)",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/17/3423117_image2_1.png",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "3356579",
+   "name": "먹방이와 친구들",
+   "kind": "카페",
+   "intro": "1908년 옛 군산세관 창고를 살린 북카페",
+   "hook": "세관 창고 북카페와 먹빵",
+   "hours": "10:00~19:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/94/4058994_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2774043",
+   "name": "미즈커피",
+   "kind": "카페",
+   "intro": "일제강점기 무역회사 사옥을 살린 2층 카페",
+   "hook": "2층 다다미방이 남은 카페",
+   "hours": "평일 10:00~19:00, 주말 10:00~21:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/20/2774220_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2778092",
+   "name": "틈(TEUM)",
+   "kind": "카페",
+   "intro": "옛 미곡 창고를 그대로 살린 복층 카페",
+   "hook": "담쟁이에 덮인 미곡 창고",
+   "hours": "10:00~21:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/50/2794350_image2_1.JPG",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2778852",
+   "name": "공감선유",
+   "kind": "카페",
+   "intro": "전시와 정원, 숲길이 있는 갤러리 카페",
+   "hook": "소나무숲 정원이 있는 갤러리",
+   "hours": "11:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/29/2781529_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "초등학생 미만 입장 불가, 반려동물 동반 불가"
+  },
+  {
+   "id": "2783366",
+   "name": "당골 한옥카페",
+   "kind": "카페",
+   "intro": "시골 마을 산자락에서 수제 차를 내는 한옥 카페",
+   "hook": "흑임자크림라떼와 쑥 와플",
+   "hours": "11:30~19:00",
+   "closed": "매주 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/96/2783596_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2652937",
+   "name": "달",
+   "kind": "숙소",
+   "intro": "오래된 주택을 고친 근대거리의 게스트하우스",
+   "hook": "1인 도미토리와 공용 주방",
+   "hours": "",
+   "closed": "",
+   "photo_url": "http://tong.visitkorea.or.kr/cms/resource/35/2652935_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "운영시간 정보 없음"
+  },
+  {
+   "id": "2571945",
+   "name": "산들 게스트하우스",
+   "kind": "숙소",
+   "intro": "개인 욕실을 갖춘 객실이 있는 게스트하우스",
+   "hook": "객실마다 개인 욕실",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/87/2570987_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "게스트하우스 파티 등 교류 프로그램 있음"
+  },
+  {
+   "id": "2570171",
+   "name": "에이본 호텔",
+   "kind": "숙소",
+   "intro": "시외고속버스터미널에서 도보 1분인 호텔",
+   "hook": "터미널 도보 1분",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/54/3530954_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "객실 135개"
+  },
+  {
+   "id": "1161581",
+   "name": "라비치호텔",
+   "kind": "숙소",
+   "intro": "비응항 바다가 보이는 호텔식 숙소",
+   "hook": "일출 방과 일몰 방",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/34/4055334_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  }
+ ],
+ "excluded": [
+  {
+   "name": "무녀도",
+   "reason": "장자도, 야미도와 같은 고군산군도 섬이라 소재가 겹침"
+  },
+  {
+   "name": "방축도",
+   "reason": "여객선 시간을 따로 확인해야 하는 섬"
+  },
+  {
+   "name": "은파호수공원",
+   "reason": "은파 물빛다리와 같은 장소권"
+  },
+  {
+   "name": "상주사(군산)",
+   "reason": "이야기 소재가 있으나 동국사가 사찰을 대표함"
+  },
+  {
+   "name": "불주사(군산)",
+   "reason": "사찰이 겹침 (동국사 포함)"
+  },
+  {
+   "name": "임피향교",
+   "reason": "옥구향교와 소재가 겹침"
+  },
+  {
+   "name": "고군산대교",
+   "reason": "다리 조망 위주라 머물 거리가 약함"
+  },
+  {
+   "name": "국립군산대학교 박물관",
+   "reason": "주말과 공휴일에 문을 닫음"
+  },
+  {
+   "name": "테디베어뮤지엄 군산",
+   "reason": "가족 관람 성격의 인형 전시와 만들기 체험"
+  },
+  {
+   "name": "군산문화원",
+   "reason": "관람 공간보다 지역 사업 기관"
+  },
+  {
+   "name": "동국사다온",
+   "reason": "동국사 안 테이크아웃 매장으로 동국사와 겹침"
+  },
+  {
+   "name": "등대로",
+   "reason": "코스 요리 중심의 대형 식당"
+  },
+  {
+   "name": "계곡가든꽃게장",
+   "reason": "게장 중심 대형 식당으로 혼자 식사 가능 여부를 확인할 수 없음"
+  },
+  {
+   "name": "산마루",
+   "reason": "한우 구이 중심이라 혼자 식사에 부담"
+  },
+  {
+   "name": "완주옥",
+   "reason": "단체석을 갖춘 모임, 회식 장소로 안내됨"
+  },
+  {
+   "name": "MCL",
+   "reason": "원도심 카페와 비교해 고유 소재가 약함"
+  },
+  {
+   "name": "물밀소",
+   "reason": "빵 판매점으로 이성당과 겹침"
+  },
+  {
+   "name": "아우어인어스",
+   "reason": "원도심 카페와 비교해 고유 소재가 약함"
+  },
+  {
+   "name": "한소끔",
+   "reason": "가족과 단체 모임 중심의 한상차림"
+  },
+  {
+   "name": "서수해장국",
+   "reason": "시 외곽의 이른 마감 식당으로 동선이 어려움"
+  },
+  {
+   "name": "역전종합시장",
+   "reason": "공설시장과 나란히 있어 겹침"
+  },
+  {
+   "name": "명산시장",
+   "reason": "작은 골목 시장으로 내세울 소재가 약함"
+  },
+  {
+   "name": "[군산 구불길 구불3길] 큰들길",
+   "reason": "장거리 걷기길이며 체험마을에서 시작"
+  },
+  {
+   "name": "[군산 구불길 구불4길] 구슬뫼길",
+   "reason": "약 6시간 30분 걷기길로 호수 둘레길과 겹침"
+  },
+  {
+   "name": "비응도",
+   "reason": "조성 예정 위주의 소개"
+  },
+  {
+   "name": "H(에이치)모텔",
+   "reason": "가족 편의 위주 안내의 모텔"
+  }
+ ]
+}

@@ -1,0 +1,581 @@
+{
+ "region": "삼척",
+ "places": [
+  {
+   "id": "125799",
+   "name": "삼척 죽서루",
+   "kind": "볼 곳",
+   "intro": "오십천 절벽 위에 자리한 누각으로, 조선 태종 때 다시 지었습니다.",
+   "hook": "자연석 위에 세운 기둥",
+   "hours": "[하절기(3월~10월)] 09:00~18:00 / [동절기(11월~2월)] 09:00~17:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/18/4163618_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "125705",
+   "name": "삼척해변",
+   "kind": "볼 곳",
+   "intro": "삼척 시내에서 가까운, 넓은 백사장과 송림이 있는 해변입니다.",
+   "hook": "시내에서 1.4km 거리의 백사장과 송림",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/69/3517869_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "해수욕장 개장 기간 미확인"
+  },
+  {
+   "id": "125709",
+   "name": "용화해변",
+   "kind": "볼 곳",
+   "intro": "송림을 뒤에 둔 반달 모양의 작은 해변입니다.",
+   "hook": "해변 가운데로 흐르는 시냇물",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/38/3561038_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "해상 레저는 해수욕장 개장 기간 안내. 겨울 운영 미확인"
+  },
+  {
+   "id": "125711",
+   "name": "장호해변과 장호항",
+   "kind": "볼 곳",
+   "intro": "삼척 남쪽에 있는, 백사장과 항구가 가까이 있는 해변입니다.",
+   "hook": "장호항의 활어",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource_photo/64/3478664_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "127727",
+   "name": "증산해변",
+   "kind": "볼 곳",
+   "intro": "동해 추암 촛대바위가 보이는 조용하고 아담한 해변입니다.",
+   "hook": "해변에서 보는 추암 촛대바위",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/20/4060720_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "이용 시간과 휴무 정보 없음"
+  },
+  {
+   "id": "127872",
+   "name": "맹방해변",
+   "kind": "볼 곳",
+   "intro": "삼척 시내에서 7km가량 떨어진, 물이 얕고 맑은 해변입니다.",
+   "hook": "얕고 맑은 바다",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/10/4123510_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "원문에 관광지 조성 공사 진행 중이라는 설명이 있음. 현재 상태 미확인"
+  },
+  {
+   "id": "2720434",
+   "name": "덕봉산 해안생태탐방로",
+   "kind": "볼 곳",
+   "intro": "대나무 숲길을 올라 바다와 두 해변을 내려다보는 탐방로입니다.",
+   "hook": "대나무 숲길과 전망대",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource_photo/15/3542015_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2633902",
+   "name": "초곡 용굴촛대바위길",
+   "kind": "볼 곳",
+   "intro": "데크길과 출렁다리를 걸으며 해안 바위를 보는 탐방로입니다.",
+   "hook": "촛대바위와 용굴 전설",
+   "hours": "하절기(3월~10월) 09:00~18:00 (입장마감 17:00) / 동절기(11월~2월) 09:00~17:00 (입장마감 16:00)",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/67/4061167_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "129560",
+   "name": "대금굴",
+   "kind": "볼 곳",
+   "intro": "모노레일로 들어가 동굴 속 폭포와 호수를 보는 곳입니다.",
+   "hook": "모노레일로만 들어가는 동굴",
+   "hours": "하절기(3월~10월) 9:00~17:00 / 동절기(11월~2월) 9:30~16:00 ※ 자세한 사항은 홈페이지 참조",
+   "closed": "매월 18일 ※ 18일이 휴일,연휴일 경우 그 다음 평일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/89/3460189_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "최소 방문 하루 전 온라인 예매 필요. 혼자 예매 조건 미확인"
+  },
+  {
+   "id": "2015509",
+   "name": "수로부인 헌화공원 (남화산 해맞이공원)",
+   "kind": "볼 곳",
+   "intro": "수로부인 이야기를 조각과 그림으로 꾸민 남화산 정상의 공원입니다.",
+   "hook": "헌화가 이야기와 대형 수로부인 상",
+   "hours": "[평상시(3월~10월)] / 09:00~18:00 (매표 마감 17:00) / [동절기(11월~2월)] / 09:00~17:00 (매표 마감 16:00)",
+   "closed": "매월 18일 (18일이 휴일,연휴인 경우 그 다음 평일)",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/25/4137825_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "입장 요금 미확인"
+  },
+  {
+   "id": "2613673",
+   "name": "삼척장미공원",
+   "kind": "볼 곳",
+   "intro": "오십천을 따라 여러 품종의 장미를 볼 수 있는 공원입니다.",
+   "hook": "장미터널과 밤 조명",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource_photo/23/3541123_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "장미 피는 시기 미확인"
+  },
+  {
+   "id": "127505",
+   "name": "삼척공양왕릉",
+   "kind": "볼 곳",
+   "intro": "고려 마지막 임금 공양왕과 두 아들의 묘로 전해지는 곳입니다.",
+   "hook": "두 곳에 전해지는 왕릉 이야기",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "http://tong.visitkorea.or.kr/cms/resource/46/3561046_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "125640",
+   "name": "동활계곡",
+   "kind": "볼 곳",
+   "intro": "맑은 물과 바위, 숲이 이어지는 가곡면의 계곡입니다.",
+   "hook": "동활2교에서 4교 사이의 기암괴석 경관",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/69/3577869_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "시내 밖 계곡. 대중교통 미확인"
+  },
+  {
+   "id": "3532169",
+   "name": "이사부독도기념관",
+   "kind": "볼 곳",
+   "intro": "이사부 장군 이야기로 독도 수호의 뜻을 전하는 전시 공간입니다.",
+   "hook": "입장료 일부를 지역 상품권으로 환급",
+   "hours": "09:00~18:00 / 휴게시간 12:00~13:00 / 오전 입장 마감 11:30 / 오후 입장 마감 17:10",
+   "closed": "매주 월요일 / 1월 1일 / 설,추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/26/4069426_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "130326",
+   "name": "황영조 기념관",
+   "kind": "볼 곳",
+   "intro": "마라톤 선수 황영조의 고향 언덕에 있는 바다 전망 기념관입니다.",
+   "hook": "1992년 올림픽 마라톤 우승 기록 전시",
+   "hours": "09:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/31/4166931_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "130670",
+   "name": "강원종합박물관",
+   "kind": "볼 곳",
+   "intro": "자연사, 도자기, 금속공예 등 여러 나라 유물을 전시합니다.",
+   "hook": "유물 2만여 점과 야외 종유석",
+   "hours": "[하절기] 08:00~19:00 (입장 마감 18:00) / [동절기] 08:00~18:00 (입장 마감 17:00)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/41/4069441_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "130454",
+   "name": "삼척 어촌민속전시관",
+   "kind": "볼 곳",
+   "intro": "해신당공원 안에서 동해안 어민의 생활 자료를 보는 전시관입니다.",
+   "hook": "어촌 민속 자료와 영상 수족관",
+   "hours": "[하절기(3~10월)]09:00~18:00 (매표 마감 : 17:00) / [동절기(11~2월)]09:00~17:00 (매표 마감 : 16:00)",
+   "closed": "매월 18일 ※주말이 18일인 경우는 월요일날 휴관   공휴일이 18일인 경우는 그 다음날 휴관",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/96/3070896_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "성 민속 전시실과 남근 조각공원이 있어 화면에 안내 필요. 입장료는 해신당공원에 포함"
+  },
+  {
+   "id": "2513410",
+   "name": "삼척해상케이블카",
+   "kind": "체험",
+   "intro": "용화와 장호 해변을 바다 위에서 내려다보는 케이블카입니다.",
+   "hook": "바다를 건너는 케이블카",
+   "hours": "09:00~18:00 (매표마감 17:10)",
+   "closed": "매월 첫째 주, 셋째 주 화요일 (단, 공휴일인 경우 다음 평일 휴무) ※ 기상(강풍) 상황에 따라 운행이 중단될 수 있음",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/02/4137802_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "강풍 등 기상에 따라 운행 중단 가능"
+  },
+  {
+   "id": "4172567",
+   "name": "삼락관",
+   "kind": "체험",
+   "intro": "1920년 가옥에서 책을 읽고 소리에 귀 기울이는 문화공간입니다.",
+   "hook": "마이크를 빌려 걷는 사운드워킹",
+   "hours": "10:00~16:00 ※ 일요일은 사전 예약제로 운영",
+   "closed": "매주 목요일 / 일요일 ※ 일요일은 사전 예약 시 운영",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/90/4163590_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "일부 만들기 체험은 사전 예약 필요. 체험 비용 별도"
+  },
+  {
+   "id": "4070900",
+   "name": "보보정",
+   "kind": "카페",
+   "intro": "마당이 보이는 한옥에서 쉬어 갈 수 있는 골목 안 카페입니다.",
+   "hook": "한옥 마당과 티라미수라떼",
+   "hours": "11:00~21:30 (마지막 주문 21:00)",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/48/4069448_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "4172516",
+   "name": "영플러드",
+   "kind": "카페",
+   "intro": "중앙시장 바깥쪽에서 헤이즐넛 크림 커피를 내는 작은 카페입니다.",
+   "hook": "크림헤이즐과 지역 서점 협업 기록 세트",
+   "hours": "11:00~17:00 (마지막 주문 16:30)",
+   "closed": "매주 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/12/4163612_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "기록 세트는 방문 일주일 전 예약제"
+  },
+  {
+   "id": "4070892",
+   "name": "아가파오",
+   "kind": "카페",
+   "intro": "중앙시장 가까이에서 직접 구운 소금빵을 내는 베이커리 카페입니다.",
+   "hook": "문어 소금빵",
+   "hours": "08:00~21:00",
+   "closed": "매주 일요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/73/4069573_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "투어패스 혜택 문구는 현재 적용 여부 미확인이라 화면에 쓰지 않음"
+  },
+  {
+   "id": "2855506",
+   "name": "카페 얼",
+   "kind": "카페",
+   "intro": "삼척해수욕장 앞에서 통유리로 바다를 보는 카페입니다.",
+   "hook": "아몬드 크림라떼",
+   "hours": "10:00~22:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/94/2855494_image2_1.JPG",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2925262",
+   "name": "만남의식당",
+   "kind": "식당",
+   "intro": "곰치해장국과 대구해장국을 내는 아침 식당입니다.",
+   "hook": "곰치국",
+   "hours": "08:00~15:00",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/43/2925243_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "곰치는 제철에 따라 없을 수 있음"
+  },
+  {
+   "id": "134371",
+   "name": "부일막국수",
+   "kind": "식당",
+   "intro": "막국수와 수육을 내는 삼척의 오래된 막국수 전문점입니다.",
+   "hook": "막국수와 백김치 수육",
+   "hours": "11:00~15:30",
+   "closed": "매주 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/01/3039501_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "대기가 길 수 있다는 설명 있음"
+  },
+  {
+   "id": "2892150",
+   "name": "동막막국수",
+   "kind": "식당",
+   "intro": "근덕면 동막리에서 막국수와 수육을 내는 곳입니다.",
+   "hook": "메밀 향 면발의 막국수",
+   "hours": "10:00~14:00 (마지막 주문 13:30)",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/45/2892145_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "점심 영업만. 예약 받지 않음. 좌석 태블릿 주문"
+  },
+  {
+   "id": "2891293",
+   "name": "봉평막국수",
+   "kind": "식당",
+   "intro": "막국수에 녹두부침과 감자부침을 곁들이는 식당입니다.",
+   "hook": "현지 식자재로 부친 녹두부침",
+   "hours": "11:00~20:00 / 준비시간 14:30~16:30",
+   "closed": "매주 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/88/2891288_image2_1.jpeg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2877949",
+   "name": "감나무",
+   "kind": "식당",
+   "intro": "주택을 고친 공간에서 마당을 보며 먹는 한정식집입니다.",
+   "hook": "마당 창가 한정식",
+   "hours": "[월요일~토요일] / 11:30~20:00 / 준비시간 15:00~17:00 / 마지막 주문 19:00 / [일요일] / 11:30~15:00 / 마지막 주문 14:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/42/2877942_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인"
+  },
+  {
+   "id": "135814",
+   "name": "삼척횟집",
+   "kind": "식당",
+   "intro": "장호항에서 동해를 보며 물회를 먹는 횟집입니다.",
+   "hook": "바다를 보며 먹는 물회",
+   "hours": "10:00~21:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/76/3070576_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 메뉴 주문 조건 미확인"
+  },
+  {
+   "id": "2605877",
+   "name": "동승춘",
+   "kind": "식당",
+   "intro": "화교에게 전수받은 조리법으로 만드는 중식당입니다.",
+   "hook": "매장에서만 주문하는 작은 메뉴",
+   "hours": "11:00~20:30 / 준비시간 16:00~17:00 / 마지막 주문 19:50 ※ 주말은 준비시간 없이 운영",
+   "closed": "휴무일 별도 공지 (네이버플레이스 참고)",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/79/2606379_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "휴무일은 별도 공지라 방문 전 확인 필요"
+  },
+  {
+   "id": "2774725",
+   "name": "성원닭갈비",
+   "kind": "식당",
+   "intro": "채소를 올려 국물에 끓이는 삼척식 물닭갈비 전문점입니다.",
+   "hook": "물닭갈비와 볶음밥",
+   "hours": "11:00 ~ 21:00 (라스트오더 20:00)",
+   "closed": "매월 두번째. 네번째 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/75/2776875_image2_1.jpeg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인분 주문 가능 여부 미확인"
+  },
+  {
+   "id": "132764",
+   "name": "삼척 번개시장",
+   "kind": "쇼핑",
+   "intro": "삼척역 앞에서 아침 일찍 열리는 시장입니다.",
+   "hook": "아침에만 반짝 서는 번개시장",
+   "hours": "※ 점포 별로 상이함",
+   "closed": "※ 점포 별로 상이함",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/30/4165630_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "점포별 운영. 실제 여닫는 시각 미확인"
+  },
+  {
+   "id": "132762",
+   "name": "삼척 중앙시장",
+   "kind": "쇼핑",
+   "intro": "날짜가 2와 7로 끝나는 날 장이 서는 전통시장입니다.",
+   "hook": "2, 7, 12, 17, 22, 27일 장날",
+   "hours": "점포별 상이",
+   "closed": "점포별 상이",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/29/3378529_image2_1.JPG",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "132763",
+   "name": "삼척 도계전두시장",
+   "kind": "쇼핑",
+   "intro": "탄광 지역에 하나뿐인 상설시장입니다.",
+   "hook": "탄광 지역의 먹거리",
+   "hours": "매장마다 상이",
+   "closed": "매장마다 상이",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/80/3394080_image2_1.JPG",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "점포별 영업 여부 미확인"
+  },
+  {
+   "id": "2907240",
+   "name": "용화호텔",
+   "kind": "숙소",
+   "intro": "장호항이 내려다보이는 국도변의 호텔입니다.",
+   "hook": "장호항 전망과 해돋이",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/89/4138689_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "이용 시간 정보 없음. 영업 여부와 1인 요금 미확인"
+  },
+  {
+   "id": "3044633",
+   "name": "코아페바다펜션",
+   "kind": "숙소",
+   "intro": "용화해수욕장 바로 앞에 있는 펜션입니다.",
+   "hook": "해변 바로 앞과 1층 카페 웰컴티",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/82/3054682_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "이용 시간 정보 없음. 1인 요금 미확인"
+  },
+  {
+   "id": "2907234",
+   "name": "그라시아펜션",
+   "kind": "숙소",
+   "intro": "모든 객실에서 바다가 보이는 펜션입니다.",
+   "hook": "전 객실 바다 전망",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/31/2907231_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "야외수영장은 여름 운영. 이용 시간 정보 없음. 1인 요금 미확인"
+  },
+  {
+   "id": "2662796",
+   "name": "쏠비치 삼척",
+   "kind": "숙소",
+   "intro": "흰 벽과 파란 지붕의 바닷가 리조트입니다.",
+   "hook": "산토리니풍 건축과 바다 전망",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/12/4041812_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "이용 시간 정보 없음. 1인 요금 미확인"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "덕산해변",
+   "reason": "맹방해변, 덕봉산 탐방로와 같은 구역이라 겹침. 설명이 민박촌 중심"
+  },
+  {
+   "name": "궁촌해변(궁촌해수욕장)",
+   "reason": "가족 야영과 조개잡기 중심이고 이용 시간 정보 없음"
+  },
+  {
+   "name": "고포마을",
+   "reason": "마을 생활 소개 중심이라 여행자가 할 일을 말하기 어려움"
+  },
+  {
+   "name": "중봉계곡",
+   "reason": "계곡은 동활계곡 한 곳만 담음. 여행자가 할 일이 구체적이지 않음"
+  },
+  {
+   "name": "장호어촌체험마을",
+   "reason": "장호해변과 겹치고 체험의 혼자 신청 가능 여부 미확인"
+  },
+  {
+   "name": "용화마을",
+   "reason": "용화해변, 해상케이블카와 내용이 겹침"
+  },
+  {
+   "name": "삼척 가시오가피마을",
+   "reason": "보존 체험 마을로 혼자 참여 가능 여부 미확인"
+  },
+  {
+   "name": "이사부사자공원&그림책 나라",
+   "reason": "가족형 테마공원"
+  },
+  {
+   "name": "삼척문화원",
+   "reason": "지역 문화단체로 여행자가 둘러볼 내용이 아님"
+  },
+  {
+   "name": "삼척문화예술회관",
+   "reason": "공연과 행사 일정에 따라 이용하는 시설"
+  },
+  {
+   "name": "삼척 민물고기전시관",
+   "reason": "어린이 체험 중심 시설"
+  },
+  {
+   "name": "강화가든",
+   "reason": "저녁에만 여는 고기구이 전문점이라 혼자 식사 부담"
+  },
+  {
+   "name": "두레박고을",
+   "reason": "보쌈 등 나눠 먹는 메뉴 중심이고 1인 주문 여부 미확인"
+  },
+  {
+   "name": "오복미가",
+   "reason": "정식과 회 중심의 상차림이고 1인 주문 여부 미확인"
+  },
+  {
+   "name": "일품해물탕",
+   "reason": "해물탕 중심의 나눠 먹는 메뉴와 단체석 위주"
+  },
+  {
+   "name": "텃밭에노는닭",
+   "reason": "물닭갈비 식당은 한 곳만 담음"
+  },
+  {
+   "name": "대승춘",
+   "reason": "영업시간과 휴무가 모두 전화 문의이고 설명이 부족함"
+  },
+  {
+   "name": "삼척항활어회센터",
+   "reason": "회를 사서 식당에서 먹는 직판장으로 1인 이용 조건 미확인. 시장은 다른 곳으로 담음"
+  },
+  {
+   "name": "삼척 해양레일바이크",
+   "reason": "가족, 연인, 친구가 함께 타는 놀이형 탈것이고 혼자 이용 조건 미확인"
+  },
+  {
+   "name": "로즈밸리",
+   "reason": "넓은 부지의 단체, 가족 숙박 중심 펜션"
+  }
+ ]
+}

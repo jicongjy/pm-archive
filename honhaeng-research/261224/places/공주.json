@@ -1,0 +1,606 @@
+{
+ "region": "공주",
+ "places": [
+  {
+   "id": "125949",
+   "name": "공주 공산성 [유네스코 세계유산]",
+   "kind": "볼 곳",
+   "intro": "금강 옆 능선을 따라 쌓은 백제 웅진 시기의 왕성",
+   "hook": "웅진을 지킨 백제 왕성",
+   "hours": "- 하절기(3월~10월) 9:00~18:00- 동절기(11월~2월) 9:00~17:00※ 종료 30분 전까지 입장 마감",
+   "closed": "1월 1일 / 설, 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource_photo/41/3404541_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "백제문화제, 교대식 진행 일정 미확인"
+  },
+  {
+   "id": "126681",
+   "name": "공주 무령왕릉과 왕릉원[유네스코 세계유산]",
+   "kind": "볼 곳",
+   "intro": "백제 웅진 시기 왕들의 무덤이 모여 있는 곳",
+   "hook": "벽돌로 만든 무령왕릉",
+   "hours": "[하절기(3월~10월)]- 09:00~18:00- 입장마감 17:30[동절기(11월~2월)]- 09:00~17:00- 입장마감 16:30",
+   "closed": "1월 1일 / 설, 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/49/4125149_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "129787",
+   "name": "국립공주박물관",
+   "kind": "볼 곳",
+   "intro": "웅진 백제와 충남의 역사를 전시하는 박물관",
+   "hook": "웅진 백제 전시실",
+   "hours": "09:00~18:00 (입장 마감 17:30)",
+   "closed": "매주 월요일 / 1월 1일 / 설, 추석 당일※ 월요일이 공휴일인 경우 정상 운영 이후 화요일 휴관",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/33/3534933_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2525523",
+   "name": "충청남도역사박물관",
+   "kind": "볼 곳",
+   "intro": "옛 국립공주박물관 자리에 연 역사박물관",
+   "hook": "조선통신사 기록물 전시",
+   "hours": "10:00~18:00",
+   "closed": "매주 월요일 (단, 월요일이 공휴일인 경우 그 다음날 휴무) / 1월 1일 / 설, 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/42/3535942_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2751074",
+   "name": "나태주풀꽃문학관",
+   "kind": "볼 곳",
+   "intro": "나태주 시인의 문학 정신을 담은 구관과 신관",
+   "hook": "고민을 적으면 시로 답하는 풀꽃편지함",
+   "hours": "10:00~17:30 (입장 마감 17:00)",
+   "closed": "매주 월요일 / 1월 1일 / 설, 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/90/4117590_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2613463",
+   "name": "구 공주읍사무소 (공주역사영상관)",
+   "kind": "볼 곳",
+   "intro": "1923년에 지은 서양식 건물을 살린 영상관",
+   "hook": "읍사무소와 시청사로 쓰인 근대 건물",
+   "hours": "- 하절기(3월~10월) 10:00~17:00- 동절기(11월~2월) 10:00~16:00  ※ 휴게 시간 12:00~13:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/24/4114724_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "12시~13시 휴게 시간"
+  },
+  {
+   "id": "2613459",
+   "name": "공주 중학동 구 선교사 가옥",
+   "kind": "볼 곳",
+   "intro": "감리교 선교사 사택으로 지은 붉은 벽돌 건물",
+   "hook": "유관순의 길에 포함된 선교사 가옥",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/13/3536313_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "실내 관람 가능 여부 미확인"
+  },
+  {
+   "id": "231954",
+   "name": "공주 반죽동당간지주",
+   "kind": "볼 곳",
+   "intro": "제민천변에 남은 옛 절 대통사의 돌기둥 두 개",
+   "hook": "사라진 절 대통사의 당간지주",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/56/4125156_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "250257",
+   "name": "공주 정지산 유적",
+   "kind": "볼 곳",
+   "intro": "백제가 국가 제사를 지낸 것으로 추정되는 구릉 유적",
+   "hook": "공산성이 바라보이는 제사 유적",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/18/4114718_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2035859",
+   "name": "공주 고마나루",
+   "kind": "볼 곳",
+   "intro": "곰과 나무꾼 전설이 전해 오는 금강변 나루",
+   "hook": "곰 전설이 깃든 옛 나루터",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/12/4114712_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2732468",
+   "name": "미르섬",
+   "kind": "볼 곳",
+   "intro": "금강의 섬에 꽃밭 사이 산책로가 난 곳",
+   "hook": "가을 핑크뮬리 길",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/57/3495357_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "꽃이 없는 계절의 모습 미확인"
+  },
+  {
+   "id": "2736822",
+   "name": "유구색동수국정원",
+   "kind": "볼 곳",
+   "intro": "유구천을 따라 1km 이어지는 수국 정원",
+   "hook": "수국 약 22종을 심은 수변 정원",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/41/4079141_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "수국은 초여름, 다른 계절은 모습이 다름"
+  },
+  {
+   "id": "2738042",
+   "name": "박찬호기념관",
+   "kind": "볼 곳",
+   "intro": "박찬호가 살았던 생가에 마련한 야구 기념관",
+   "hook": "재현한 어린 시절 방과 다저스 라커룸",
+   "hours": "10:00~18:00",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/19/3534919_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "1184872",
+   "name": "석장리박물관",
+   "kind": "볼 곳",
+   "intro": "석장리에서 나온 구석기 유물을 보는 박물관",
+   "hook": "강변 선사공원과 주먹도끼",
+   "hours": "- 하절기(3월~10월) 09:00~18:00 (입장 마감 17:30)- 동절기(11월~2월) 09:00~17:00 (입장 마감 16:30)",
+   "closed": "1월 1일 / 설, 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/69/3390269_image2_1.JPG",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "125891",
+   "name": "갑사",
+   "kind": "볼 곳",
+   "intro": "계룡산 북서쪽 자락에 자리한 화엄종 명찰",
+   "hook": "가을 단풍과 9곡 계곡",
+   "hours": "05:30~20:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/19/3533519_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "템플스테이 혼자 신청 조건 미확인"
+  },
+  {
+   "id": "125893",
+   "name": "동학사(공주)",
+   "kind": "볼 곳",
+   "intro": "비구니 불교강원으로 알려진 계룡산의 절",
+   "hook": "삼은각과 숙모전",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/71/3590671_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "125889",
+   "name": "신원사",
+   "kind": "볼 곳",
+   "intro": "계룡산 남서쪽 자락의 3대 사찰 중 한 곳",
+   "hook": "산신 제단 중악단과 노사나불 괘불탱",
+   "hours": "일자별로 상이함※ 자세한 사항은 전화 문의 요망",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/72/3550972_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "운영 시간이 날짜마다 다름"
+  },
+  {
+   "id": "125832",
+   "name": "은선폭포",
+   "kind": "볼 곳",
+   "intro": "동학사계곡 암벽을 타고 물이 떨어지는 폭포",
+   "hook": "계룡팔경 중 제7경",
+   "hours": null,
+   "closed": null,
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/03/4125203_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "등산로를 올라야 함. 갈수기에는 물이 거의 없음. 운영 시간 정보 비어 있음"
+  },
+  {
+   "id": "131053",
+   "name": "양화저수지",
+   "kind": "볼 곳",
+   "intro": "저수지 둘레 데크길에서 계룡산을 바라보는 곳",
+   "hook": "저수지를 가로지르는 제방길",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/49/3534749_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126725",
+   "name": "계룡산 도자예술촌",
+   "kind": "체험",
+   "intro": "도예인들이 모여 만든 계룡산 아래 도자 마을",
+   "hook": "철화분청사기를 잇는 도예촌",
+   "hours": "09:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/79/3534879_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "혼자 체험 신청 가능 여부 미확인"
+  },
+  {
+   "id": "2749728",
+   "name": "곡물집",
+   "kind": "카페",
+   "intro": "토종 곡물로 커피와 디저트를 내는 그로서리 카페",
+   "hook": "선비잡이콩 미숫가루, 곡물 블렌딩 커피",
+   "hours": "- 평일 11:30~18:30 (마지막 주문 18:00)- 주말 11:00~19:00 (마지막 주문 18:30)",
+   "closed": "매주 화요일, 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/86/4102386_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2752563",
+   "name": "루치아의 뜰",
+   "kind": "카페",
+   "intro": "원도심 골목 끝에 자리한 조용한 한옥 카페",
+   "hook": "한옥 정원에서 마시는 홍차",
+   "hours": "12:00~18:30",
+   "closed": "매주 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/84/4067884_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2724107",
+   "name": "엔학고레",
+   "kind": "카페",
+   "intro": "저수지를 바라보며 커피를 마시는 카페",
+   "hook": "피스타치오 에스프레소 라떼",
+   "hours": "11:00~19:00 (마지막 주문 18:30)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/37/4079137_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2782922",
+   "name": "숲너울",
+   "kind": "카페",
+   "intro": "광덕산 자락에서 통창으로 풍경을 보는 카페",
+   "hook": "루프탑의 얕은 수영장과 징검다리",
+   "hours": "10:00~19:00 (마지막 주문 18:00)",
+   "closed": "매주 월요일 휴무 (월요일이 공휴일인 경우 정상 영업하며, 다음 날 휴무)",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/79/2795479_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "루프탑은 노키즈 존"
+  },
+  {
+   "id": "1946298",
+   "name": "시장정육점식당",
+   "kind": "식당",
+   "intro": "알밤을 넣은 육회비빔밥을 파는 정육식당",
+   "hook": "공주 알밤 육회비빔밥",
+   "hours": "[평일]-11:00~15:00- 마지막 주문 14:00[주말]- 11:00~20:00- 점심 마지막 주문 14:00- 준비시간 15:00~17:00- 저녁 마지막 주문 19:00",
+   "closed": "매주 월요일~화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/31/3540731_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "133392",
+   "name": "새이학가든",
+   "kind": "식당",
+   "intro": "1954년 오일장 국밥에서 이어진 한식당",
+   "hook": "사골 국물에 대파를 푹 끓인 공주국밥",
+   "hours": "09:30~20:00 ※재료 소진 시 조기 마감-준비 시간 15:00~17:00",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/86/1022586_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2774304",
+   "name": "동해원",
+   "kind": "식당",
+   "intro": "소고기와 부추로 맛을 낸 짬뽕을 파는 중식당",
+   "hook": "해산물 대신 소고기를 넣은 짬뽕",
+   "hours": "- 평일 11:00~15:00- 토요일, 공휴일 11:00~15:30",
+   "closed": "매주 일요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/86/2796986_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "영업 시간이 짧음"
+  },
+  {
+   "id": "2738735",
+   "name": "진흥각",
+   "kind": "식당",
+   "intro": "짬뽕, 짜장면 등 네 가지만 파는 중식당",
+   "hook": "네 가지 메뉴만 하는 짬뽕집",
+   "hours": "11:00~14:00",
+   "closed": "매주 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/82/2740782_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "점심에만 영업. 대기 가능성"
+  },
+  {
+   "id": "2736871",
+   "name": "매향",
+   "kind": "식당",
+   "intro": "메밀을 맷돌로 갈아 면을 만드는 막국수집",
+   "hook": "맷돌 메밀 막국수",
+   "hours": "- 평일 11:00~15:00 - 주말 10:30~15:00",
+   "closed": "매주 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/32/4106232_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "점심에만 영업"
+  },
+  {
+   "id": "2736661",
+   "name": "곰골식당",
+   "kind": "식당",
+   "intro": "간수 뺀 천일염에 절인 생선을 화덕에 굽는 집",
+   "hook": "화덕 생선구이",
+   "hours": "11:00~21:00 (마지막 주문 20:10)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/39/2736839_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인"
+  },
+  {
+   "id": "2736656",
+   "name": "전통궁중칼국수",
+   "kind": "식당",
+   "intro": "칼국수와 수육 두 가지만 파는 식당",
+   "hook": "얼큰한 궁중칼국수",
+   "hours": "10:00~21:00 (마지막 주문 20:20)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/03/2736803_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 조건 미확인. 단체 손님도 받는 곳"
+  },
+  {
+   "id": "2613453",
+   "name": "공주산성시장",
+   "kind": "쇼핑",
+   "intro": "공산성 성곽 아래에 있는 1937년 개설 시장",
+   "hook": "공산성 아래 전통시장",
+   "hours": "점포 별로 상이함",
+   "closed": "점포 별로 상이함",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/15/3534915_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "점포마다 운영 시간이 다름"
+  },
+  {
+   "id": "2926970",
+   "name": "유구전통시장",
+   "kind": "쇼핑",
+   "intro": "끝자리 3일과 8일에 오일장이 서는 시장",
+   "hook": "3일, 8일 오일장",
+   "hours": "점포별 상이",
+   "closed": "점포별 상이",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/94/4125194_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "점포마다 운영 시간이 다름"
+  },
+  {
+   "id": "2751035",
+   "name": "느리게 책방",
+   "kind": "쇼핑",
+   "intro": "서점 주인의 취향으로 꾸민 중동의 독립서점",
+   "hook": "원도심 작은 독립서점",
+   "hours": "13:00~18:30",
+   "closed": "매주 일요일~화요일※ 임시 휴무가 있을 수 있으므로 홈페이지 참조",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/63/4125163_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "주 4일만 여는 곳. 임시 휴무는 홈페이지 확인"
+  },
+  {
+   "id": "4079187",
+   "name": "하솜공방&고마스토리무인샵",
+   "kind": "쇼핑",
+   "intro": "고마곰과 밤을 담은 기념품 무인샵과 공방",
+   "hook": "고마곰, 밤 기념품",
+   "hours": "09:00~21:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/46/4079146_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "공방 체험 신청 방법 미확인"
+  },
+  {
+   "id": "2750144",
+   "name": "가가상점",
+   "kind": "쇼핑",
+   "intro": "지역 예술가와 공방이 만든 굿즈를 파는 가게",
+   "hook": "공주 로컬 굿즈와 여행 추천 도서",
+   "hours": "10:00~22:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/48/4106048_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2854631",
+   "name": "공주하숙마을",
+   "kind": "숙소",
+   "intro": "옛 하숙 문화를 살린 제민천 게스트하우스",
+   "hook": "1960~70년대 하숙촌 분위기",
+   "hours": null,
+   "closed": null,
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/12/4127512_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "운영 시간, 휴무 정보 비어 있음"
+  },
+  {
+   "id": "2651358",
+   "name": "홍휘관",
+   "kind": "숙소",
+   "intro": "공주한옥마을에 있는 전통 한옥 숙박체험관",
+   "hook": "무료 자전거 대여와 간단한 조식",
+   "hours": null,
+   "closed": null,
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/72/4079772_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "입실 시간 정보 비어 있음. 1인 이용 조건 미확인"
+  },
+  {
+   "id": "3076499",
+   "name": "공주관광호텔잉크",
+   "kind": "숙소",
+   "intro": "종합버스터미널 가까이 있는 금강변 호텔",
+   "hook": "공산성 야경이 보이는 루프탑",
+   "hours": null,
+   "closed": null,
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/71/4010371_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "입실 시간 정보 비어 있음"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "공주 계룡산 중악단",
+   "reason": "신원사 안에 있는 건물이라 신원사에 합쳐 안내"
+  },
+  {
+   "name": "공주 원골마을",
+   "reason": "정자나무와 석탑 외에 혼자 할 일을 말하기 어려움"
+  },
+  {
+   "name": "공주 갑사 철당간",
+   "reason": "갑사 경내 문화유산이라 갑사에 합쳐 안내"
+  },
+  {
+   "name": "명탄서원",
+   "reason": "서원 건물과 제향 소개뿐이라 방문해서 할 일을 말하기 어려움"
+  },
+  {
+   "name": "동월계곡",
+   "reason": "여름 물놀이 외에 고유한 소재가 적음"
+  },
+  {
+   "name": "한천저수지",
+   "reason": "드라이브 중 들르는 곳으로 소개되고 주차도 불가하다고 되어 있음"
+  },
+  {
+   "name": "아트센터고마",
+   "reason": "전시 내용 등 고유한 소재를 말할 정보가 부족"
+  },
+  {
+   "name": "태화식당",
+   "reason": "정식과 전골 중심이며 1인 주문 가능 여부 미확인"
+  },
+  {
+   "name": "대왕정장어구이",
+   "reason": "장어와 매운탕 중심이며 1인 주문 가능 여부 미확인"
+  },
+  {
+   "name": "사비성 (동학산장호텔 한식당)",
+   "reason": "예약제로 운영"
+  },
+  {
+   "name": "고마나루1999",
+   "reason": "가족 외식과 단체 식사 위주 안내, 1인 상차림 가능 여부 미확인"
+  },
+  {
+   "name": "밥꽃하나피었네",
+   "reason": "정식 1인 주문 가능 여부 미확인"
+  },
+  {
+   "name": "라루체",
+   "reason": "가족, 연인의 특별한 날에 맞춘 안내"
+  },
+  {
+   "name": "명성불고기",
+   "reason": "불고기와 구이 중심이며 1인 주문 가능 여부 미확인"
+  },
+  {
+   "name": "유가네칼국수",
+   "reason": "칼국수 식당이 겹치고 모임 위주 좌석 안내가 있음"
+  },
+  {
+   "name": "고가네칼국수",
+   "reason": "전골과 보쌈 중심이며 가족 외식 위주 안내"
+  },
+  {
+   "name": "장순루",
+   "reason": "중식당이 겹치고 일부 메뉴는 2인 이상 주문"
+  },
+  {
+   "name": "마세오른",
+   "reason": "닭불고기 중심이며 1인 주문 가능 여부 미확인"
+  },
+  {
+   "name": "산과별캠핑장",
+   "reason": "캠핑 장비가 필요한 야영장이며 고유한 소재가 적음"
+  },
+  {
+   "name": "프린세스캠핑장",
+   "reason": "캠핑 장비가 필요한 야영장이며 고유한 소재가 적음"
+  },
+  {
+   "name": "파크오브드림",
+   "reason": "가족 체험형 글램핑과 파티룸 위주"
+  },
+  {
+   "name": "공주한옥마을",
+   "reason": "단체, 가족 숙박 위주 안내. 같은 마을의 홍휘관을 대신 실음"
+  },
+  {
+   "name": "한적한가",
+   "reason": "객실 분위기 외에 이용 정보가 없고 한옥 숙소가 겹침"
+  }
+ ]
+}

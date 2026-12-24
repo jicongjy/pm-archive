@@ -1,0 +1,615 @@
+{
+ "region": "강릉",
+ "places": [
+  {
+   "id": "125694",
+   "name": "송정해변",
+   "kind": "볼 곳",
+   "intro": "길이 700m 백사장 옆으로 소나무가 가득한 해변이다",
+   "hook": "고려 때 심은 소나무 8그루에서 송정 이름이 나왔다는 이야기",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/75/4120375_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "127722",
+   "name": "안목해변",
+   "kind": "볼 곳",
+   "intro": "동해 바다와 커피거리가 함께 있는 해변이다",
+   "hook": "바다 앞 커피거리",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/39/4145139_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "128757",
+   "name": "정동진해변",
+   "kind": "볼 곳",
+   "intro": "바다 가까운 간이역 앞에서 해돋이를 보는 해변이다",
+   "hook": "바다와 가장 가깝다는 간이역과 해돋이",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/82/3534482_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "역과 바다 거리 설명은 관광정보 문구이며 별도 확인 안 함"
+  },
+  {
+   "id": "128758",
+   "name": "경포해수욕장",
+   "kind": "볼 곳",
+   "intro": "1.8km 백사장과 소나무 숲이 이어지는 해변이다",
+   "hook": "백사장과 소나무 숲길, 근처 경포호",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/89/4145189_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "125787",
+   "name": "강릉향교",
+   "kind": "볼 곳",
+   "intro": "조선 전기 목조건축 모습을 간직한 향교를 둘러본다",
+   "hook": "정면 11칸 명륜당",
+   "hours": "09:00~17:00 (문화관광해설사 상주 09:00~16:00)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/27/4119527_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "문화관광해설사 상주 시간은 09:00~16:00"
+  },
+  {
+   "id": "125788",
+   "name": "강릉 임영관 삼문",
+   "kind": "볼 곳",
+   "intro": "고려시대에 지은 강릉 객사의 정문을 본다",
+   "hook": "기둥 위에만 공포를 짠 고려시대 문",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/93/4132093_image2_1.jpeg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "125790",
+   "name": "강릉 경포대",
+   "kind": "볼 곳",
+   "intro": "경포 호수 북쪽 언덕에서 옛 글이 걸린 누각을 본다",
+   "hook": "율곡 이이가 10세에 지었다는 경포대부",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/32/4119532_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "127975",
+   "name": "경포호(철새도래지)",
+   "kind": "볼 곳",
+   "intro": "오래된 소나무와 벚나무가 둘러싼 호수를 걷는다",
+   "hook": "겨울 철새도래지",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource_photo/50/4118550_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "걷기 코스 길이와 시간은 미확인"
+  },
+  {
+   "id": "127922",
+   "name": "오대산 소금강계곡",
+   "kind": "볼 곳",
+   "intro": "기암과 폭포가 이어지는 오대산 동쪽 계곡을 걷는다",
+   "hook": "구룡폭포, 만물상 같은 계곡 명소",
+   "hours": "시기별 상이",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/13/3577813_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "운영 시간은 시기별로 달라 방문 전 확인 필요. 혼자 산행 시 구간과 통제 여부 확인 필요"
+  },
+  {
+   "id": "128721",
+   "name": "모래시계공원",
+   "kind": "볼 곳",
+   "intro": "정동진 바다 앞에서 큰 모래시계를 보는 공원이다",
+   "hook": "모래가 다 떨어지는 데 1년 걸리는 모래시계",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/04/4145204_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "129179",
+   "name": "주문진 등대",
+   "kind": "볼 곳",
+   "intro": "1918년에 세운 강원도에서 가장 오래된 등대를 본다",
+   "hook": "벽돌식 구조의 하얀 등탑",
+   "hours": "야외공간 09:00~18:00, 실내시설 09:00~17:00 (야간 출입 금지)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/26/3332326_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "131271",
+   "name": "주문진 방파제",
+   "kind": "볼 곳",
+   "intro": "드라마 도깨비를 촬영한 방파제를 걷는다",
+   "hook": "드라마 첫 만남 장면의 방파제",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/82/4120482_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "비슷한 촬영지 설명이 영진해변에도 있음. 파도 높은 날 출입 가능 여부 미확인"
+  },
+  {
+   "id": "1869883",
+   "name": "노추산 모정탑길",
+   "kind": "볼 곳",
+   "intro": "한 사람이 26년간 쌓은 돌탑 골짜기를 걷는다",
+   "hook": "3,000개 돌탑과 소원 우체통",
+   "hours": "",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/97/3007897_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "이용 시간 정보 비어 있음. 산속이라 혼자 갈 때 교통편 확인 필요"
+  },
+  {
+   "id": "129784",
+   "name": "강릉 오죽헌, 시립박물관",
+   "kind": "볼 곳",
+   "intro": "율곡 이이가 태어난 오죽헌과 시립박물관을 함께 본다",
+   "hook": "율곡이 태어난 몽룡실",
+   "hours": "09:00~18:00 (입장 마감 17:00)",
+   "closed": "연중무휴 (1월 1일, 설, 추석 당일은 오죽헌만 개방하고 실내 전시실 휴관)",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/16/4143316_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "입장료 있음(어른 개인 3,000원)"
+  },
+  {
+   "id": "130878",
+   "name": "정동진시간박물관",
+   "kind": "볼 곳",
+   "intro": "180m 기차 안에서 시간을 주제로 한 시계를 본다",
+   "hook": "증기기관차와 기차로 꾸민 전시관",
+   "hours": "평일 09:30~18:00, 주말과 공휴일 09:00~18:00 (입장 마감: 평일과 일요일 17:00, 토요일과 공휴일 17:30)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/90/3527790_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "입장료 있음(일반 9,000원)"
+  },
+  {
+   "id": "1318353",
+   "name": "강릉자수박물관",
+   "kind": "볼 곳",
+   "intro": "한국, 중국, 일본의 전통 자수를 보는 박물관이다",
+   "hook": "전통 자수 500여 점과 색동 조각보",
+   "hours": "09:30~17:30 (방문 전 문의 요망)",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/10/4134410_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "방문 전 문의 요망으로 안내됨. 입장료 있음(일반 6,000원)"
+  },
+  {
+   "id": "2550106",
+   "name": "환희컵박물관",
+   "kind": "볼 곳",
+   "intro": "세계 여러 나라의 컵을 해설과 함께 보는 박물관이다",
+   "hook": "컵 전시 해설과 나만의 컵 만들기",
+   "hours": "하절기 09:30~18:00, 동절기 09:30~17:00",
+   "closed": "1월 1일, 설, 추석",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/58/3527958_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "입장료 있음(대인 10,000원). 만들기 체험의 1인 신청과 비용은 미확인"
+  },
+  {
+   "id": "2706817",
+   "name": "강릉시립미술관 교동",
+   "kind": "볼 곳",
+   "intro": "언덕 위 미술관에서 전시를 보고 시내를 내려다본다",
+   "hook": "무료 전시와 강릉 시내 조망",
+   "hours": "10:00~18:00",
+   "closed": "매주 월요일 (공휴일이면 정상 개관 후 다음 날 휴관), 1월 1일, 설과 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/12/4139312_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2714729",
+   "name": "매월당 김시습 기념관",
+   "kind": "볼 곳",
+   "intro": "금오신화를 쓴 김시습의 자료를 한옥에서 본다",
+   "hook": "한옥 전시실과 저포놀이 체험방",
+   "hours": "09:00~18:00",
+   "closed": "매주 월요일, 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/77/3527877_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2764935",
+   "name": "김동명문학관",
+   "kind": "볼 곳",
+   "intro": "시인 김동명의 생가와 재현한 서재를 둘러본다",
+   "hook": "시인의 서재 재현",
+   "hours": "10:00~18:00",
+   "closed": "매주 월요일~화요일, 1월 1일, 설과 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/14/3527814_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "1950195",
+   "name": "테라로사 커피공장",
+   "kind": "카페",
+   "intro": "커피 생산 과정을 보며 직접 볶은 원두 커피를 마신다",
+   "hook": "로스팅 공장과 커피 박물관",
+   "hours": "09:00~20:00 (마지막 주문 19:30)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/90/3557890_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2753134",
+   "name": "갤러리밥스",
+   "kind": "카페",
+   "intro": "초당옥수수 커피와 소금빵을 내는 카페이다",
+   "hook": "섞지 않고 마시는 초당옥수수 커피",
+   "hours": "11:30~19:00 (준비시간 15:30~16:20, 마지막 주문 18:30)",
+   "closed": "매주 목요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/16/4094316_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "주말에는 대기가 있기도 함"
+  },
+  {
+   "id": "2891818",
+   "name": "강릉샌드",
+   "kind": "카페",
+   "intro": "월화거리에서 여러 맛의 샌드 과자를 파는 카페이다",
+   "hook": "곶감, 초당옥수수 맛 강릉샌드",
+   "hours": "10:00~21:00 (준비된 수량 소진 시 조기 마감될 수 있음)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/91/4070491_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "수량 소진 시 조기 마감 가능"
+  },
+  {
+   "id": "2891837",
+   "name": "강릉커피빵 본점",
+   "kind": "카페",
+   "intro": "커피빵과 감자 아이스크림을 내고 2층에서 바다를 본다",
+   "hook": "감자, 옥수수 아이스크림과 2층 강문해변 전망",
+   "hours": "평일과 일요일 10:00~20:00 (마지막 주문 19:00), 토요일 10:00~21:00 (마지막 주문 20:00)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/54/4093954_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2922605",
+   "name": "보사노바 커피로스터스 강릉점",
+   "kind": "카페",
+   "intro": "안목해변에서 바다를 보며 커피를 마시는 카페이다",
+   "hook": "여러 층에서 보는 바다 전망",
+   "hours": "07:00~22:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/87/3557687_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "4층 테라스는 날씨에 맞는 옷차림 필요"
+  },
+  {
+   "id": "3543262",
+   "name": "강릉초당두부티라미수(두티)",
+   "kind": "카페",
+   "intro": "초당두부로 만든 티라미수를 파는 전문점이다",
+   "hook": "두부 티라미수와 두부커피",
+   "hours": "11:00~17:30 (마지막 주문 16:50)",
+   "closed": "매주 화요일~수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/99/3567999_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "3560307",
+   "name": "게락",
+   "kind": "카페",
+   "intro": "직접 볶은 원두를 핸드드립으로 내리는 주택가 카페이다",
+   "hook": "바리스타와 이야기하며 커피 취향 찾기",
+   "hours": "10:00~18:00 (마지막 주문 17:40)",
+   "closed": "매주 토요일, 일요일, 공휴일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/22/3560322_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "주말과 공휴일 휴무"
+  },
+  {
+   "id": "3569108",
+   "name": "초당옥수수푸딩카페 쵸딩",
+   "kind": "카페",
+   "intro": "옥수수, 두부, 감자로 만든 푸딩을 파는 카페이다",
+   "hook": "옥수수 모양 푸딩",
+   "hours": "11:00~18:05 (마지막 주문 18:00)",
+   "closed": "매주 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/24/3569124_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "옥수수 모양 푸딩은 하루 70개 한정으로 안내됨"
+  },
+  {
+   "id": "3569194",
+   "name": "에스프레소 스퀘어",
+   "kind": "카페",
+   "intro": "강릉역 근처에서 여러 에스프레소를 맛보는 로스터리이다",
+   "hook": "원두를 골라 마시는 에스프레소",
+   "hours": "일~목 10:00~19:00 (마지막 주문 18:30), 금~토 10:00~21:00 (마지막 주문 20:30)",
+   "closed": "매주 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/16/3569216_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "휴무 상세 일정은 가게 공식 계정 확인 필요"
+  },
+  {
+   "id": "4058991",
+   "name": "파인파인 강릉점",
+   "kind": "카페",
+   "intro": "송홧가루 디저트를 내는 명주동 골목 카페이다",
+   "hook": "송화슈, 송화양갱과 신 벗는 마루 좌석",
+   "hours": "평일 10:00~19:00, 주말 09:00~19:00 (마지막 주문 18:30)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/58/4058958_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "4171848",
+   "name": "명경지수",
+   "kind": "카페",
+   "intro": "1인 좌석에서 일기를 쓰고 공유 일기를 읽는 카페이다",
+   "hook": "공유 일기장과 1인 전용 좌석",
+   "hours": "수요일~일요일 10:00~18:00",
+   "closed": "매주 월, 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/99/4167699_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "공간 이용권제. 금액 미확인"
+  },
+  {
+   "id": "133927",
+   "name": "수리골추어탕",
+   "kind": "식당",
+   "intro": "시골 가정집 분위기에서 추어탕을 먹는 식당이다",
+   "hook": "추어탕과 메밀전",
+   "hours": "11:30~20:00 (브레이크 타임 15:00~17:00 / 마지막 주문 19:30)",
+   "closed": "매주 일요일, 설과 추석 연휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/49/1822449_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 식사 가능 여부 미확인"
+  },
+  {
+   "id": "133934",
+   "name": "신리면옥",
+   "kind": "식당",
+   "intro": "가자미회를 올린 회비빔막국수를 내는 식당이다",
+   "hook": "가자미회 막국수",
+   "hours": "11:00~17:00 (마지막 주문 16:30)",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/47/1813847_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 식사 가능 여부 미확인"
+  },
+  {
+   "id": "2685288",
+   "name": "사천포구",
+   "kind": "식당",
+   "intro": "사천진항 근처에서 물회를 먹는 식당이다",
+   "hook": "물회와 회덮밥",
+   "hours": "09:00~22:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/62/2684562_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "대표 구성이 세트 차림이라 1인 주문 가능 여부 확인 필요"
+  },
+  {
+   "id": "2685320",
+   "name": "원영생선구이",
+   "kind": "식당",
+   "intro": "주문진에서 아침부터 생선구이를 먹는 식당이다",
+   "hook": "1979년에 문을 연 생선구이집",
+   "hours": "07:00~22:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/87/3463187_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "생선구이 정식 1인 주문 가능 여부 미확인"
+  },
+  {
+   "id": "132771",
+   "name": "강릉 중앙시장",
+   "kind": "쇼핑",
+   "intro": "노점에서 지역 특산물을 둘러보는 전통시장이다",
+   "hook": "건어물과 강릉 특산 식재료",
+   "hours": "점포별로 상이함",
+   "closed": "점포별로 상이함",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/93/4120493_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "점포별 영업 시간과 휴무가 다름"
+  },
+  {
+   "id": "132772",
+   "name": "강릉 동부시장",
+   "kind": "쇼핑",
+   "intro": "메밀전과 감자옹심이, 반찬거리를 파는 시장이다",
+   "hook": "메밀 맷돌 부치기와 감자옹심이",
+   "hours": "06:00~23:00 (점포별 상이함)",
+   "closed": "첫째, 셋째주 일요일 (점포별 상이함)",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/30/4152530_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "점포별 영업 시간과 휴무가 다름"
+  },
+  {
+   "id": "132774",
+   "name": "주문진수산시장",
+   "kind": "쇼핑",
+   "intro": "갓 잡은 수산물과 건어물을 파는 항구 시장이다",
+   "hook": "주문진항 오징어와 건어물",
+   "hours": "07:00~22:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/22/3500122_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "1048785",
+   "name": "하슬라아트월드 뮤지엄 호텔",
+   "kind": "숙소",
+   "intro": "객실에서 바다가 보이고 곳곳에 작품이 있는 호텔이다",
+   "hook": "작가들이 만든 작품으로 꾸민 객실",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/13/4151613_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "체크인 시간, 휴무일, 요금, 1인 예약 정보 비어 있음. 객실에 화장실 잠금 장치가 없다고 안내되어 확인 필요"
+  },
+  {
+   "id": "2595938",
+   "name": "더뷰티호텔",
+   "kind": "숙소",
+   "intro": "강릉역 인근 시내에서 중앙시장까지 걸어가는 호텔이다",
+   "hook": "간단한 조식과 여행 안내, 시장 도보 이동",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/83/4168583_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "체크인 시간, 휴무일, 요금, 1인 예약 정보 비어 있음"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "남항진해변(남항진해수욕장)",
+   "reason": "해변이 여러 곳이라 제외. 설명이 캠핑과 민박 중심"
+  },
+  {
+   "name": "사천해변(사천해수욕장)",
+   "reason": "해변이 여러 곳이라 제외. 설명이 오토캠핑과 가족 피서 중심"
+  },
+  {
+   "name": "안인해변",
+   "reason": "해변이 여러 곳이라 제외. 걷기 구간의 출발점이라 걷기 코스를 만들 때 다시 볼 수 있음"
+  },
+  {
+   "name": "남대천(강릉)",
+   "reason": "도심 하천 소개라 혼자 할 일을 특정하기 어려움. 단오제는 기간 한정"
+  },
+  {
+   "name": "통일공원(강릉)",
+   "reason": "함정 해체와 잠수함 이전 추진 안내가 있어 지금 볼 수 있는 전시 미확인"
+  },
+  {
+   "name": "옥계해변",
+   "reason": "설명이 피서와 캠핑 중심"
+  },
+  {
+   "name": "사근진해변(사근진해수욕장)",
+   "reason": "경포해변과 붙어 있어 겹침"
+  },
+  {
+   "name": "영진해변",
+   "reason": "드라마 방파제 소재가 주문진 방파제와 겹침. 설명이 가족 피서 중심"
+  },
+  {
+   "name": "영진항",
+   "reason": "낚시와 풍어제 중심이라 평소 혼자 할 일이 적음"
+  },
+  {
+   "name": "강릉아트센터",
+   "reason": "공연과 전시에 따라 내용이 달라 고정해서 보여 줄 것이 없음"
+  },
+  {
+   "name": "허스크밀",
+   "reason": "설명에는 안목해변, 주소는 강문동으로 달라 확인 필요"
+  },
+  {
+   "name": "서원커피랩",
+   "reason": "카페 후보가 많고 세미나실 등 모임 시설 설명이 있음"
+  },
+  {
+   "name": "강릉빵다방",
+   "reason": "카페 후보가 많아 제외. 대기가 길고 빵 소진 시 조기 마감"
+  },
+  {
+   "name": "강문달카페",
+   "reason": "바다 전망 카페가 겹치고 고유 소재가 적음"
+  },
+  {
+   "name": "커피내리는 버스정류장",
+   "reason": "직접 볶은 원두 카페가 게락과 겹침"
+  },
+  {
+   "name": "송정늘봄공원",
+   "reason": "고기구이 전문점이라 혼자 먹기 부담될 수 있음(추정)"
+  },
+  {
+   "name": "강문어화횟집",
+   "reason": "세트 메뉴와 개별룸 중심의 횟집"
+  },
+  {
+   "name": "강릉 서부시장",
+   "reason": "설명이 건물 구성과 지난 사업 중심이라 지금 할 일 미확인"
+  },
+  {
+   "name": "경포저수지",
+   "reason": "낚시 중심이고 고유 소재가 적음"
+  },
+  {
+   "name": "모텔힐",
+   "reason": "설명이 단체 버스 주차 등 일반 정보 중심이고 고유 소재가 적음"
+  },
+  {
+   "name": "다빈치모텔",
+   "reason": "가족과 소규모 모임 바비큐 중심 설명"
+  },
+  {
+   "name": "정동캐슬",
+   "reason": "숙소 후보 중 고유 소재가 적음"
+  }
+ ]
+}

@@ -1,0 +1,597 @@
+{
+ "region": "경주",
+ "places": [
+  {
+   "id": "126134",
+   "name": "보문호",
+   "kind": "볼 곳",
+   "intro": "약 8km 호반길을 따라 걸어서 둘러보는 인공호수",
+   "hook": "한 바퀴 약 2시간의 보문호반길",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource_photo/48/3502048_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "벚꽃은 봄철 기준. 산책로는 자전거 통행 금지"
+  },
+  {
+   "id": "126166",
+   "name": "경주 불국사 [유네스코 세계유산]",
+   "kind": "볼 곳",
+   "intro": "751년에 김대성이 다시 지어 지금의 규모를 갖춘 절",
+   "hook": "국보 7점을 품은 유네스코 세계유산",
+   "hours": "09:00~18:00 (입장 마감 17:00)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/70/3506170_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126216",
+   "name": "경주 석굴암 [유네스코 세계유산]",
+   "kind": "볼 곳",
+   "intro": "동해를 향해 앉은 본존불을 만나는 석굴 사원",
+   "hook": "벽면을 따라 새긴 38구의 불상과 보살상",
+   "hours": "3월~9월 09:00~18:00, 2월과 10월 09:00~17:30, 11월~1월 09:00~17:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/69/3581269_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126207",
+   "name": "경주 첨성대",
+   "kind": "볼 곳",
+   "intro": "돌을 27단으로 쌓아 올린 높이 약 9m의 천문 관측대",
+   "hook": "동양에서 가장 오래된 천문대로 알려진 곳",
+   "hours": "하절기 09:00~22:00, 동절기 09:00~21:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/35/4097535_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126214",
+   "name": "천마총(대릉원)",
+   "kind": "볼 곳",
+   "intro": "대릉원 안에서 유일하게 내부가 공개된 신라 고분",
+   "hook": "자작나무 껍질에 그린 천마도가 나온 무덤",
+   "hours": "정문 09:00~22:00 (입장 마감 21:30), 후문과 천마총 09:00~21:30",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/19/3491219_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "출토 유물은 국립경주박물관 전시"
+  },
+  {
+   "id": "126218",
+   "name": "경주 문무대왕릉",
+   "kind": "볼 곳",
+   "intro": "앞바다 200m 바위섬에 자리한 문무왕의 수중릉",
+   "hook": "용이 되어 나라를 지키겠다는 왕의 유언",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/41/4103841_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126095",
+   "name": "봉길대왕암해변",
+   "kind": "볼 곳",
+   "intro": "백사장 너머로 대왕암이 보이는 길이 500m 해변",
+   "hook": "바다 위 왕의 무덤 대왕암을 바라보는 해변",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/12/3538412_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "해수욕 운영 기간 미확인"
+  },
+  {
+   "id": "126212",
+   "name": "옥산서원(경주)",
+   "kind": "볼 곳",
+   "intro": "회재 이언적을 기리며 1572년에 세운 서원",
+   "hook": "서원철폐령에도 남은 47개 사액서원 중 하나",
+   "hours": "하절기(4월~9월) 09:00~18:00, 동절기(10월~3월) 09:00~17:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/52/3501352_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126213",
+   "name": "경주 오릉",
+   "kind": "볼 곳",
+   "intro": "둥글게 흙을 쌓은 다섯 무덤이 모여 있는 왕릉",
+   "hook": "박혁거세와 알영부인의 이야기가 전하는 능",
+   "hours": "하절기(3월~10월) 09:00~18:00, 동절기(11월~2월) 09:00~17:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/77/4056777_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126208",
+   "name": "경주 포석정지",
+   "kind": "볼 곳",
+   "intro": "정자는 사라지고 약 10m 물길만 남은 신라 유적",
+   "hook": "흐르는 물에 술잔을 띄우던 돌 물길",
+   "hours": "하절기(3월~10월) 09:00~18:00, 동절기(11월~2월) 09:00~17:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/36/3575836_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "방문자센터에서 모형과 영상 상영"
+  },
+  {
+   "id": "126165",
+   "name": "백률사(경주)",
+   "kind": "볼 곳",
+   "intro": "이차돈을 기리는 소금강산 중턱의 절",
+   "hook": "이차돈의 순교 이야기가 전하는 절",
+   "hours": "09:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/85/3575785_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "산 중턱에 있음"
+  },
+  {
+   "id": "127619",
+   "name": "황성공원",
+   "kind": "볼 곳",
+   "intro": "소나무와 고목이 우거진 도심 숲을 걷는 공원",
+   "hook": "화랑의 훈련장이었던 오래된 숲",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/18/3499418_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "맥문동은 여름, 단풍은 가을 기준"
+  },
+  {
+   "id": "126167",
+   "name": "기림사",
+   "kind": "볼 곳",
+   "intro": "다섯 가지 물 이야기가 전하는 선덕여왕 때의 절",
+   "hook": "맛이 다른 다섯 가지 물, 오종수",
+   "hours": "하절기 08:00~18:00, 동절기 08:00~17:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/22/3542922_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "지금 물이 나오는 곳은 네 곳. 템플스테이 일정과 신청 방법 미확인"
+  },
+  {
+   "id": "127693",
+   "name": "골굴사(경주)",
+   "kind": "볼 곳",
+   "intro": "거대한 바위에 석굴 12개가 난 함월산의 사찰",
+   "hook": "선무도 총본산과 바위 꼭대기 마애불",
+   "hours": "08:00~18:00 (자세한 사항은 전화 문의)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/89/4075489_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "129778",
+   "name": "국립경주박물관",
+   "kind": "볼 곳",
+   "intro": "상설전시관에서 천년 신라의 역사를 훑는 박물관",
+   "hook": "유적 답사 전에 들르는 신라 유물 전시",
+   "hours": "10:00~18:00 (입장 마감 17:30), 3월~10월 토요일 야간 18:00~20:00",
+   "closed": "3월과 11월 둘째 월요일, 1월 1일, 설날, 추석",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/06/4097506_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "상설전시 무료. 휴관일에도 정원과 옥외전시장은 운영"
+  },
+  {
+   "id": "2752134",
+   "name": "솔거미술관",
+   "kind": "볼 곳",
+   "intro": "박대성 화백의 한국화를 만나는 공립미술관",
+   "hook": "계절 풍경이 작품처럼 보이는 커다란 창",
+   "hours": "1월~4월과 10월~12월 10:00~18:00, 5월~9월 10:00~19:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/42/3537842_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "경주엑스포대공원 통합권. 계절별 시간은 전화 문의"
+  },
+  {
+   "id": "130509",
+   "name": "우양미술관",
+   "kind": "볼 곳",
+   "intro": "실내 전시와 야외조각공원을 둘러보는 현대미술관",
+   "hook": "1991년에 문을 연 국내 첫 사립 현대미술관",
+   "hours": "10:00~18:00 (입장 마감 17:30)",
+   "closed": "매주 월요일, 1월 1일, 설과 추석 당일, 전시 교체 기간",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/03/3556803_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "유료 입장"
+  },
+  {
+   "id": "2049478",
+   "name": "한국대중음악박물관",
+   "kind": "볼 곳",
+   "intro": "최초의 녹음 음반부터 k-pop까지 듣는 음악 박물관",
+   "hook": "전설의 스피커로 듣는 음악감상실",
+   "hours": "10:00~18:00 (입장 마감 17:00)",
+   "closed": "매주 월요일, 화요일 (법정 휴무일이면 개관)",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/78/4135478_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "유료 입장"
+  },
+  {
+   "id": "126229",
+   "name": "경주민속공예촌",
+   "kind": "볼 곳",
+   "intro": "기와집과 초가 마을에서 장인의 공예를 보는 곳",
+   "hook": "장인의 작업 과정을 직접 보는 공예 마을",
+   "hours": "하절기 09:00~18:00, 동절기 09:00~17:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/15/4170115_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "공방별 운영 여부 미확인"
+  },
+  {
+   "id": "2756910",
+   "name": "추억의 달동네",
+   "kind": "체험",
+   "intro": "1970~80년대 골목과 국민학교 교실을 옮긴 박물관",
+   "hook": "달고나 만들기와 옛 교복 입기",
+   "hours": "09:00~19:00 (입장 마감 18:00)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/79/3514479_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "유료 입장"
+  },
+  {
+   "id": "4162028",
+   "name": "소소밀밀 북카페",
+   "kind": "카페",
+   "intro": "그림책이 꽂힌 오래된 한옥에서 드립커피를 마시는 곳",
+   "hook": "그림책과 자체 제작 엽서가 있는 한옥 북카페",
+   "hours": "평일 12:00~17:30, 주말 11:00~17:30",
+   "closed": "매주 화요일, 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/86/3095386_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "영업시간 유동적. 방문 전 전화 문의"
+  },
+  {
+   "id": "2876311",
+   "name": "능포다원",
+   "kind": "카페",
+   "intro": "한옥 찻집에서 직접 만든 황차를 마시는 시간",
+   "hook": "녹차보다 부드러운 황차",
+   "hours": "13:00~20:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/50/3096650_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "3444113",
+   "name": "너드",
+   "kind": "카페",
+   "intro": "호주식 커피와 브런치를 내는 아늑한 브런치 카페",
+   "hook": "호주식 커피와 풀드포크 샌드위치",
+   "hours": "08:30~16:00",
+   "closed": "매주 화요일, 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/94/3444094_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "포장 가능"
+  },
+  {
+   "id": "3456352",
+   "name": "르씨엘",
+   "kind": "카페",
+   "intro": "책 읽는 층과 루프탑이 있는 대형 베이커리 카페",
+   "hook": "흥무로 벚꽃길 옆 루프탑",
+   "hours": "10:00~22:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/94/3454794_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "원자료 휴무 표기는 \"연중무\". 벚꽃은 봄철 기준"
+  },
+  {
+   "id": "2840968",
+   "name": "히든씨",
+   "kind": "카페",
+   "intro": "감포 앞바다를 보며 음료와 디저트를 즐기는 카페",
+   "hook": "감포 바다 전망",
+   "hours": "09:00~20:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/34/4114234_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "3458332",
+   "name": "인터폴",
+   "kind": "카페",
+   "intro": "계단식 공간과 인공 폭포가 있는 카페",
+   "hook": "인공 폭포와 층마다 다른 콘셉트",
+   "hours": "10:30~21:00 (마지막 주문 20:30)",
+   "closed": "연중무휴",
+   "photo_url": "http://tong.visitkorea.or.kr/cms/resource/29/3455629_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "포장 가능"
+  },
+  {
+   "id": "2839014",
+   "name": "료미",
+   "kind": "식당",
+   "intro": "참치와 채소를 말아 낸 후토마키가 대표인 일식집",
+   "hook": "후토마키와 고마소바",
+   "hours": "11:00~21:00 (준비시간 15:00~17:00, 마지막 주문 20:30)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/03/4071903_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "1인 좌석 여부 미확인"
+  },
+  {
+   "id": "133956",
+   "name": "부산식당",
+   "kind": "식당",
+   "intro": "불국사 앞에서 차돌된장정식으로 먹는 한 끼",
+   "hook": "뚝배기 차돌된장찌개",
+   "hours": "08:00~19:00",
+   "closed": "매주 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/07/3579407_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "정식 1인 주문 가능 여부 미확인. 사진 변경 불가"
+  },
+  {
+   "id": "135914",
+   "name": "전통맷돌순두부",
+   "kind": "식당",
+   "intro": "국산콩 두부를 가마솥에 직접 만드는 순두부집",
+   "hook": "가마솥에 끓여 만드는 손두부",
+   "hours": "08:00~21:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/34/1896334_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "일부 메뉴 포장 가능. 사진 변경 불가"
+  },
+  {
+   "id": "132984",
+   "name": "물방아삼계탕",
+   "kind": "식당",
+   "intro": "삼계탕 한 가지만 내는 동천동의 전문점",
+   "hook": "삼계탕 단일 메뉴",
+   "hours": "10:00~20:30 (마지막 주문 20:00)",
+   "closed": "매주 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/79/1896179_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "일부 메뉴 포장 가능. 사진 변경 불가"
+  },
+  {
+   "id": "2736657",
+   "name": "불국사밀면",
+   "kind": "식당",
+   "intro": "꾸지뽕잎 가루를 넣은 밀면에 석쇠불고기를 곁들이는 집",
+   "hook": "밀면과 석쇠불고기 한 상",
+   "hours": "하절기 11:00~19:00, 동절기 평일 11:00~14:00, 주말 11:00~15:00",
+   "closed": "월요일, 설과 추석 연휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/86/2736886_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인. 사진 변경 불가"
+  },
+  {
+   "id": "2765063",
+   "name": "황남빵",
+   "kind": "쇼핑",
+   "intro": "1939년부터 이어 온 팥소 빵을 사 가는 가게",
+   "hook": "빗살무늬를 새긴 황남빵",
+   "hours": "08:00~22:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/14/3461514_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "4071941",
+   "name": "배리삼릉공원",
+   "kind": "쇼핑",
+   "intro": "경주 작가들이 만든 창작품을 고르는 소품숍",
+   "hook": "첨성대 엽서, 천마도 마그넷 같은 경주 기념품",
+   "hours": "10:00~19:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/16/4071916_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2756602",
+   "name": "감포공설시장",
+   "kind": "쇼핑",
+   "intro": "끝자리 3일과 8일에 오일장이 서는 감포의 시장",
+   "hook": "감포 참가자미와 돌미역",
+   "hours": "점포별로 다름",
+   "closed": "점포별로 다름",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/54/4121954_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "장날은 매월 3일, 8일로 끝나는 날"
+  },
+  {
+   "id": "2904146",
+   "name": "안강시장",
+   "kind": "쇼핑",
+   "intro": "1923년에 열어 4일과 9일에 장이 서는 시장",
+   "hook": "안강 일대 농산물이 나오는 오일장",
+   "hours": "점포별로 다름",
+   "closed": "점포별로 다름",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/27/4170527_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "장날은 매월 4일, 9일"
+  },
+  {
+   "id": "125405",
+   "name": "토함산자연휴양림",
+   "kind": "숙소",
+   "intro": "토함산 동쪽 기슭 숲에서 묵는 자연휴양림",
+   "hook": "숲길과 산림욕장이 있는 숲속의 집",
+   "hours": "09:00~18:00",
+   "closed": "매월 둘째 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/80/4170080_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "객실 인원 기준과 1인 요금 미확인. 운영시간 외 입퇴실 시간 미확인"
+  },
+  {
+   "id": "1971917",
+   "name": "청공한옥",
+   "kind": "숙소",
+   "intro": "불국사 아래 황토벽돌로 지은 한옥에서 묵는 곳",
+   "hook": "소나무와 꽃밭이 있는 한옥 마당",
+   "hours": "미확인",
+   "closed": "미확인",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/70/4170270_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "입퇴실 시간과 1인 숙박 가능 여부 미확인"
+  },
+  {
+   "id": "2531281",
+   "name": "구토란펜션",
+   "kind": "숙소",
+   "intro": "도자기 공예작가가 흙으로 지은 한옥 정원 펜션",
+   "hook": "주인이 손수 그린 그림이 있는 다섯 채 한옥",
+   "hours": "미확인",
+   "closed": "미확인",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/56/4170356_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "입퇴실 시간과 1인 숙박 가능 여부 미확인. 연꽃은 여름철 기준"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "경주월드 어뮤즈먼트",
+   "reason": "놀이기구 중심의 놀이공원"
+  },
+  {
+   "name": "경주 보문관광단지",
+   "reason": "보문호와 같은 구역이라 보문호로 대표"
+  },
+  {
+   "name": "경주국립공원",
+   "reason": "시 전역에 걸친 국립공원이라 방문 지점 하나로 안내하기 어려움"
+  },
+  {
+   "name": "경주APEC기념공원",
+   "reason": "같은 부지의 솔거미술관으로 대표"
+  },
+  {
+   "name": "경주예술의전당",
+   "reason": "공연과 전시 일정에 따라 달라 상시 볼 소재를 말하기 어려움"
+  },
+  {
+   "name": "월성원자력홍보관",
+   "reason": "아이, 청소년, 가족, 현장학습 대상 전시 중심"
+  },
+  {
+   "name": "또봇정크아트뮤지엄",
+   "reason": "어린이 대상 전시와 체험"
+  },
+  {
+   "name": "파라안 안강",
+   "reason": "소개에 고유한 소재가 없음"
+  },
+  {
+   "name": "서라애",
+   "reason": "아이와 함께하는 체험 중심"
+  },
+  {
+   "name": "요석궁1779",
+   "reason": "코스형 한정식이라 1인 주문 가능 여부 미확인"
+  },
+  {
+   "name": "수석정",
+   "reason": "한 상 차림 한정식이라 1인 주문 가능 여부 미확인"
+  },
+  {
+   "name": "이풍녀 구로쌈밥",
+   "reason": "푸짐한 상차림의 쌈밥집이라 1인 주문 가능 여부 미확인"
+  },
+  {
+   "name": "토박이식당",
+   "reason": "갈치 한상 위주이며 단체석 중심 소개, 1인 주문 가능 여부 미확인"
+  },
+  {
+   "name": "옛날경주숯불",
+   "reason": "한우 구이 중심이라 1인 주문 가능 여부 미확인"
+  },
+  {
+   "name": "경주횟집 지중해",
+   "reason": "회와 코스 요리 중심이라 1인 주문 가능 여부 미확인"
+  },
+  {
+   "name": "카페 플라비우스",
+   "reason": "다른 카페에 비해 혼자 할 거리를 말할 소재가 약함"
+  },
+  {
+   "name": "낙지마실",
+   "reason": "단체 회식 장소로 소개된 대형 업소"
+  },
+  {
+   "name": "수협 활어직판장",
+   "reason": "산 회를 따로 상차림해 먹는 방식이라 혼자 이용 부담"
+  },
+  {
+   "name": "경주컨트리클럽",
+   "reason": "골프장"
+  },
+  {
+   "name": "경주시청소년수련관",
+   "reason": "청소년 전용 시설"
+  },
+  {
+   "name": "경주힐링캠프",
+   "reason": "글램핑과 야영장 중심, 1인 이용 조건 미확인"
+  },
+  {
+   "name": "경주한옥1번가",
+   "reason": "소개에 고유한 소재가 없음"
+  },
+  {
+   "name": "오히",
+   "reason": "가족 여행에 권하는 풀빌라 독채"
+  },
+  {
+   "name": "스테이꼬리",
+   "reason": "반려견 동반 여행에 맞춘 독채 숙소"
+  }
+ ]
+}

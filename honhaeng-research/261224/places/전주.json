@@ -1,0 +1,597 @@
+{
+ "region": "전주",
+ "places": [
+  {
+   "id": "147656",
+   "name": "전주 경기전",
+   "kind": "볼 곳",
+   "intro": "태조 이성계의 어진을 모신 전각이 있는 곳",
+   "hook": "태조 어진과 대나무숲",
+   "hours": "[3월~5월]- 09:00~19:00 (입장 마감 18:00)[6월~8월]- 09:00~20:00 (입장 마감 19:00)[9월~10월]- 09:00~19:00 (입장 마감 18:00)[11월~2월]- 09:00~18:00 (입장 마감 17:00)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource_photo/45/3365745_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "계절에 따라 마감 시간이 다름"
+  },
+  {
+   "id": "126621",
+   "name": "오목대와 이목대",
+   "kind": "볼 곳",
+   "intro": "이성계가 승전을 자축한 언덕과 옛 조상의 터",
+   "hook": "오목대에서 육교 건너 이목대",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/46/3533046_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "147684",
+   "name": "전주향교",
+   "kind": "볼 곳",
+   "intro": "대성전과 명륜당이 남아 있는 옛 지방 학교",
+   "hook": "돌담과 오래된 은행나무",
+   "hours": "- 동절기(11~2월) 10:00~17:00- 하절기(3~10월) 09:00~18:00",
+   "closed": "매주 월요일※ 단, 월요일이 공휴일일 경우 익일 휴관",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/14/3533014_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126622",
+   "name": "전주 풍남문",
+   "kind": "볼 곳",
+   "intro": "옛 전주읍성의 남쪽 문으로 남아 있는 문루",
+   "hook": "옛 전주읍성의 남문",
+   "hours": "",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/63/3533063_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "이용 시간 정보 없음"
+  },
+  {
+   "id": "1594796",
+   "name": "남천교 청연루",
+   "kind": "볼 곳",
+   "intro": "전주천을 건너는 다리 위에 누각이 있는 곳",
+   "hook": "다리 위 누각 청연루",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/17/4142717_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126320",
+   "name": "덕진공원",
+   "kind": "볼 곳",
+   "intro": "연못 가운데 현수교를 걸어 건너는 도시공원",
+   "hook": "연꽃 연못과 현수교",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/40/4095540_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "연꽃이 피는 시기는 원자료에 없음"
+  },
+  {
+   "id": "1587082",
+   "name": "오송제",
+   "kind": "볼 곳",
+   "intro": "옛 농업용 저수지를 되살린 생태공원",
+   "hook": "저수지 둘레 산책로",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/34/3529534_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126627",
+   "name": "완산공원",
+   "kind": "볼 곳",
+   "intro": "정상 팔각정에서 전주 시내가 보이는 산 공원",
+   "hook": "장군봉 팔각정 전망",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/45/3529545_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "1592428",
+   "name": "다가공원",
+   "kind": "볼 곳",
+   "intro": "전주천 바위벼랑에 이팝나무가 자라는 공원",
+   "hook": "5월 이팝나무와 옛 비석들",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/47/3520347_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "127045",
+   "name": "한국도로공사 전주수목원",
+   "kind": "볼 곳",
+   "intro": "고속도로 공사로 훼손된 자연을 살리려 만든 수목원",
+   "hook": "암석원, 습지원 등 주제별 정원",
+   "hours": "09:00~18:00 (입장 마감 17:00)",
+   "closed": "매주 월요일 / 설날 및 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/78/4065078_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "127611",
+   "name": "치명자산성지",
+   "kind": "볼 곳",
+   "intro": "순교자 묘와 성당, 전망대가 있는 산속 성지",
+   "hook": "산 위의 천주교 순교 성지",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/04/3529504_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "천주교 순례지"
+  },
+  {
+   "id": "126623",
+   "name": "관성묘",
+   "kind": "볼 곳",
+   "intro": "관우를 모시는 사당으로 삼국지 벽화가 있는 곳",
+   "hook": "삼국지연의 벽화",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/10/4094110_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "제사 공간"
+  },
+  {
+   "id": "1594746",
+   "name": "장현식고택",
+   "kind": "볼 곳",
+   "intro": "과객을 후하게 맞았다고 전하는 근대 한옥",
+   "hook": "여행객이 쉬어 가던 만석꾼 집",
+   "hours": "",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/36/3537036_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "이용 시간 정보 없음, 내부 관람 가능 여부 미확인"
+  },
+  {
+   "id": "129786",
+   "name": "국립전주박물관",
+   "kind": "볼 곳",
+   "intro": "전북에서 나온 유물을 전시하는 국립박물관",
+   "hook": "전북 출토 고고유물",
+   "hours": "- 상설전시실 10:00~18:00 (입장마감 17:30)- 어린이박물관 10:00~17:30",
+   "closed": "1월 1일 / 설, 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/67/4111167_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "특별기획전시는 유료일 수 있음"
+  },
+  {
+   "id": "130445",
+   "name": "전주역사박물관",
+   "kind": "볼 곳",
+   "intro": "전주의 역사를 시대별로 보여 주는 시립 박물관",
+   "hook": "전주 지역사 전시",
+   "hours": "09:00~18:00 (입장 마감 17:30)",
+   "closed": "매주 월요일(월요일이 공휴일인 경우 화요일)  / 1월 1일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/00/3587800_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "130444",
+   "name": "전주 전통술박물관",
+   "kind": "볼 곳",
+   "intro": "한옥마을에서 우리 전통주를 전시하는 박물관",
+   "hook": "전통주 전시와 지역 전통주 판매",
+   "hours": "[기관 운영시간] - 화요일~일요일 10:00~18:00  ※ 6월~10월은 20시까지 운영[수을갤러리 운영시간] - 화요일~금요일 14:00~17:00- 토요일~일요일 10:00~18:00  ※ 점심 휴게 시간 12:00~13:00",
+   "closed": "매주 월요일 / 1월 1일 / 설, 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/98/4094298_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "체험 프로그램 일정 미확인, 갤러리 점심 휴게 있음"
+  },
+  {
+   "id": "130357",
+   "name": "전주공예품전시관",
+   "kind": "체험",
+   "intro": "공예품을 구경하고 직접 만들어 보는 전시관",
+   "hook": "나만의 공예품 만들기",
+   "hours": "10:00~18:00",
+   "closed": "매주 월요일 / 1월1일 / 설, 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/79/3536979_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "체험료 별도, 체험 신청 방법 미확인"
+  },
+  {
+   "id": "4059160",
+   "name": "오브젝트유",
+   "kind": "체험",
+   "intro": "준비물 없이 도자기를 빚어 보는 하루 공방",
+   "hook": "도자기 원데이 클래스",
+   "hours": "13:00~20:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/24/4058624_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "완성품은 약 2개월 뒤 수령, 1인 신청과 예약 방법 미확인"
+  },
+  {
+   "id": "1586889",
+   "name": "목우헌",
+   "kind": "체험",
+   "intro": "목침 기능 전승자의 작업실 겸 전시관",
+   "hook": "서각, 기러기, 문패 만들기",
+   "hours": "09:00~17:30",
+   "closed": "매주 토요일 / 일요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/00/3537000_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "주말 휴무, 체험 신청 방법 미확인"
+  },
+  {
+   "id": "4054651",
+   "name": "삼양다방",
+   "kind": "카페",
+   "intro": "1952년에 문을 연 현존 가장 오래된 다방",
+   "hook": "삼양커피와 항아리 중탕 쌍화차",
+   "hours": "- 월요일~토요일 09:00~23:00- 일요일 09:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/00/4046300_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "3343586",
+   "name": "차경",
+   "kind": "카페",
+   "intro": "경기전 돌담길 골목 안에 있는 한옥 카페",
+   "hook": "버터 크림 커피와 수제 양갱",
+   "hours": "[평일]- 11:00~20:00 - 마지막 주문 19:30 [토요일] - 10:30~21:00 - 마지막 주문 20:30 [일요일] - 10:30~20:00 - 마지막 주문 19:30",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/14/3526414_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "4119426",
+   "name": "전주한옥마을전망대카페",
+   "kind": "카페",
+   "intro": "3층 창과 테라스로 한옥마을이 보이는 카페",
+   "hook": "기와지붕 노을과 야경",
+   "hours": "09:00~23:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/96/4116496_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "1855402",
+   "name": "빈스 인 가배몽",
+   "kind": "카페",
+   "intro": "한옥 구조를 살린 곳에서 원두를 볶는 카페",
+   "hook": "참기름라떼",
+   "hours": "10:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/36/1855236_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2740671",
+   "name": "마시랑게",
+   "kind": "카페",
+   "intro": "통창 너머 경기전이 보이는 한옥마을 카페",
+   "hook": "모주 만들기 체험",
+   "hours": "10:30~21:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/39/3589839_image2_1.png",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "모주 체험 일정 미확인"
+  },
+  {
+   "id": "3353867",
+   "name": "카페 한올",
+   "kind": "카페",
+   "intro": "덕진공원을 내려다보며 크루아상을 고르는 카페",
+   "hook": "덕진공원 전망",
+   "hours": "11:00~23:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/18/3423218_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2759615",
+   "name": "베테랑칼국수",
+   "kind": "식당",
+   "intro": "들깨 푼 걸쭉한 국물의 칼국수를 내는 곳",
+   "hook": "들깨 칼국수와 만두",
+   "hours": "09:00 ~ 20:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/78/4116478_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "3526562",
+   "name": "하와이안레시피",
+   "kind": "식당",
+   "intro": "창가 바 자리에서 카레를 먹는 한옥마을 식당",
+   "hook": "2주마다 바뀌는 카레",
+   "hours": "[월요일~금요일]- 11:00~20:00- 준비시간 16:00~17:00- 마지막 주문 19:30[토요일]- 11:00~16:00- 마지막 주문 15:30",
+   "closed": "매주 일요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/64/3526364_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "바 자리 있음, 평일과 토요일 시간이 다름"
+  },
+  {
+   "id": "133228",
+   "name": "한국집",
+   "kind": "식당",
+   "intro": "1952년에 문을 열어 3대째 이어 온 비빔밥집",
+   "hook": "마당 있는 한옥에서 비빔밥",
+   "hours": "09:50~20:50 (마지막 주문 20:10)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/09/3064709_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인"
+  },
+  {
+   "id": "1014394",
+   "name": "고궁 전주본점",
+   "kind": "식당",
+   "intro": "놋그릇이나 돌솥을 골라 비빔밥을 먹는 곳",
+   "hook": "황포묵 무침과 비빔밥 전시실",
+   "hours": "11:00~21:00 (마지막 주문 20:30)",
+   "closed": "명절 전날 / 명절 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/63/1023863_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인"
+  },
+  {
+   "id": "1597886",
+   "name": "하숙영가마솥비빔밥",
+   "kind": "식당",
+   "intro": "30년 넘은 경력의 주인이 만드는 비빔밥집",
+   "hook": "가마솥 비빔밥",
+   "hours": "[월요일~화요일/목요일~금요일] - 11:00~20:30 - 준비시간 15:30~17:30 - 점심 마지막 주문 14:30 / 저녁 마지막 주문 19:30 [수요일] - 11:00~15:30 - 마지막 주문 14:30 [주말] - 11:00~20:30 - 마지막 주문 19:30",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/60/4100960_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인, 요일마다 시간이 다름"
+  },
+  {
+   "id": "134973",
+   "name": "다원추어탕",
+   "kind": "식당",
+   "intro": "추어탕과 미꾸라지 숙회를 내는 향토음식점",
+   "hook": "뼈째 삶은 추어탕",
+   "hours": "11:00~20:00 (브레이크타임 14:00~17:00 / 라스트오더 19:20)",
+   "closed": "매주 일요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/28/1977328_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인"
+  },
+  {
+   "id": "3444028",
+   "name": "진미반점",
+   "kind": "식당",
+   "intro": "짬뽕과 탕수육이 알려진 중화요리점",
+   "hook": "물짜장",
+   "hours": "10:00-21:30",
+   "closed": "매달 1,3번째 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/52/3444052_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "1인 주문 가능 여부 미확인, 가족 손님이 많다고 소개됨"
+  },
+  {
+   "id": "1003205",
+   "name": "전주 신중앙시장",
+   "kind": "쇼핑",
+   "intro": "입구에 떡 골목이 있는 전통시장",
+   "hook": "떡 골목",
+   "hours": "점포별로 상이함",
+   "closed": "점포별로 상이함",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/74/4084274_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "점포별 시간과 휴무가 다름"
+  },
+  {
+   "id": "522069",
+   "name": "전주 서부시장",
+   "kind": "쇼핑",
+   "intro": "인근 농가의 채소와 과일이 직거래되는 시장",
+   "hook": "농가 직거래 식료품",
+   "hours": "점포별 상이함",
+   "closed": "점포별 상이함",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/38/4142738_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "점포별 시간과 휴무가 다름"
+  },
+  {
+   "id": "1882853",
+   "name": "풍남헌",
+   "kind": "숙소",
+   "intro": "600년 된 은행나무 옆 양반 가옥 한옥스테이",
+   "hook": "옻칠한 한지 바닥과 야생녹차",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/73/3022073_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "이용 시간, 1인 숙박 가능 여부 미확인"
+  },
+  {
+   "id": "2595021",
+   "name": "동락원",
+   "kind": "숙소",
+   "intro": "옛 한국은행 관사를 고친 한옥 숙박 시설",
+   "hook": "잉어 연못과 넓은 마당",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/35/3587835_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "1인 숙박 가능 여부 미확인, 마당에서 소규모 행사가 열리기도 함"
+  },
+  {
+   "id": "2594218",
+   "name": "정가한옥",
+   "kind": "숙소",
+   "intro": "국산 편백과 황토를 쓴 한옥 숙박 시설",
+   "hook": "편백과 황토 객실",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/09/4088209_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "이용 시간, 1인 숙박 가능 여부 미확인"
+  },
+  {
+   "id": "1882371",
+   "name": "학인당",
+   "kind": "숙소",
+   "intro": "한옥마을에서 가장 오래된 고택에서 묵는 곳",
+   "hook": "궁중 건축 양식의 영빈관",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/01/4090701_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "사랑채는 가족 단위에 적합, 1인 숙박 가능 여부 미확인"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "조경단",
+   "reason": "내부 관람에 협의가 필요함"
+  },
+  {
+   "name": "충경사(전주)",
+   "reason": "사당 유적이 이미 여러 곳이라 우선순위에서 뺌"
+  },
+  {
+   "name": "전주동물원",
+   "reason": "가족 나들이 중심의 동물원"
+  },
+  {
+   "name": "예종대왕 태실 및 비",
+   "reason": "경기전과 같은 주소라 경기전에 묶임"
+  },
+  {
+   "name": "황강서원",
+   "reason": "이용 시간 정보가 없고 혼자 여행에서 할 일을 말하기 어려움"
+  },
+  {
+   "name": "화산서원비",
+   "reason": "비석 하나만 남은 곳이라 할 일을 말하기 어려움"
+  },
+  {
+   "name": "동고산성",
+   "reason": "이용 시간과 휴무 정보가 없는 산성 터"
+  },
+  {
+   "name": "전주덕진예술회관",
+   "reason": "공연마다 시간이 달라 공연 정보 없이는 안내하기 어려움"
+  },
+  {
+   "name": "전북특별자치도립국악원",
+   "reason": "공연과 교육 중심이라 공연 정보 없이는 안내하기 어려움"
+  },
+  {
+   "name": "한국소리문화의전당",
+   "reason": "공연마다 시간이 달라 공연 정보 없이는 안내하기 어려움"
+  },
+  {
+   "name": "솔가숯불갈비",
+   "reason": "고기구이와 단체석 중심"
+  },
+  {
+   "name": "덕진헌",
+   "reason": "한우 정육 전문점으로 혼자 식사 정보가 없음"
+  },
+  {
+   "name": "삼천빌리지 카페",
+   "reason": "할 거리를 말할 고유한 소재가 약함"
+  },
+  {
+   "name": "다문",
+   "reason": "정식과 모임 중심의 한정식"
+  },
+  {
+   "name": "백번집",
+   "reason": "가짓수가 많은 한 상 차림의 한정식"
+  },
+  {
+   "name": "강촌떡갈비",
+   "reason": "고기와 전골 중심으로 혼자 주문 정보가 없음"
+  },
+  {
+   "name": "교동떡갈비",
+   "reason": "혼자 주문 정보가 없고 단체석 안내 중심"
+  },
+  {
+   "name": "교동석갈비",
+   "reason": "돌판 갈비 중심으로 혼자 주문 정보가 없음"
+  },
+  {
+   "name": "기찻길옆오막살이 전주아중리본점",
+   "reason": "여럿이 나눠 먹는 닭볶음탕 전문점"
+  },
+  {
+   "name": "전주시 농수산물도매시장",
+   "reason": "경매장이 있는 도매시장"
+  },
+  {
+   "name": "전주한옥레일바이크",
+   "reason": "가족, 연인, 단체 대상의 놀이 체험"
+  },
+  {
+   "name": "전북특별자치도교육청 전주학생교육문화관",
+   "reason": "학생 교육과 평생학습 시설"
+  },
+  {
+   "name": "전주승마장",
+   "reason": "전화 상담과 예약이 필요한 승마 강습"
+  },
+  {
+   "name": "대성 정담한옥",
+   "reason": "가족과 단체 놀이용 펜션"
+  }
+ ]
+}

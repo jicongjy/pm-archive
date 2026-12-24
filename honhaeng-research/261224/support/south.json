@@ -1,0 +1,231 @@
+[
+  {
+    "id": "south-national-half-2027",
+    "title": "지역사랑 휴가지원(반값여행) 2027년",
+    "provider": "문화체육관광부",
+    "regions": [],
+    "kind": "여행비",
+    "amount": "2027년 예산안 기준 정부 지원 비율 50%, 혜택 인원 40만 명 계획. 정부 지원 비율이 여행자 환급 비율을 뜻하는지와 개인 환급 한도는 미확인",
+    "period": "2027년. 시작 월 미확인",
+    "apply_deadline": "미확인",
+    "how_to_apply": "미확인",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148971276",
+    "solo": "미확인",
+    "age_or_residence": "미확인",
+    "place_condition": "청도, 하동, 여수, 통영의 2027년 대상 여부 미확인",
+    "nights_condition": "미확인",
+    "status": "예정",
+    "verified": "공식 확인",
+    "checked_on": "2026-12-24"
+  },
+  {
+    "id": "south-hadong-half-2026",
+    "title": "하동 반값여행(지역사랑 휴가지원형)",
+    "provider": "하동군",
+    "regions": [
+      "하동"
+    ],
+    "kind": "여행비",
+    "amount": "사용액의 50%를 모바일 하동사랑상품권으로 환급. 개인 최대 10만원, 청년 1인 최대 14만원, 2인 이상 최대 20만원, 가족 최대 50만원. 최소 사용 10만원",
+    "period": "2026-04-01 ~ 2026-08-31(예산 소진 시 마감)",
+    "apply_deadline": "2026-08-31",
+    "how_to_apply": "하동 반값여행 누리집(www.hadongtrip.kr)에서 신청",
+    "url": "https://www.hadong.go.kr/media/00008/00009.web?amode=view&idx=37809056&gcode=1001",
+    "solo": "가능",
+    "age_or_residence": "하동, 진주, 사천, 남해, 산청, 함양, 남원, 광양, 구례 거주자 제외. 1인 연 1회",
+    "place_condition": "지정 관광지 2곳 이상 방문, 영수증 2건 이상, 정책용 모바일 상품권 결제분(숙박은 카드와 현금영수증 예외 인정)",
+    "nights_condition": "숙박 필수 조건 확인 안 됨",
+    "status": "마감",
+    "verified": "공식 확인",
+    "checked_on": "2026-12-24"
+  },
+  {
+    "id": "south-hadong-month-2026",
+    "title": "2026년 하동에서 한 달 여행하기(가을)",
+    "provider": "하동군",
+    "regions": [
+      "하동"
+    ],
+    "kind": "체류",
+    "amount": "숙박비 팀당 1일 최대 10만원, 체험비 1인당 7박 미만 최대 7만원 또는 7박 이상 최대 10만원, 보험료 1인당 2만원 이내 실비",
+    "period": "여행 2026-10-01 ~ 2026-11-20",
+    "apply_deadline": "2026-09-22",
+    "how_to_apply": "전자우편 또는 우편 접수 후 심사",
+    "url": "https://www.gnnews.co.kr/news/articleView.html?idxno=645234",
+    "solo": "가능",
+    "age_or_residence": "경남 외 거주 만 19세 이상(팀당 1~2명)",
+    "place_condition": "공개 SNS에 하루 1건 이상 게시, 1년 이상 유지",
+    "nights_condition": "3박 ~ 29박",
+    "status": "마감",
+    "verified": "미확인",
+    "checked_on": "2026-12-24"
+  },
+  {
+    "id": "south-hadong-dgcard",
+    "title": "하동 디지털 관광주민증 할인",
+    "provider": "한국관광공사",
+    "regions": [
+      "하동"
+    ],
+    "kind": "관광증",
+    "amount": "최참판댁 입장료 50% 할인, 지리산 생태과학관 입장료 면제(2024년 5월 작성 안내 기준, 현재 제공 여부 미확인)",
+    "period": "미확인",
+    "apply_deadline": "",
+    "how_to_apply": "대한민국 구석구석에서 발급한 뒤 현장 QR로 할인증을 만들어 제시",
+    "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=7d8d3266-9ca3-40db-9bfc-9edb336f2b4c",
+    "solo": "미확인",
+    "age_or_residence": "미확인",
+    "place_condition": "최참판댁, 지리산 생태과학관",
+    "nights_condition": "",
+    "status": "미확인",
+    "verified": "미확인",
+    "checked_on": "2026-12-24"
+  },
+  {
+    "id": "south-cheongdo-pang-2026h2",
+    "title": "2026년 하반기 청도 여행 팡팡 지원사업",
+    "provider": "청도군",
+    "regions": [
+      "청도"
+    ],
+    "kind": "여행비",
+    "amount": "10만원 이상 20만원 미만 사용 시 5만원, 20만원 이상 사용 시 10만원을 청도사랑상품권으로 지급",
+    "period": "여행 2026-09-18 ~ 2026-11-22",
+    "apply_deadline": "2026-11-15",
+    "how_to_apply": "여행 7일 전까지 청도군 누리집 통합예약에서 사전 신청, 여행 뒤 SNS 인증과 영수증 제출",
+    "url": "https://www.kyongbuk.co.kr/news/articleView.html?idxno=4083713",
+    "solo": "가능",
+    "age_or_residence": "청도군 외 거주. 같은 주소지 가구당 1명, 연 1회(2026년 상반기 지원금을 받은 사람은 제외)",
+    "place_condition": "지정 관광지 방문, 개인 SNS 방문 인증, 청도 안에서 쓴 영수증 제출",
+    "nights_condition": "숙박 필수 조건 확인 안 됨",
+    "status": "마감",
+    "verified": "미확인",
+    "checked_on": "2026-12-24"
+  },
+  {
+    "id": "south-cheongdo-taxi-2026",
+    "title": "청도 톡톡 관광택시",
+    "provider": "청도군",
+    "regions": [
+      "청도"
+    ],
+    "kind": "교통",
+    "amount": "택시 이용요금의 50% 지원",
+    "period": "2026-03-18부터, 예산 범위 안에서 연중. 2027년 운영 미확인",
+    "apply_deadline": "미확인",
+    "how_to_apply": "청도군 통합예약에서 사전 예약",
+    "url": "https://v.daum.net/v/20260317090344750",
+    "solo": "미확인",
+    "age_or_residence": "청도군 외 지역 관광객",
+    "place_condition": "지정 코스 또는 자율 코스(관광지 1곳 이상, 2시간 이상)",
+    "nights_condition": "",
+    "status": "미확인",
+    "verified": "미확인",
+    "checked_on": "2026-12-24"
+  },
+  {
+    "id": "south-cheongdo-stay-2026",
+    "title": "2026 청도군 숙박 세일 페스타",
+    "provider": "청도군",
+    "regions": [
+      "청도"
+    ],
+    "kind": "숙박",
+    "amount": "숙박 2만원 할인쿠폰",
+    "period": "숙박 2026-09-22 ~ 2026-11-08",
+    "apply_deadline": "2026-10-05",
+    "how_to_apply": "여기어때에서 청도군 숙박 상품 예약과 결제",
+    "url": "https://www.asiatoday.co.kr/kn/view.php?key=20260917010006469",
+    "solo": "미확인",
+    "age_or_residence": "미확인",
+    "place_condition": "청도군 숙박 상품",
+    "nights_condition": "미확인",
+    "status": "마감",
+    "verified": "미확인",
+    "checked_on": "2026-12-24"
+  },
+  {
+    "id": "south-yeosu-namdo-stay-2026",
+    "title": "남도 숙박할인 BIG 이벤트(여수)",
+    "provider": "여수시",
+    "regions": [
+      "여수"
+    ],
+    "kind": "숙박",
+    "amount": "숙박요금 5만원 이상 2만원, 7만원 이상 3만원, 10만원 이상 4만원 할인. 월 총 12만원 한도. 전남 사랑애 서포터즈는 1만 5천원 추가",
+    "period": "2026년 4월 ~ 12월(예산 소진 시 조기 종료). 2027년 시행 미확인",
+    "apply_deadline": "2026년 12월(예산 소진 여부 미확인)",
+    "how_to_apply": "전남 관광플랫폼(JN TOUR)에서 주소 확인 후 쿠폰 발급",
+    "url": "https://m.yeosu.go.kr/www/govt/news/hotnews?mode=view&idx=574882",
+    "solo": "가능",
+    "age_or_residence": "전라남도와 광주광역시 외 거주 개별 관광객",
+    "place_condition": "전남 관광플랫폼에 등록된 여수 숙박업소",
+    "nights_condition": "월 최대 3박",
+    "status": "미확인",
+    "verified": "공식 확인",
+    "checked_on": "2026-12-24"
+  },
+  {
+    "id": "south-yeosu-island-half-2026",
+    "title": "전남광주 섬 반값여행(여수)",
+    "provider": "여수시",
+    "regions": [
+      "여수"
+    ],
+    "kind": "여행비",
+    "amount": "여행경비의 50%, 1인당 최대 10만원. 모바일 여수사랑상품권(사용 기한 2027-06-30)",
+    "period": "2026-12-15까지(연장 후)",
+    "apply_deadline": "섬 방문 하루 전. 정산 신청 2026-12-18",
+    "how_to_apply": "JG TOUR에서 사전 신청, 여행 뒤 영수증 제출",
+    "url": "https://www.namdonews.com/news/articleView.html?idxno=930821",
+    "solo": "미확인",
+    "age_or_residence": "여수 외지 관광객",
+    "place_condition": "금오도, 거문도, 하화도, 사도, 개도, 손죽도, 초도, 안도, 연도, 여자도 방문 인증",
+    "nights_condition": "미확인",
+    "status": "마감",
+    "verified": "미확인",
+    "checked_on": "2026-12-24"
+  },
+  {
+    "id": "south-jeonnam-workation-2026",
+    "title": "전남 워케이션(여수 포함)",
+    "provider": "전남 관광재단",
+    "regions": [
+      "여수"
+    ],
+    "kind": "워케이션",
+    "amount": "1박에 10만원 지원",
+    "period": "미확인",
+    "apply_deadline": "미확인",
+    "how_to_apply": "관광재단 누리집에서 선착순 신청",
+    "url": "https://www.mpmbc.co.kr/NewsArticle/1530232",
+    "solo": "미확인",
+    "age_or_residence": "미확인",
+    "place_condition": "해남, 여수, 나주 등 7개 시군에서 운영(2026년 8월 2일 보도 기준). 지정 장소 조건은 미확인",
+    "nights_condition": "1박 2일 ~ 3박 4일, 주말 제외",
+    "status": "미확인",
+    "verified": "미확인",
+    "checked_on": "2026-12-24"
+  },
+  {
+    "id": "south-tongyeong-month-2026",
+    "title": "통영애(愛)온나 한 달 여행하기 2026년 1차",
+    "provider": "통영시",
+    "regions": [
+      "통영"
+    ],
+    "kind": "체류",
+    "amount": "숙박비 팀당 1일 최대 5만원, 체험비 1인당 5만~15만원, 보험료 1인당 1만원",
+    "period": "여행 2026년 6월 ~ 8월",
+    "apply_deadline": "2026-05-11",
+    "how_to_apply": "전자우편 또는 우편 접수",
+    "url": "https://www.newsis.com/view/NISX20260428_0003610118",
+    "solo": "가능",
+    "age_or_residence": "경남 외 거주 만 19세 이상(팀당 1~2명)",
+    "place_condition": "섬 1박 이상 또는 주요 축제 방문 계획은 가점",
+    "nights_condition": "3박 ~ 29박",
+    "status": "마감",
+    "verified": "미확인",
+    "checked_on": "2026-12-24"
+  }
+]

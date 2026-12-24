@@ -1,0 +1,531 @@
+{
+ "region": "영월",
+ "places": [
+  {
+   "id": "125794",
+   "name": "영월 장릉(단종) [유네스코 세계유산]",
+   "kind": "볼 곳",
+   "intro": "조선 단종의 능으로 충신들을 기리는 건조물이 함께 있다",
+   "hook": "단종의 능, 268명의 위패를 모신 장판옥",
+   "hours": "09:00~18:00 (입장마감 17:30)",
+   "closed": "매주 월요일※ 단, 월요일이 공휴일인 경우 개방하며, 그 다음 평일에 휴관",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/15/4041415_image2_1.png",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "130667",
+   "name": "단종역사관",
+   "kind": "볼 곳",
+   "intro": "장릉 경내에서 단종의 기록물과 유물을 주제별로 본다",
+   "hook": "단종 유배 행렬 모형과 어보",
+   "hours": "화요일~일요일 09:00~18:00 (입장마감 17:30)",
+   "closed": "매주 월요일 (단, 월요일이 공휴일인 경우 그 다음 평일에 휴관)",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/02/3557202_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "250294",
+   "name": "자규루 및 관풍헌",
+   "kind": "볼 곳",
+   "intro": "단종이 유배 때 머물며 시를 지었다는 누각과 옛 관청",
+   "hook": "단종이 자규시를 지었다는 누각",
+   "hours": "관풍헌 개방시간 (09:00~17:00)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/94/4128094_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "250295",
+   "name": "민충사",
+   "kind": "볼 곳",
+   "intro": "낙화암에서 몸을 던진 시녀들의 충절을 기리는 사당",
+   "hook": "낙화암, 순절비, 금강정 동강 조망",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/54/4123554_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2524948",
+   "name": "단종대왕 유배길",
+   "kind": "볼 곳",
+   "intro": "솔치재에서 청령포까지 단종의 유배 행로를 따라 걷는다",
+   "hook": "통곡의 길, 충절의 길, 인륜의 길",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/25/3557225_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "전 구간 거리와 소요 시간 미확인"
+  },
+  {
+   "id": "2774004",
+   "name": "물무리골생태습지",
+   "kind": "볼 곳",
+   "intro": "장릉 옆 산책로와 전나무숲길이 있는 내륙습지",
+   "hook": "식물 설명 푯말, 전나무숲길 평상",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource_photo/53/3345253_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126887",
+   "name": "선돌 (강원고생대 국가지질공원)",
+   "kind": "볼 곳",
+   "intro": "큰 칼로 절벽을 쪼갠 듯한 바위와 서강을 바라본다",
+   "hook": "ㄱ자로 굽은 강줄기와 선돌",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/09/4041409_image2_1.png",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "125659",
+   "name": "영월 어라연(강원고생대 국가지질공원)",
+   "kind": "볼 곳",
+   "intro": "절벽과 협곡, 여울이 이어지는 동강의 지질명소",
+   "hook": "잣봉에서 내려다보는 어라연",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/54/3493254_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "전망대까지 가는 길의 난이도와 시간 미확인"
+  },
+  {
+   "id": "128752",
+   "name": "요선정, 요선암",
+   "kind": "볼 곳",
+   "intro": "계곡가 정자 주변에 마애불과 글씨 새긴 바위가 있다",
+   "hook": "반석에 새긴 요선암 글씨, 마애여래좌상",
+   "hours": "상시 개방",
+   "closed": "연중 무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/74/4123574_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "125758",
+   "name": "법흥사(영월)",
+   "kind": "볼 곳",
+   "intro": "소나무 숲에 둘러싸인 절로 5대 적멸보궁 중 하나다",
+   "hook": "적멸보궁, 자장율사의 토굴",
+   "hours": "08:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/66/3423266_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "128159",
+   "name": "영월 섶다리 마을",
+   "kind": "볼 곳",
+   "intro": "못 없이 통나무와 솔가지, 흙으로 놓는 섶다리를 본다",
+   "hook": "판운리 섶다리",
+   "hours": "09:00~19:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource_photo/43/3345243_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "다리는 10월 말경부터 이듬해 5월 중순까지 놓인다고 소개됨. 올겨울 설치 여부 미확인"
+  },
+  {
+   "id": "2657838",
+   "name": "마차리폐광촌",
+   "kind": "볼 곳",
+   "intro": "도시재생으로 간판과 담장 글귀를 입힌 폐광촌 골목",
+   "hook": "골목 간판과 담장 글귀",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/51/4123551_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "소개 글이 짧아 현재 상태 미확인"
+  },
+  {
+   "id": "2774020",
+   "name": "금강공원에코스튜디오",
+   "kind": "볼 곳",
+   "intro": "동강 언덕 공원의 초대형 스피커 안에서 음악을 듣는다",
+   "hook": "음악이 나오는 조형물 사운드 허그, 금강정",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/40/4123540_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "사운드 허그 작동 여부 미확인"
+  },
+  {
+   "id": "2777305",
+   "name": "봉래산(영월)",
+   "kind": "볼 곳",
+   "intro": "사방 조망이 뛰어나다고 꼽히는 높이 800m의 산",
+   "hook": "영월팔경 봉래산 조망, 별 관측",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/35/3557235_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "산행 난이도와 겨울 통행 여부 미확인"
+  },
+  {
+   "id": "130879",
+   "name": "동강사진박물관",
+   "kind": "볼 곳",
+   "intro": "다큐멘터리 사진과 클래식 카메라를 보는 박물관",
+   "hook": "사진 약 1,500점과 클래식 카메라 130여 점",
+   "hours": "09:00~18:00 (매표 마감 17:30)",
+   "closed": "매주 월요일 (단, 월요일이 공휴일인 경우 공휴일 다음의 첫 번째 평일에 휴관)",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/35/4108835_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2704681",
+   "name": "라디오스타박물관",
+   "kind": "볼 곳",
+   "intro": "옛 KBS 영월방송국에서 라디오의 역사를 본다",
+   "hook": "방송 제작 체험, 라디오 모양 카페",
+   "hours": "09:00~18:00",
+   "closed": "매주 월요일 (월요일이 공휴일인 경우 그 다음날) / 1월 1일 / 명절 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/46/4108846_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "방송 제작 체험의 1인 참여 가능 여부 미확인"
+  },
+  {
+   "id": "130475",
+   "name": "난고 김삿갓 문학관",
+   "kind": "볼 곳",
+   "intro": "방랑 시인 김삿갓의 삶과 시를 전시로 만난다",
+   "hook": "김삿갓의 시와 야외 시비",
+   "hours": "09:00~18:00 (매표마감 17:00)",
+   "closed": "매주 월요일 / 1월 1일 / 설, 추석 당일※ 월요일이 공휴일일 경우 다음날 휴관",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/47/3580947_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "1398051",
+   "name": "영월아프리카미술박물관",
+   "kind": "볼 곳",
+   "intro": "아프리카 여러 부족의 조각, 가면, 생활도구를 본다",
+   "hook": "아프리카 가면과 인물상",
+   "hours": "- 하절기 09:00~18:00 - 동절기 09:00~17:00",
+   "closed": "매주 화요일~수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/20/3557220_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "1625235",
+   "name": "호야지리박물관",
+   "kind": "볼 곳",
+   "intro": "지리 전문 사설 박물관에서 지도와 탁본을 본다",
+   "hook": "광개토대왕 비문 탁본, 옛 지도",
+   "hours": "- 하절기(4월~10월) 09:00~18:00- 동절기(11월~3월) 10:00~17:00",
+   "closed": "매주 월요일 / 설, 추석 연휴 / 매년 12월 26일~2월 25일 (정기답사 휴관 기간)",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/10/3581010_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "매년 12월 26일부터 2월 25일까지 휴관으로 안내됨"
+  },
+  {
+   "id": "1959509",
+   "name": "호안다구박물관",
+   "kind": "볼 곳",
+   "intro": "동양의 찻잔과 주전자 등 다구를 모은 박물관",
+   "hook": "다구 500여 점, 차 내려 마시기 체험",
+   "hours": "[하절기]- 09:30~18:00[동절기]- 10:00~17:00",
+   "closed": "[7월~8월]- 월요일[9월~6월]- 월요일, 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/60/4142660_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "체험 교실의 1인 참여 가능 여부 미확인"
+  },
+  {
+   "id": "2714842",
+   "name": "영월화석박물관",
+   "kind": "볼 곳",
+   "intro": "여러 지질 시대의 화석을 보고 손으로 만져 본다",
+   "hook": "만져 보는 화석, 공룡알과 운석",
+   "hours": "[동절기 11 월~2월]- 10:00~17:00[하절기 3월~10월]- 09:00~18:00",
+   "closed": "[동절기]- 11 월~2월 월요일, 화요일[여름성수기]- 7월~8월 무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/49/4142649_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2782864",
+   "name": "예밀와인 힐링센터",
+   "kind": "체험",
+   "intro": "예밀촌 포도로 만든 와인을 시음하고 족욕도 한다",
+   "hook": "예밀 와인 시음과 족욕",
+   "hours": "09:00~18:00 (입장마감 17:00)",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/87/4128087_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "1인 체험 가능 여부와 예약 필요 여부 미확인"
+  },
+  {
+   "id": "2744934",
+   "name": "영월 패러글라이딩",
+   "kind": "체험",
+   "intro": "해발 800m 활공장에서 날아 동강 둔치에 내린다",
+   "hook": "800m 활공장 비행",
+   "hours": "09:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/03/3514403_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "1인 예약 가능 여부, 겨울 운영, 요금 미확인"
+  },
+  {
+   "id": "4110231",
+   "name": "기분조은 베이커리카페",
+   "kind": "카페",
+   "intro": "마당을 보며 영월애빵과 수수 디저트를 먹는 한옥 카페",
+   "hook": "영월애빵, 수수눈꽃빙수",
+   "hours": "09:30~18:00 (마지막 주문 17:30)",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/11/4108811_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2816670",
+   "name": "중부내륙",
+   "kind": "카페",
+   "intro": "서부시장 안에서 드립커피와 누룽지를 내는 작은 카페",
+   "hook": "드립커피와 누룽지",
+   "hours": "12:00~17:00",
+   "closed": "매주 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/00/4128100_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2745986",
+   "name": "에이플",
+   "kind": "카페",
+   "intro": "글루텐프리와 비건 빵을 직접 굽는 카페",
+   "hook": "비건 베이커리, 애플밀크티",
+   "hours": "11:00~18:00 (마지막 주문 17:30)",
+   "closed": "매주 금요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/21/4107921_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2855525",
+   "name": "오그란이 단팥빵",
+   "kind": "카페",
+   "intro": "국내산 팥으로 만든 여러 단팥빵을 맛보는 빵 카페",
+   "hook": "수제 단팥빵, 흑임자 우유",
+   "hours": "10:00~19:00",
+   "closed": "매주 월요일, 화요일, 수요일, 목요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/12/2855512_image2_1.JPG",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "주 4일 휴무(월요일부터 목요일까지)"
+  },
+  {
+   "id": "3442721",
+   "name": "장릉황제손짜장",
+   "kind": "식당",
+   "intro": "장릉 가까이에서 손으로 뽑은 수타면을 먹는다",
+   "hook": "수타 손짜장",
+   "hours": "",
+   "closed": "매주 수요일 정기휴무",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/76/3442776_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "영업시간 정보 없음"
+  },
+  {
+   "id": "2914140",
+   "name": "영월동강한우",
+   "kind": "식당",
+   "intro": "한우 농가가 파는 정육식당으로 곰탕과 비빔밥도 있다",
+   "hook": "영월 한우, 곰탕과 육회비빔밥",
+   "hours": "10:30~21:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/33/2914133_image2_1.JPG",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "구이의 1인 이용 가능 여부 미확인"
+  },
+  {
+   "id": "2915567",
+   "name": "옥동양어장횟집",
+   "kind": "식당",
+   "intro": "직접 기른 송어를 회와 덮밥, 튀김으로 내는 식당",
+   "hook": "양식 송어, 회덮밥",
+   "hours": "11:00~20:00 (마지막 주문 19:00)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/59/2915559_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인. 영업시간은 계절에 따라 바뀔 수 있음"
+  },
+  {
+   "id": "2778079",
+   "name": "영월중앙시장",
+   "kind": "쇼핑",
+   "intro": "메밀전병과 배추전 가게가 모인 상가형 시장",
+   "hook": "메밀전병",
+   "hours": "점포 별로 상이함",
+   "closed": "점포 별로 상이함",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/40/3557240_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "132777",
+   "name": "영월 서부아침시장",
+   "kind": "쇼핑",
+   "intro": "이른 아침에 장이 서는 전통시장에서 향토 음식을 맛본다",
+   "hook": "메밀전병, 수수부꾸미, 올챙이국수",
+   "hours": "점포별로 상이함",
+   "closed": "점포별로 상이함",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/14/3394714_image2_1.JPG",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "132778",
+   "name": "주천시장",
+   "kind": "쇼핑",
+   "intro": "1, 6, 11, 16, 21, 26일에 오일장이 서는 시장",
+   "hook": "주천 오일장의 산나물과 농산물",
+   "hours": "점포별로 상이함",
+   "closed": "점포별로 상이함",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/63/4059363_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2652634",
+   "name": "조견당",
+   "kind": "숙소",
+   "intro": "대청마루가 있는 독채 한옥에서 책을 읽으며 묵는다",
+   "hook": "북스테이, 독채 한옥",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/31/4081531_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 요금 미확인. 조식은 사전 예약"
+  },
+  {
+   "id": "1122064",
+   "name": "강가에 하얀집 펜션",
+   "kind": "숙소",
+   "intro": "청령포 가까이 전 객실이 강을 보는 목조 펜션",
+   "hook": "강변 객실, 산책로",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/77/4010077_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 예약 가능 여부와 운영 여부 미확인. 영업 정보 없음"
+  },
+  {
+   "id": "138384",
+   "name": "동강빌리지",
+   "kind": "숙소",
+   "intro": "둥글바위 앞에서 창밖으로 동강을 보는 펜션",
+   "hook": "창밖 동강 조망",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/85/1948485_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 예약 가능 여부와 운영 여부 미확인. 영업 정보 없음"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "영월향교",
+   "reason": "방문 하루 전 전화 문의가 필수라 바로 들르기 어려움"
+  },
+  {
+   "name": "동강(영월)",
+   "reason": "51km에 이르는 강 구간이라 특정 방문 지점이 없음. 어라연으로 대신함"
+  },
+  {
+   "name": "서강",
+   "reason": "강 구간 전체라 특정 방문 지점이 없음. 선돌로 대신함"
+  },
+  {
+   "name": "강원 영월 김삿갓면 [슬로시티]",
+   "reason": "면 지역과 군 전체 소개라 특정 방문 지점이 없음"
+  },
+  {
+   "name": "난고 김삿갓 유적지",
+   "reason": "김삿갓 문학관과 내용이 겹침"
+  },
+  {
+   "name": "김삿갓 계곡",
+   "reason": "휴식년제 확인이 필요한 외진 계곡이라 혼자 가기 부담됨"
+  },
+  {
+   "name": "요선암 돌개구멍 (강원고생대 국가지질공원)",
+   "reason": "요선정, 요선암과 같은 장소권"
+  },
+  {
+   "name": "엄둔계곡",
+   "reason": "어린이와 함께하는 여름 물놀이 중심"
+  },
+  {
+   "name": "동강 래프팅(영월)",
+   "reason": "여럿이 함께 노를 젓는 체험. 1인 참여 가능 여부 미확인, 동절기 휴무"
+  },
+  {
+   "name": "동강의아침",
+   "reason": "여럿이 나눠 먹는 한 상 차림 중심. 1인 주문 가능 여부 미확인"
+  },
+  {
+   "name": "육정가",
+   "reason": "고기 구이 중심. 1인 주문 가능 여부 미확인"
+  },
+  {
+   "name": "물바람버섯농장식당",
+   "reason": "전골과 정식 중심의 체험농장 식당. 1인 주문 가능 여부 미확인"
+  },
+  {
+   "name": "예솔누리",
+   "reason": "군 경계의 외진 펜션이라 차 없이 가기 어려울 수 있음"
+  },
+  {
+   "name": "동강시스타 리조트",
+   "reason": "가족, 커플, 골프 여행 중심 리조트"
+  }
+ ]
+}

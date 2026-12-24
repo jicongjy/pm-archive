@@ -1,0 +1,568 @@
+{
+ "region": "안동",
+ "places": [
+  {
+   "id": "126158",
+   "name": "봉정사 [유네스코 세계유산]",
+   "kind": "볼 곳",
+   "intro": "극락전과 대웅전이 있는 천등산의 산사",
+   "hook": "우리나라에서 가장 오래된 목조건물을 간직한 절",
+   "hours": "09:00~17:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/96/3585196_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126200",
+   "name": "도산서원 [유네스코 세계유산]",
+   "kind": "볼 곳",
+   "intro": "퇴계가 가르치던 서당과 사후에 세운 서원",
+   "hook": "한석봉이 쓴 도산서원 편액",
+   "hours": "2월~10월 09:00~18:00 (입장 마감 17:30), 11월~1월 09:00~17:00 (입장 마감 16:30)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/06/4064706_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126227",
+   "name": "병산서원 [유네스코 세계유산]",
+   "kind": "볼 곳",
+   "intro": "류성룡이 옮겨 온 서당에서 이어진 서원",
+   "hook": "낙동강을 바라보는 만대루",
+   "hours": "하절기 09:00~18:00, 동절기 09:00~17:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/11/4064711_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126998",
+   "name": "만휴정",
+   "kind": "볼 곳",
+   "intro": "1500년에 보백당 김계행이 세운 정자",
+   "hook": "유일한 길인 외나무다리 너머의 정자",
+   "hours": "10:00~17:20",
+   "closed": "매주 월요일, 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/80/3095780_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "1180879",
+   "name": "안동 하회마을 겸암정사",
+   "kind": "볼 곳",
+   "intro": "겸암 류운룡이 학문을 닦으려고 지은 정사",
+   "hook": "하회마을과 부용대가 내려다보이는 절벽 위",
+   "hours": "상시 개방. 제한적 관람이라 사전 확인 필요",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/67/3585467_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "128560",
+   "name": "안동 임청각",
+   "kind": "볼 곳",
+   "intro": "석주 이상룡 선생의 생가인 전통한옥",
+   "hook": "99칸 기와집으로 알려진 독립운동가의 집",
+   "hours": "상시 개방 (소유주 사정으로 관람 제한 가능)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/48/3506348_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "1181011",
+   "name": "안동 장승공원",
+   "kind": "볼 곳",
+   "intro": "버려진 나무를 깎은 장승 250여 기가 모인 공원",
+   "hook": "다른 지역에 없는 하회탈 모양 장승",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/46/3586046_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "1181386",
+   "name": "삼귀정",
+   "kind": "볼 곳",
+   "intro": "1496년 형제들이 어머니의 장수를 빌며 지은 정자",
+   "hook": "거북이 모양 바위 세 개에서 온 이름",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/69/3553169_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126995",
+   "name": "낙암정",
+   "kind": "볼 곳",
+   "intro": "1451년에 지은 낙동강 옆 절벽 위의 정자",
+   "hook": "도깨비가 터를 정해 주었다는 이야기",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/81/3552981_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126991",
+   "name": "고산정",
+   "kind": "볼 곳",
+   "intro": "1564년에 금난수가 세운 가송협의 정자",
+   "hook": "낙동강, 절벽, 정자가 어우러진 드라마 속 풍경",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/64/3096264_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126157",
+   "name": "개목사(안동)",
+   "kind": "볼 곳",
+   "intro": "1457년에 지은 것으로 추정되는 원통전이 있는 절",
+   "hook": "의상대사와 천녀의 전설이 전하는 절",
+   "hours": "09:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/37/3585437_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "127991",
+   "name": "광흥사(안동)",
+   "kind": "볼 곳",
+   "intro": "의상대사가 창건했다고 전하는 유서 깊은 절",
+   "hook": "일주문 뒤 400년 된 은행나무",
+   "hours": "09:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/46/3585346_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "은행나무는 가을철 기준"
+  },
+  {
+   "id": "128157",
+   "name": "안동 운흥동 당간지주와 오층전탑",
+   "kind": "볼 곳",
+   "intro": "통일신라의 당간지주와 벽돌탑이 남은 절터",
+   "hook": "높이 8.35m의 오층 벽돌탑",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/47/3585147_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2777981",
+   "name": "선성수상길",
+   "kind": "볼 곳",
+   "intro": "안동호 물 위에 뜬 약 1km의 데크길",
+   "hook": "바람에 따라 부드럽게 흔들리는 부교",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/37/4124837_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "수위에 따라 높낮이가 달라짐. 기상에 따른 통제 여부 미확인"
+  },
+  {
+   "id": "130150",
+   "name": "하회세계탈박물관",
+   "kind": "볼 곳",
+   "intro": "하회별신굿 탈과 국내외 탈을 모은 박물관",
+   "hook": "한국 최초의 탈 전문 박물관",
+   "hours": "09:30~18:00",
+   "closed": "1월 1일, 설과 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/14/3585914_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "130673",
+   "name": "유교문화박물관",
+   "kind": "볼 곳",
+   "intro": "문중과 서원이 맡긴 자료를 전시하는 박물관",
+   "hook": "유네스코 기록유산인 유교책판",
+   "hours": "3월~10월 09:00~17:30 (입장 마감 16:30), 11월~2월 09:00~17:00 (입장 마감 16:00)",
+   "closed": "매주 월요일(공휴일 제외), 1월 1일, 설과 추석",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/88/3574488_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "2721929",
+   "name": "이육사문학관",
+   "kind": "볼 곳",
+   "intro": "항일 시인 이육사의 자료를 모은 문학관",
+   "hook": "17번 옥살이를 한 시인의 기록",
+   "hours": "3월~10월 09:00~18:00 (입장 마감 17:30), 11월~2월 09:00~17:00 (입장 마감 16:30)",
+   "closed": "매주 월요일(공휴일이면 다음날), 1월 1일, 설과 추석 연휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/71/3585971_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "성인 2,000원"
+  },
+  {
+   "id": "129772",
+   "name": "안동시립박물관",
+   "kind": "볼 곳",
+   "intro": "안동의 민속, 불교, 유교문화를 만나는 박물관",
+   "hook": "수몰 지역 가옥을 옮긴 민속 경관지 안",
+   "hours": "09:00~18:00 (입장 마감 17:30)",
+   "closed": "1월 1일, 설과 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/83/3538783_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "130310",
+   "name": "안동소주전통음식박물관",
+   "kind": "볼 곳",
+   "intro": "안동소주의 유래와 제조과정을 보는 박물관",
+   "hook": "영국 여왕에게 차렸던 생일상 전시",
+   "hours": "09:00~17:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/55/3587955_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "시음장이 있음. 시음 조건 미확인"
+  },
+  {
+   "id": "130672",
+   "name": "안동공예문화전시관",
+   "kind": "체험",
+   "intro": "안동 공예품을 보고 직접 만들어 보는 전시관",
+   "hook": "도자기, 염색, 한지 공예 체험",
+   "hours": "09:00~18:00 (휴게시간 12:00~13:00)",
+   "closed": "매주 월요일, 설과 추석 전날, 당일, 다음날",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/39/3585839_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "체험비 별도. 1인 체험 가능 여부 미확인"
+  },
+  {
+   "id": "132282",
+   "name": "안동구시장",
+   "kind": "쇼핑",
+   "intro": "찜닭골목이 있는 원도심의 상설 전통시장",
+   "hook": "찜닭집 약 30곳이 모인 골목",
+   "hours": "점포별로 다름",
+   "closed": "점포별로 다름",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource_photo/88/3497688_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "장날은 매월 2일, 7일"
+  },
+  {
+   "id": "2588868",
+   "name": "안동 중앙신시장",
+   "kind": "쇼핑",
+   "intro": "2일과 7일에 5일장이 서는 큰 전통시장",
+   "hook": "간고등어, 문어 등이 나오는 오일장",
+   "hours": "점포별로 다름",
+   "closed": "점포별로 다름",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/81/3507481_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "장날은 매월 2일, 7일로 끝나는 날"
+  },
+  {
+   "id": "1730819",
+   "name": "안동 용상시장",
+   "kind": "쇼핑",
+   "intro": "아케이드 지붕 아래 장을 보는 상설시장",
+   "hook": "눈비에도 편한 동네 생활시장",
+   "hours": "점포별로 다름",
+   "closed": "점포별로 다름",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/38/4170238_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "134770",
+   "name": "맛50년 헛제사밥",
+   "kind": "식당",
+   "intro": "나물 비빔밥인 헛제사밥을 3대째 내는 집",
+   "hook": "제사 없이 먹는 제삿밥, 헛제사밥",
+   "hours": "하절기 10:00~20:00, 동절기 10:00~19:00",
+   "closed": "매주 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/94/3573394_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인. 사진 변경 불가"
+  },
+  {
+   "id": "2664576",
+   "name": "경상도추어탕",
+   "kind": "식당",
+   "intro": "3대째 이어 온 추어탕 전문점",
+   "hook": "국내산 미꾸라지를 고아 끓인 국물",
+   "hours": "11:00~19:00",
+   "closed": "매주 일요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/26/4079026_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인. 사진 변경 불가"
+  },
+  {
+   "id": "2687791",
+   "name": "산청",
+   "kind": "식당",
+   "intro": "가정집을 개조한 골목 안 시골밥상 식당",
+   "hook": "청국장이나 된장찌개를 고르는 간고등어 구이",
+   "hours": "10:00~21:00(라스트 오더 20:00)",
+   "closed": "매주 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/74/2684474_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인. 사진 변경 불가"
+  },
+  {
+   "id": "2679452",
+   "name": "원조안동찜닭 본점",
+   "kind": "식당",
+   "intro": "안동찜닭을 처음 개발했다는 주인이 하는 집",
+   "hook": "80년대 조리법 그대로의 안동찜닭",
+   "hours": "08:00~20:00 (마지막 주문 19:00)",
+   "closed": "매주 목요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/75/4059775_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "1인분 주문 가능 여부 미확인"
+  },
+  {
+   "id": "4108680",
+   "name": "아차가",
+   "kind": "카페",
+   "intro": "제철 과일과 지역 특산물로 만드는 젤라또 가게",
+   "hook": "안동 양반쌀 젤라또",
+   "hours": "12:00~18:00 (젤라또 소진 시 마감)",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/92/4107792_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "젤라또 소진 시 마감"
+  },
+  {
+   "id": "1802913",
+   "name": "맘모스베이커리",
+   "kind": "카페",
+   "intro": "1974년부터 한자리에서 영업해 온 제과점",
+   "hook": "크림치즈빵과 유자 파운드",
+   "hours": "09:00~18:00 (마지막 주문 16:30), 설과 추석 연휴 단축 영업",
+   "closed": "설과 추석 당일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/30/3578530_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "사진 변경 불가"
+  },
+  {
+   "id": "2831856",
+   "name": "396커피컴퍼니",
+   "kind": "카페",
+   "intro": "직접 볶은 커피와 빵을 내는 붉은 벽돌 카페",
+   "hook": "계절 과일을 올린 트레스 레체스 케이크",
+   "hours": "월요일~토요일 09:00~21:00, 일요일 09:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/50/2831850_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "사진 변경 불가"
+  },
+  {
+   "id": "2831896",
+   "name": "폴모스트",
+   "kind": "카페",
+   "intro": "암산 유원지가 보이는 3층 대형 카페",
+   "hook": "우유를 넣어 달콤한 마블라떼",
+   "hours": "평일 10:00~18:00, 주말 10:00~19:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/85/2831885_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "사진 변경 불가"
+  },
+  {
+   "id": "2841380",
+   "name": "카페뒤뜰",
+   "kind": "카페",
+   "intro": "넓은 뜰과 루프탑이 있는 국도변 카페",
+   "hook": "커피와 함께 먹는 돈까스",
+   "hours": "10:00~20:00",
+   "closed": "매주 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/64/2841364_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "루프탑은 노키즈존. 사진 변경 불가"
+  },
+  {
+   "id": "128559",
+   "name": "농암종택",
+   "kind": "숙소",
+   "intro": "농암 이현보의 직계 후손이 이어 사는 종택",
+   "hook": "1370년 전후에 지은 긍구당",
+   "hours": "일반관람 11:00~15:00, 숙박체험 16:00~익일 11:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/34/3553034_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "1인 숙박 가능 여부와 요금 미확인"
+  },
+  {
+   "id": "1883590",
+   "name": "옥연정사",
+   "kind": "숙소",
+   "intro": "서애 류성룡이 머물렀던 고택의 숙박 체험",
+   "hook": "부용대까지 함께 걷는 고택 숙박",
+   "hours": "미확인",
+   "closed": "미확인",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/73/3016973_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "조식 08:30~09:30. 1인 숙박 가능 여부 미확인"
+  },
+  {
+   "id": "2000648",
+   "name": "하회 북촌댁",
+   "kind": "숙소",
+   "intro": "하회에서 가장 큰 가옥의 사랑방에서 묵는 곳",
+   "hook": "300여 년 된 소나무가 있는 고택",
+   "hours": "미확인",
+   "closed": "미확인",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/88/4170288_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "1인 숙박 가능 여부 미확인"
+  },
+  {
+   "id": "2595672",
+   "name": "하회 양진당",
+   "kind": "숙소",
+   "intro": "풍산 류씨 대종가인 하회마을의 보물 고택",
+   "hook": "고려와 조선 건축양식이 함께 있는 집",
+   "hours": "미확인",
+   "closed": "미확인",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/77/2993077_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "1인 숙박 가능 여부 미확인"
+  },
+  {
+   "id": "1865597",
+   "name": "가람초연재",
+   "kind": "숙소",
+   "intro": "하회마을 기와집 사이의 볏짚 초가집",
+   "hook": "서까래 밑에 사는 제비를 보는 초가",
+   "hours": "미확인",
+   "closed": "미확인",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/48/2993048_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "제비는 철에 따라 다름. 1인 숙박 가능 여부 미확인"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "안동댐",
+   "reason": "안동호와 같은 일대라 선성수상길로 대표"
+  },
+  {
+   "name": "안동호",
+   "reason": "범위가 넓어 방문 지점 하나로 안내하기 어려움. 선성수상길로 대표"
+  },
+  {
+   "name": "안동포마을",
+   "reason": "관람 안내가 전화 문의 중심이라 이용 방법이 불분명"
+  },
+  {
+   "name": "용암정(안동)",
+   "reason": "댐 공사로 옮긴 작은 정자로 고유한 소재가 적음"
+  },
+  {
+   "name": "안동 유일재 종택",
+   "reason": "개인 종택이라 관람이 제한될 수 있고 다른 고택과 겹침"
+  },
+  {
+   "name": "안동민속촌",
+   "reason": "안동시립박물관과 같은 민속 경관지라 박물관으로 대표"
+  },
+  {
+   "name": "안동한지",
+   "reason": "한지 생산 공장 중심이고 주말은 견학만 가능"
+  },
+  {
+   "name": "전통문화콘텐츠박물관",
+   "reason": "영상 관람 중심이라 안동에서만 볼 소재가 약함"
+  },
+  {
+   "name": "세계물포럼기념센터",
+   "reason": "물 산업 홍보 성격의 시설이고 일요일, 월요일, 공휴일 휴관"
+  },
+  {
+   "name": "중앙찜닭",
+   "reason": "안동찜닭은 원조안동찜닭 본점으로 대표"
+  },
+  {
+   "name": "밀레니엄안동찜닭",
+   "reason": "안동찜닭 중복. 가족, 친구 방문 중심 소개"
+  },
+  {
+   "name": "안동 유진찜닭",
+   "reason": "안동찜닭 중복"
+  },
+  {
+   "name": "효자통닭",
+   "reason": "안동찜닭 중복이고 소개가 짧음"
+  },
+  {
+   "name": "추임새",
+   "reason": "대학 MT, 연수 등 단체 이용 중심 소개"
+  },
+  {
+   "name": "김정순명인의집",
+   "reason": "민물고기 찜, 매운탕 중심이라 혼자 주문하기 어려울 수 있음"
+  },
+  {
+   "name": "삼일가든",
+   "reason": "매운탕, 장어구이 중심이고 소개가 짧음"
+  },
+  {
+   "name": "브레드 79",
+   "reason": "수족관과 놀이터가 있는 아이 동반 중심 카페"
+  },
+  {
+   "name": "안동시농수산물도매시장",
+   "reason": "농수산물 유통 도매시장이라 여행 방문지로 맞지 않음"
+  },
+  {
+   "name": "개목나루 문보트",
+   "reason": "1인 탑승 가능 여부가 자료에 없고 휴무와 운영시간 표기가 어긋남"
+  },
+  {
+   "name": "양소당",
+   "reason": "숙박 분류지만 소개에 숙박 안내가 없음"
+  }
+ ]
+}

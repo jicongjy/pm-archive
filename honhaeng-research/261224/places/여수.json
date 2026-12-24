@@ -1,0 +1,606 @@
+{
+ "region": "여수",
+ "places": [
+  {
+   "id": "128025",
+   "name": "한려해상국립공원 (오동도)",
+   "kind": "볼 곳",
+   "intro": "동백나무 숲과 기암절벽, 등대가 있는 섬이다",
+   "hook": "3,000여 그루 동백이 덮은 섬",
+   "hours": "[오동도] 상시 개방 [동백열차 들어오는 열차] - 3월~10월 09:30~17:50 - 11월~2월 09:30~17:00 [동백열차 나가는 열차]- 3월~10월 09:15~17:40 - 11월~2월 09:15~16:45 ※ 점심시간 12:00~13:00 미운행 ※ 자세한 사항은 홈페이지 참조 또는 전화 문의",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource_photo/78/3544278_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "섬 안은 허가 차량만 통행. 동백열차 점심시간 미운행"
+  },
+  {
+   "id": "127715",
+   "name": "향일암(여수)",
+   "kind": "볼 곳",
+   "intro": "남해 수평선의 일출로 이름난 절을 둘러본다",
+   "hook": "일출을 향한 암자라는 이름의 향일암",
+   "hours": "05:00~19:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/91/4077491_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "일출 시각이 여는 시각보다 이른지 계절별 확인 필요"
+  },
+  {
+   "id": "126386",
+   "name": "여수 진남관",
+   "kind": "볼 곳",
+   "intro": "정면 15칸의 거대한 국보 객사를 둘러본다",
+   "hook": "현존하는 가장 큰 단층 지방관아 건물",
+   "hours": "09:00~18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/83/4077483_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126337",
+   "name": "한산사(여수)",
+   "kind": "볼 곳",
+   "intro": "구봉산에서 여수 시내와 바다를 보는 절이다",
+   "hook": "여수 8경에 꼽힌 해 질 녘 범종소리",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/15/3549615_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "야경을 보러 갈 때는 정숙 필요"
+  },
+  {
+   "id": "126316",
+   "name": "자산공원",
+   "kind": "볼 곳",
+   "intro": "가파른 계단 위에서 오동도와 남해를 본다",
+   "hook": "15m 이순신 동상과 탁 트인 전망",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/31/3523331_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "128755",
+   "name": "돌산공원",
+   "kind": "볼 곳",
+   "intro": "돌산대교와 장군도, 여수 앞바다를 바라본다",
+   "hook": "2098년에 여는 타임캡슐",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/54/3534454_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126282",
+   "name": "방죽포해수욕장",
+   "kind": "볼 곳",
+   "intro": "둑과 방풍림에 모래가 쌓여 생긴 작은 해변이다",
+   "hook": "해송 150여 그루가 만든 그늘",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/02/3521502_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "설명은 가족 이용 중심이나 혼자 산책 가능한 해변으로 선정"
+  },
+  {
+   "id": "129036",
+   "name": "임포마을",
+   "kind": "볼 곳",
+   "intro": "향일암 입구에서 다도해를 보는 어촌마을이다",
+   "hook": "거북이를 닮은 지형의 해돋이 마을",
+   "hours": "상시 개방",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/27/3549127_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "126968",
+   "name": "사도",
+   "kind": "볼 곳",
+   "intro": "백악기 공룡발자국 화석이 남은 섬을 걷는다",
+   "hook": "세계에서 가장 긴 공룡 보행열 화석",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/90/3580290_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "배편과 이용 시간 정보 없음"
+  },
+  {
+   "id": "129149",
+   "name": "백야도 등대",
+   "kind": "볼 곳",
+   "intro": "잔디와 조각품이 있는 백야도 등대에 들른다",
+   "hook": "등대 직원이 손수 만든 조각품",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/94/3549594_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "이용 시간 정보 비어 있음"
+  },
+  {
+   "id": "129104",
+   "name": "장촌마을",
+   "kind": "볼 곳",
+   "intro": "거문도 서도의 마을에서 녹산등대까지 걷는다",
+   "hook": "동백 숲 산책로와 해풍쑥밭",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/55/3549155_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "여수에서 80km 떨어진 섬. 배편 확인 필요"
+  },
+  {
+   "id": "128017",
+   "name": "영취산(여수)",
+   "kind": "볼 곳",
+   "intro": "봄이면 진달래로 붉게 물드는 산에 오른다",
+   "hook": "국내에서 가장 먼저 본다는 진달래",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/85/3548985_image2_1.JPG",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "볼 시기는 4월. 일주에 약 4시간, 일부 구간이 험할 수 있음"
+  },
+  {
+   "id": "2483594",
+   "name": "금오도 비렁길",
+   "kind": "볼 곳",
+   "intro": "섬의 해안 절벽을 따라 바다를 보며 걷는다",
+   "hook": "벼랑을 뜻하는 사투리에서 온 비렁길",
+   "hours": "상시 개방",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/62/3015562_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "5개 코스 18.5km. 배편 확인 필요. 혼자 걸을 때 안전 주의"
+  },
+  {
+   "id": "2381140",
+   "name": "하화도 꽃섬길",
+   "kind": "볼 곳",
+   "intro": "섬을 한 바퀴 도는 5.7km 꽃길을 걷는다",
+   "hook": "약 3시간 걷는 꽃섬 일주 길",
+   "hours": "상시 개방",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/35/3018735_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "배편 시각 확인 필요"
+  },
+  {
+   "id": "2778049",
+   "name": "하멜전시관",
+   "kind": "볼 곳",
+   "intro": "하멜 보고서와 조선 억류 기록을 살펴본다",
+   "hook": "유럽에 조선을 처음 알린 하멜의 기록",
+   "hours": "09:00~18:00 (입장 마감 17:50)",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/78/3587378_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": ""
+  },
+  {
+   "id": "130149",
+   "name": "손양원목사 순교기념관",
+   "kind": "볼 곳",
+   "intro": "손양원 목사의 유품과 옥중편지를 살펴본다",
+   "hook": "두 아들을 잃고도 가해자를 양아들로 삼은 이야기",
+   "hours": "[동절기(10월~3월)] 09:00~17:00[하절기(4월~9월)] 09:00~18:00",
+   "closed": "매주 수요일 / 일요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/78/3580978_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "무료. 기독교 순례 코스로 알려짐"
+  },
+  {
+   "id": "2650054",
+   "name": "GS칼텍스 예울마루",
+   "kind": "볼 곳",
+   "intro": "공연과 전시를 보고 장도까지 산책한다",
+   "hook": "도미니크 페로와 설계한 유리 지붕 아트센터",
+   "hours": "10:00~18:00※ 야간 공연 시 공연 종료 시간에 맞춰 운영 종료※ 공연 및 전시별로 상이할 수 있음",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/78/4124878_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "공연과 전시 일정, 요금은 방문 전 확인"
+  },
+  {
+   "id": "2806218",
+   "name": "여수 녹테마레",
+   "kind": "볼 곳",
+   "intro": "여수 밤바다를 주제로 한 미디어아트를 본다",
+   "hook": "여수 밤바다를 빛으로 옮긴 전시관",
+   "hours": "- 10:00~19:00 - 입장 마감 18:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/45/4125045_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "종합권 성인 27,000원"
+  },
+  {
+   "id": "4128513",
+   "name": "여수 국가대표 패러글라이딩",
+   "kind": "체험",
+   "intro": "조종사와 함께 날며 여수 바다를 내려다본다",
+   "hook": "국가대표 선수가 운영하는 활공 체험",
+   "hours": "09:00~18:00",
+   "closed": "연중무휴※ 단, 기상 영향으로 휴무 가능성 있으므로 방문 전 전화 문의 필수",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/22/4128522_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "조종사 1인과 체험자 1인 탑승. 기상에 따라 휴무, 요금 정보 없음"
+  },
+  {
+   "id": "2782804",
+   "name": "삼학집",
+   "kind": "식당",
+   "intro": "직접 만든 막걸리 식초로 무친 서대회를 먹는다",
+   "hook": "집에서 담근 막걸리 식초 서대회",
+   "hours": "09:00~21:00 (라스트오더 20:10)",
+   "closed": "매주 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/97/2787597_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인"
+  },
+  {
+   "id": "2609556",
+   "name": "구백식당",
+   "kind": "식당",
+   "intro": "막걸리 식초로 만든 서대회를 맛본다",
+   "hook": "35년 지켜 온 서대회 집",
+   "hours": "08:00~15:00",
+   "closed": "매월 2, 4번째 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/76/2609776_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인"
+  },
+  {
+   "id": "2782471",
+   "name": "7공주장어탕",
+   "kind": "식당",
+   "intro": "주문 즉시 손질한 붕장어로 끓인 장어탕을 먹는다",
+   "hook": "여객터미널 가까운 붕장어탕",
+   "hours": "09:30~20:00 (준비시간 14:00~16:00)",
+   "closed": "설, 추석 연휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/08/2788208_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 주문 가능 여부 미확인"
+  },
+  {
+   "id": "2858490",
+   "name": "자매식당",
+   "kind": "식당",
+   "intro": "국동항 수산시장 앞에서 장어탕을 먹는다",
+   "hook": "간장에 찍어 먹는 장어구이와 장어탕",
+   "hours": "06:30~20:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/87/2858487_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "통장어탕은 2인분 주문 안내가 있음. 1인 주문 확인 필요"
+  },
+  {
+   "id": "2630500",
+   "name": "물망초설렁탕",
+   "kind": "식당",
+   "intro": "1980년부터 이어진 설렁탕을 먹는다",
+   "hook": "1980년부터 끓인 한우 설렁탕",
+   "hours": "09:10~21:00 (마지막 주문 20:30)",
+   "closed": "매주 일요일 (전화문의 후 방문 요망)",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/86/2630786_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "일요일 영업 여부 확인 필요"
+  },
+  {
+   "id": "2729396",
+   "name": "고소먹방",
+   "kind": "식당",
+   "intro": "갓김치를 올린 떡볶이와 수제튀김을 먹는다",
+   "hook": "갓김치를 얹은 갓 잡은 떡볶이",
+   "hours": "- 11:00~20:00- 준비시간 15:00~17:00- 마지막 주문 19:20",
+   "closed": "매주 월요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/48/2729848_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2742077",
+   "name": "바다식탁",
+   "kind": "식당",
+   "intro": "벽화거리에서 바다를 보며 갓김치볶음밥을 먹는다",
+   "hook": "루프탑이 있는 고소동 해산물 파스타집",
+   "hours": "- 09:30~21:30- 마지막 주문 20:30",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/09/2742509_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "2866495",
+   "name": "이화식당 (여수)",
+   "kind": "식당",
+   "intro": "간장과 양념 돌게장 백반을 먹는다",
+   "hook": "무한리필 돌게장",
+   "hours": "09:30~20:30 (마지막 주문 19:40)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/91/2866491_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "메뉴 목록에 혼밥 게장정식이 있음. 가격과 조건 확인 필요"
+  },
+  {
+   "id": "2858496",
+   "name": "동서식당",
+   "kind": "식당",
+   "intro": "서대회 무침을 밥에 비벼 된장찌개와 먹는다",
+   "hook": "딱새우 국물 된장찌개가 따라 나오는 서대회",
+   "hours": "11:00~20:00 (준비시간 15:00~17:00)",
+   "closed": "매주 수요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/91/2858491_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "대기가 길다는 안내. 1인 주문 가능 여부 미확인"
+  },
+  {
+   "id": "2783343",
+   "name": "여수밥상갈치야",
+   "kind": "식당",
+   "intro": "향일암 근처에서 바다를 보며 갈치 요리를 먹는다",
+   "hook": "5대째 이어 온 갈치조림",
+   "hours": "07:30~20:00 (마지막 주문 19:00)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/37/2783537_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "향일암에서 차로 5분. 1인 주문 가능 여부 미확인"
+  },
+  {
+   "id": "2923399",
+   "name": "갓버터도나스",
+   "kind": "카페",
+   "intro": "돌산갓 버터크림 도넛을 포장해 간다",
+   "hook": "돌산갓이 들어간 도넛",
+   "hours": "09:30~20:00",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/14/3592114_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "테이블 없이 포장만 가능"
+  },
+  {
+   "id": "2866485",
+   "name": "카페 라피끄",
+   "kind": "카페",
+   "intro": "바다 보이는 전망 자리에서 커피와 빵을 즐긴다",
+   "hook": "아래 몽돌밭의 파도 소리",
+   "hours": "09:00~19:00 (마지막 주문 18:30)",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/71/2866471_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "리조트 안에 있음"
+  },
+  {
+   "id": "2866534",
+   "name": "피읖 카페",
+   "kind": "카페",
+   "intro": "별관의 조용한 자리에서 커피를 마신다",
+   "hook": "나무 사이 캠핑장 같은 야외 자리",
+   "hours": "[평일] - 09:30~18:30 - 주문마감 18:00 [주말] - 09:30~20:00 - 주문마감 19:30",
+   "closed": "연중무휴",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/29/2866529_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": ""
+  },
+  {
+   "id": "132069",
+   "name": "서시장",
+   "kind": "쇼핑",
+   "intro": "여객선터미널 가까운 전통시장을 구경한다",
+   "hook": "4일과 9일에 서는 장과 먹거리 골목",
+   "hours": "06:00 ~ 20:00",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/67/3580367_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "쉬는 날 정보 비어 있음"
+  },
+  {
+   "id": "1976904",
+   "name": "중앙선어시장",
+   "kind": "쇼핑",
+   "intro": "1945년에 문을 연 어시장을 둘러본다",
+   "hook": "어선이 들어올 때 열리는 경매",
+   "hours": "※ 점포 별로 상이함",
+   "closed": "※ 점포 별로 상이함",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/05/3521105_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "경매는 주로 새벽부터 정오까지"
+  },
+  {
+   "id": "132413",
+   "name": "여수수산물특화시장",
+   "kind": "쇼핑",
+   "intro": "갓 잡은 수산물을 파는 특화시장에 들른다",
+   "hook": "돌산대교 근처 해수를 끌어 쓰는 수조",
+   "hours": "09:00~20:00",
+   "closed": "매달 첫째, 셋째 화요일",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/62/3521062_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "횟집 상가라 1인 분량 확인 필요"
+  },
+  {
+   "id": "1144737",
+   "name": "스카이모텔(여수)",
+   "kind": "숙소",
+   "intro": "원도심 음식문화거리에 있는 모텔에 묵는다",
+   "hook": "여객터미널까지 걸어서 10분",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/31/1151131_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "시설에 연식이 있다는 안내. 1인 요금 미확인"
+  },
+  {
+   "id": "1144770",
+   "name": "다이아모텔",
+   "kind": "숙소",
+   "intro": "여객선터미널에서 걸어서 3분인 모텔에 묵는다",
+   "hook": "섬 배편을 타기 좋은 위치",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/64/1151064_image2_1.jpg",
+   "photo_license": "Type3",
+   "can_crop": false,
+   "note": "1인 요금 미확인"
+  },
+  {
+   "id": "2566867",
+   "name": "오션힐호텔",
+   "kind": "숙소",
+   "intro": "전 객실에서 바다가 보이는 호텔에 묵는다",
+   "hook": "객실에서 보는 여수 야경",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/07/4126907_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "1인 요금 미확인"
+  },
+  {
+   "id": "2706514",
+   "name": "여수한옥체험관",
+   "kind": "숙소",
+   "intro": "상관마을의 한옥 체험관에 묵는다",
+   "hook": "무료 픽업이 있는 마을 한옥 숙소",
+   "hours": "",
+   "closed": "",
+   "photo_url": "https://tong.visitkorea.or.kr/cms/resource/04/3021504_image2_1.jpg",
+   "photo_license": "Type1",
+   "can_crop": true,
+   "note": "1인 예약 가능 여부와 요금 미확인"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "안도해수욕장",
+   "reason": "섬 해수욕장이고 설명이 가족 피서와 낚시 중심"
+  },
+  {
+   "name": "장등해수욕장",
+   "reason": "가족 물놀이와 낚시 중심 해변"
+  },
+  {
+   "name": "돌산도",
+   "reason": "섬 전체를 가리켜 한 곳의 방문지로 쓰기 어려움"
+  },
+  {
+   "name": "돌산 평사리 고니도래지",
+   "reason": "철새 도래지라 계절과 관람 지점이 분명하지 않음"
+  },
+  {
+   "name": "장군도",
+   "reason": "수중성 흔적을 간조 때 외에는 보기 어렵고 접근 방법 정보 없음"
+  },
+  {
+   "name": "이충무공자당기거지",
+   "reason": "유적비 중심이라 내세울 할 일이 약함"
+  },
+  {
+   "name": "소리도 등대",
+   "reason": "섬의 무인 등대로 접근 방법 정보 없음"
+  },
+  {
+   "name": "여수 백도",
+   "reason": "무인 섬 무리로 접근 방법 정보 없음"
+  },
+  {
+   "name": "여수시민회관",
+   "reason": "공연장으로 고유 소재가 약함"
+  },
+  {
+   "name": "여수시문화원",
+   "reason": "문화원 사업 안내 중심이라 둘러볼 소재가 약함"
+  },
+  {
+   "name": "이순신대교홍보관",
+   "reason": "휴게소 안 홍보관이며 어린이 교육과 가족 여행 중심"
+  },
+  {
+   "name": "국립여수해양기상과학관",
+   "reason": "어린이 체험형 과학관"
+  },
+  {
+   "name": "덕양시장",
+   "reason": "장날에 소수 상인이 파는 시장이라 볼거리가 적음"
+  },
+  {
+   "name": "블루망고풀빌라앤리조트",
+   "reason": "가족과 단체 중심 풀빌라 리조트"
+  },
+  {
+   "name": "선창가 새조개 하모샤브샤브",
+   "reason": "샤브샤브 중심에 4~8인 좌석 안내"
+  },
+  {
+   "name": "낭만해물삼합",
+   "reason": "해물 삼합이 여럿이 나눠 먹는 메뉴"
+  },
+  {
+   "name": "동백회관",
+   "reason": "단체석과 코스 한정식 중심"
+  },
+  {
+   "name": "노래미식당",
+   "reason": "모임 중심의 여러 요리 식당으로 고유 소재가 약함"
+  },
+  {
+   "name": "여수게장 황소게장",
+   "reason": "게장 식당이 겹침"
+  },
+  {
+   "name": "정다운식당",
+   "reason": "게장 식당이 겹침"
+  },
+  {
+   "name": "꽃돌게장1번가",
+   "reason": "270석 대형 게장 식당으로 게장 식당이 겹침"
+  },
+  {
+   "name": "청정게장촌",
+   "reason": "게장 식당이 겹침"
+  },
+  {
+   "name": "해풍게장",
+   "reason": "게장 식당이 겹침"
+  }
+ ]
+}
