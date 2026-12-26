@@ -820,8 +820,7 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
 </head>
 <body>
 <div class="page">
-  <div class="outer"><h1>혼행 사이트 디자인 시안</h1><button class="pill" id="phoneBtn">휴대폰 너비로 보기</button></div>
-  <div class="app" id="app"><div class="demo-notice">디자인 검토용 화면입니다. 사진은 분위기 예시이며 실제 장소가 아닙니다. 후기, 이용 조건과 이동 시간은 확인 전 예시입니다.</div>
+  <div class="app" id="app">
     <div class="top">
       <button class="logo" data-go="explore"><img src="assets/02-rough-a-cut.svg" alt="">혼행</button>
       <div class="menu" id="menu"><button data-go="explore">홈</button><button data-go="feed">탐색</button><button data-go="canvas">일정 짜기</button><button data-go="live" id="liveTab" hidden>여행 중</button></div>
@@ -839,6 +838,7 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
       <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn line sm" id="mcancel">나중에</button><button class="btn sm" id="mok">로그인하고 계속</button></div>
     </div></div>
     <div class="toast" id="toast"></div>
+    <p class="app-note">장소의 이용 정보는 바뀔 수 있으니 방문 전에 확인해 주세요.<br>사진은 분위기를 담은 이미지예요.</p>
   </div>
 </div>
 <script src="cover.js"></script>
@@ -897,7 +897,7 @@ ITEMS.forEach(function(x){var v=INFO[x.id];if(v){x.info.menu=v[0];x.info.price=v
 var ORDER=["k1","s0","c1","c2","c3","k2","s1","c5","s2","c4","p3","k3","s3","p1","p4","p5","p2"];
 
 var S={view:"explore",dOff:0,trail:[null,null,null,null],more:false,hidden:{},q:"",login:true,phone:false,mix:1,pin:null,open:null,sheet:null,pending:null,
- saved:["c1","c3","c4","c5","p3","p4"],day:0,sel:null,reviews:{"c1": [{"who": "느린걸음", "day": "12월 중순", "ans": [["붐비는 정도", "한적했어요"]], "txt": "평일 아침에 갔더니 성곽 길에 사람이 거의 없었어요. 금강 쪽 벤치에서 한참 앉아 있었어요."}, {"who": "필름한롤", "day": "12월 초", "ans": [["혼자 앉기", "혼자 앉을 자리가 있었어요"], ["해 진 뒤", "큰길로 돌아왔어요"]], "txt": "바람이 꽤 차요. 장갑 챙기면 한 바퀴 편하게 돌아요."}, {"who": "주말뚜벅이", "day": "12월 초", "ans": [["붐비는 정도", "혼자 온 사람이 있었어요"]], "txt": "토요일 오후는 가족 손님이 많았는데 혼자 걷는 사람도 보였어요."}], "c3": [{"who": "점심원정대", "day": "12월 중순", "ans": [["혼자 앉기", "1인분이 됐어요"], ["붐비는 정도", "붐벼서 눈치가 보였어요"]], "txt": "11시 20분에 도착해서 바로 앉았어요. 12시 넘으니 밖에 줄이 생겼어요."}, {"who": "혼밥3년차", "day": "12월 초", "ans": [["혼자 앉기", "1인분이 됐어요"]], "txt": "작은 접시로 시켰는데 양이 넉넉해서 점심 한 끼로 충분했어요."}], "c4": [{"who": "밤좋아", "day": "12월 말", "ans": [["혼자 앉기", "혼자 앉을 자리가 있었어요"], ["붐비는 정도", "혼자 온 사람이 있었어요"]], "txt": "창가 자리에서 밤파이랑 커피 마시며 40분 쉬었어요."}, {"who": "포장러", "day": "12월 중순", "ans": [["해 진 뒤", "큰길로 돌아왔어요"]], "txt": "파이를 포장해서 제민천 걸으며 먹었어요. 식어도 괜찮았어요."}], "c5": [{"who": "저녁산책", "day": "12월 중순", "ans": [["해 진 뒤", "어두운 길이 있었어요"]], "txt": "해 지고 걸었는데 가게 불빛이 있어서 무섭지 않았어요. 다리 아래 한 구간은 조금 어두워요."}, {"who": "느린걸음", "day": "12월 초", "ans": [["혼자 앉기", "혼자 앉을 자리가 있었어요"], ["붐비는 정도", "한적했어요"]], "txt": "물소리 들으며 앉아 있기 좋아요."}], "p1": [{"who": "국밥탐험", "day": "12월 중순", "ans": [["혼자 앉기", "1인분이 됐어요"], ["붐비는 정도", "혼자 온 사람이 있었어요"]], "txt": "카운터에 앉으니 아무도 신경 안 써요. 순대국밥 국물이 진해요."}], "p2": [{"who": "간식주머니", "day": "12월 초", "ans": [["붐비는 정도", "한적했어요"]], "txt": "알밤모찌 세 개짜리가 있어서 혼자 먹기 딱 좋았어요."}], "p3": [{"who": "책갈피", "day": "12월 말", "ans": [["혼자 앉기", "혼자 앉을 자리가 있었어요"], ["붐비는 정도", "한적했어요"]], "txt": "창가 의자에서 한 시간 넘게 있었는데 눈치를 주지 않으셨어요."}], "p4": [{"who": "엽서수집", "day": "12월 중순", "ans": [["붐비는 정도", "혼자 온 사람이 있었어요"]], "txt": "엽서 두 장 샀어요. 천천히 골라도 눈치 안 보였어요."}], "p5": [{"who": "장날여행", "day": "12월 초", "ans": [["붐비는 정도", "붐벼서 눈치가 보였어요"], ["해 진 뒤", "큰길로 돌아왔어요"]], "txt": "장날이라 사람이 많았어요. 서서 먹는 곳은 혼자가 오히려 편했어요."}], "k1": [{"who": "첫혼행", "day": "12월 중순", "ans": [["혼자 앉기", "1인분이 됐어요"], ["해 진 뒤", "큰길로 돌아왔어요"]], "txt": "순서대로만 따라갔는데 걷는 거리가 짧아서 안 지쳤어요. 점심은 11시 30분으로 당기는 걸 추천해요."}], "k2": [{"who": "책갈피", "day": "12월 초", "ans": [["붐비는 정도", "한적했어요"]], "txt": "책방에서 시간을 넉넉히 잡길 잘했어요. 제민천은 해 지기 전에 도착했어요."}], "k3": [{"who": "간식주머니", "day": "12월 중순", "ans": [["붐비는 정도", "혼자 온 사람이 있었어요"]], "txt": "조금씩 사 먹다 보니 점심이 가벼워졌어요. 장날이면 시간 여유를 두세요."}]},rvForm:{},rvOpen:false,
+ saved:["c1","c3","c4","c5","p3","p4"],day:0,sel:null,reviews:{},rvForm:{},rvOpen:false,
  trip:0,seed:[[{k:"x0",x:"move",mode:"기차",leg:"go",name:"공주 가는 기차",t:540,d:60,memo:"공주역, 3호차 12번 좌석"},{k:"ep1",id:"p1",name:"광장순대",t:720,d:60,memo:""},{k:"ep3",id:"p3",name:"책방 잇다",t:900,d:90,memo:""}],[{k:"ec1",id:"c1",name:"공산성",t:600,d:90,memo:""}]]};
 window.__S=S;S.later={};
 document.addEventListener("input",function(e){if(e.target.id!=="cq")return;var q=e.target.value.trim();Array.prototype.forEach.call(document.querySelectorAll(".crow"),function(b){b.hidden=b.textContent.indexOf(q)<0})});
@@ -1013,17 +1013,16 @@ setInterval(function(){var c=$(".car");if(!c||S.sheet||c.matches(":hover")||c.co
 var swipeX=null;
 document.addEventListener("touchstart",function(ev){swipeX=ev.target.closest&&ev.target.closest(".car")?ev.touches[0].clientX:null},{passive:true});
 document.addEventListener("touchend",function(ev){if(swipeX===null)return;var d=ev.changedTouches[0].clientX-swipeX;swipeX=null;if(Math.abs(d)>40)slideTo(S.slide+(d<0?1:-1))});
-function featureCover(){return '<section class="feature-cover"><div class="feature-copy"><span>혼행이 담은 여행 이야기</span><h2>나의 취향으로<br>만나는 공주</h2><p>좋아하는 장면을 따라 내 속도로 여행해요.</p><small>콘텐츠 표지 기준 사례</small></div><div class="feature-image"><img src="assets/reference.jpg" alt="사용자가 만든 공주 1박 2일 먹놀코스 표지"></div></section>'}
 function home(){
  if(S.q){var found=ORDER.filter(function(id){return matchQ(it(id))});return found.length?shelf("검색 결과",found.length+"개",found,{light:true}):'<div class="empty">맞는 곳이 없어요. 장소 이름이나 카페, 책방처럼 찾아 보세요.</div>'}
- var lc=liveCard();return(lc||'<div class="intro"><h1>혼자 가는 공주 여행</h1><p>1인분 주문, 혼자 앉는 자리, 한산한 시간을 장소마다 알려 드려요.</p></div>')+banner()+featureCover()+hero()+courseShelf()
+ var lc=liveCard();return(lc||'<div class="intro"><h1>혼자 가는 공주 여행</h1><p>1인분 주문, 혼자 앉는 자리, 한산한 시간을 장소마다 알려 드려요.</p></div>')+banner()+hero()+courseShelf()
  +shelf("혼자 밥 먹기 어색할 때","1인분이 되고 혼자 앉기 편한 곳",["c3","p1","p5","c4","p2"],{solo:"seat"})
  +shelf("오래 앉아 있고 싶을 때","눈치 보지 않고 쉬어 가는 곳",["p3","c4","c5","c1"],{solo:"seat"})
  +ad()
  +shelf("해가 진 뒤에도 걷고 싶을 때","큰길과 불 켜진 길이 가까운 곳",["c5","c4","p1","p5"],{solo:"way"})
  +ad()
  +shelf("열차 할인을 받을 수 있는 지역","방문 인증을 하면 열차 할인쿠폰",["c2","s0","s1","s2","s3"],{light:true})}
-function ad(){return'<aside class="ad" aria-label="광고"><small>광고</small><span>광고 배너 영역</span></aside>'}
+function ad(){return''}
 /* 일정에 넣기: 날짜와 방법을 고른다. 넣은 장소는 담은 곳에도 들어간다 */
 var COURSE_T=[600,690,840,960];
 function keep(id){if(id&&!saved(id))S.saved.push(id)}
@@ -1643,7 +1642,7 @@ function courseView(x){
 function modalView(x){
  if(x.type==="course")return courseView(x);
  var on=saved(x.id),place=x.type==="place",at=place?placed(x.id):[];
- var h='<button class="vx" data-sx="1" aria-label="닫기">✕</button><div class="mwrap"><div class="vside">'+(S.from?'<button class="vback" data-open="'+S.from+'">← 코스로</button>':'<span class="ph">'+esc(x.name)+' 사진</span>');
+ var h='<button class="vx" data-sx="1" aria-label="닫기">✕</button><div class="mwrap"><div class="vside">'+(S.from?'<button class="vback" data-open="'+S.from+'">← 코스로</button>':editorialThumb(x,"ed-small"));
  h+='<div class="vhead"><small>'+x.region+', '+x.cat+'</small><h2 class="dname">'+esc(x.name)+'</h2><p>'+esc(x.hook)+'</p></div>';
  if(place)h+='<div class="vacts"><button class="vbtn'+(on?" on":"")+'" aria-label="'+(on?"담은 곳에서 빼기":"담기")+'" data-save="'+x.id+'">'+(on?"♥":"♡")+'</button><button class="vbtn solid" data-plan="'+x.id+'">일정에 넣기</button></div>';
  if(at.length)h+='<p class="vnote">일정에 있어요: '+at.map(function(a){return(a.day+1)+"일차 "+hm(a.t)}).join(", ")+'</p>';
@@ -1678,7 +1677,7 @@ function render(){
  $("#view").innerHTML=S.view==="explore"?home():S.view==="feed"?mosaic():S.view==="my"?myPage():S.view==="courses"?coursesPage():S.view==="live"?liveScreen():canvas();setTimeout(tour,0);
  Array.prototype.forEach.call(document.querySelectorAll(".cv3>.pane"),function(p,n){p.scrollTop=tops[n]||0});
  $("#cnt").textContent=S.saved.filter(function(id){return it(id).type==="place"}).length;$("#who").innerHTML=S.login?"나":'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';$("#who").classList.toggle("in",S.login);$("#who").classList.toggle("on",S.view==="my");
- $("#app").classList.toggle("phone",S.phone);$("#phoneBtn").classList.toggle("on",S.phone);
+ $("#app").classList.toggle("phone",S.phone);
  Array.prototype.forEach.call(document.querySelectorAll("#menu button"),function(b){b.classList.toggle("on",b.dataset.go===S.view)});
  var w=$("#sheetwrap");w.classList.toggle("on",!!S.sheet);setTimeout(nudge,0);
  if(S.sheet){var sh=$("#sheet"),cmp=S.sheet==="cmp",cm=sh.querySelector(".cmp2"),vm=sh.querySelector(".vmain"),mw=sh.querySelector(".mwrap"),mtop=mw&&sh.dataset.id===S.sheet?mw.scrollTop:0,top=sh.scrollTop,left=cm?cm.scrollLeft:0,vtop=vm&&sh.dataset.id===S.sheet?vm.scrollTop:0;
@@ -1798,7 +1797,6 @@ document.addEventListener("input",keepForm);document.addEventListener("change",k
 $("#q").addEventListener("input",function(e){S.q=e.target.value.trim();S.view="explore";S.pin=null;render()});
 $("#mok").addEventListener("click",function(){S.login=true;$("#shade").classList.remove("on");var f=S.pending;S.pending=null;if(f)f();else render()});
 $("#mcancel").addEventListener("click",function(){S.pending=null;$("#shade").classList.remove("on");toast("로그인하면 담기와 일정 넣기를 할 수 있어요")});
-$("#phoneBtn").addEventListener("click",function(){S.phone=!S.phone;render()});
 (function(){
  var a=S.seed,b=cloneDays(a);
  b[0].forEach(function(e){if(e.id==="p1"){e.id="c3";e.name="북경탕수육";e.t=690}if(e.id==="p3"){e.id="c5";e.name="제민천";e.d=40}});
