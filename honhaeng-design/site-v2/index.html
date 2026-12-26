@@ -841,6 +841,7 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
     <div class="toast" id="toast"></div>
   </div>
 </div>
+<script src="cover.js"></script>
 <script>
 (function(){
 var WD=["일","월","화","수","목","금","토"],BAND=["오전","점심","오후","저녁"],TIME=[10,12,15,18];
@@ -995,13 +996,10 @@ function courseShelf(){
  var l=ITEMS.filter(function(x){return x.type==="course"}).slice(0,4);
  return'<section class="shelf"><div class="shead2"><h2>코스</h2><button class="linkbtn" data-go="courses">전체 보기</button></div><p class="small sub">방문 순서까지 정해 둔 하루 일정이에요</p><div class="rail2">'+l.map(function(x){return pcard(x,"data-open")}).join("")+'</div></section>'}
 function route(x){return'<ol class="route">'+x.stops.map(function(id,i){return'<li><i>'+(i+1)+'</i>'+esc(it(id).name)+'</li>'}).join("")+'</ol>'}
-function editorialThumb(x,extra){
- return '<img class="ed-ambient" src="assets/leaf.jpg" alt="">';
-}
+function editorialThumb(x,extra){return coverSvg(x,ITEMS.indexOf(x),extra,esc)}
 function pcard(x,attr,o){
  o=o||{};var c=x.type==="course",n=ORDER.indexOf(x.id);
- var img=S.view==="explore"?'<span class="pimg ed-wrap">'+editorialThumb(x)+((c?'<span class="kind">코스 '+x.stops.length+'곳</span>':mark(x.id)))+'</span>':c?'<span class="pimg quad">'+x.stops.map(function(_,i){return'<u style="background:linear-gradient(155deg,'+TONE[(i+2)%7]+')"></u>'}).join("")+'<span class="kind">코스 '+x.stops.length+'곳</span>'+mark(x.id)+'</span>'
-  :'<span class="pimg" style="background:linear-gradient(155deg,'+TONE[(n+9)%7]+')"><span class="ph">사진</span>'+mark(x.id)+'</span>';
+ var img='<span class="pimg ed-wrap">'+editorialThumb(x)+(c?'<span class="kind">코스 '+x.stops.length+'곳</span>':mark(x.id))+'</span>';
  return'<button class="pcard" '+attr+'="'+x.id+'">'+img+(o.time?'<time>'+o.time+'</time>':'')+'<small>'+(c?x.region+', 코스':x.type==="support"?x.region:x.region+', '+x.cat)+'</small><b>'+esc(x.type==="place"||c?x.name:x.hook)+'</b><span class="h">'+esc(x.type==="support"?x.name:x.hook)+'</span>'+(o.why?'<span class="s">'+esc(o.why)+'</span>':c?'<span class="s">'+x.stops.map(function(id){return esc(it(id).name)}).join(" → ")+'</span>':'')+'</button>'}
 function shelf(title,note,ids,opt){
  opt=opt||{};var l=ids.map(it).filter(matchQ);if(!l.length)return"";

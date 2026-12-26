@@ -22,3 +22,5 @@ button,input,select,textarea{font-family:inherit}
 .home-view .pcard .pimg,.home-view .dcard .dpic{position:relative;display:block;flex:none;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:8px!important}
 .home-view .pimg .ed-ambient,.home-view .dpic .ed-ambient{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border:0;max-width:none}
 .home-view .dcard .dpic{padding:0}
+.ed-card{display:block;width:100%;height:100%}
+.pimg .kind,.pimg .mark{position:absolute;z-index:1}
