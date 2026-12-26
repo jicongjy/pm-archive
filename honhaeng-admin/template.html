@@ -75,6 +75,17 @@ dialog .actions{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
 #toast{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:4px;padding:6px 14px;display:none;z-index:5;max-width:90vw;text-align:center}
 .empty{padding:20px 0;color:var(--sub)}
 .thumb{display:grid;gap:8px}
+.fields .label{display:grid;grid-template-columns:60px minmax(0,1fr);gap:8px;align-items:start;color:var(--sub)}
+.swatches{display:flex;flex-wrap:wrap;gap:4px}
+.swatches button{display:flex;align-items:center;gap:2px;color:var(--text)}
+.swatches button.on{background:var(--blue-bg);border-color:var(--blue);font-weight:700}
+.swatches i{width:14px;height:14px;border:1px solid var(--line);border-radius:3px}
+.swatches i:last-of-type{margin-right:4px}
+.mini{width:120px}
+td.pname{width:100%;min-width:130px;white-space:normal}
+.ops{display:flex;flex-wrap:wrap;gap:4px;width:130px}
+.mini svg{display:block;width:100%;height:auto;border:1px solid var(--line)}
+td input[type=color]{width:48px;height:26px;padding:1px}
 .thumbGrid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:16px;align-items:start}
 .thumbGrid svg{display:block;width:100%;max-width:440px;height:auto;border:1px solid var(--line)}
 .thumbGrid input[type=color]{width:48px;height:26px;padding:1px}
@@ -87,7 +98,8 @@ dialog .actions{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
 <main class="shell">
   <header>
     <h1>혼행 운영자</h1>
-    <nav><button data-go="todo">할 일</button><button data-go="reports">신고</button><button data-go="list">코스</button><button data-go="places">장소</button><button data-go="guides">지원 안내</button><button data-go="banners">배너</button><button data-go="log">변경 이력</button></nav>
+    <nav><button data-go="todo">할 일</button><button data-go="reports">신고</button><button data-go="list">코스</button><button data-go="places">장소</button><button data-go="guides">지원 안내</button><button data-go="banners">배너</button>
+<button data-go="palettes">색 조합</button><button data-go="log">변경 이력</button></nav>
     <span class="sub">이 브라우저에만 저장됨</span>
     <button id="reset">초기화</button>
   </header>
@@ -118,7 +130,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 /* 저장소: 실제 DB의 함수(admin_courses, save_course, set_course_hidden)와 같은 규칙과 오류 이름을 쓴다 */
 const store = {
   read(){
-    const base = {courses: clone(SEED.courses), log: [], places: {}, guides: clone(SEED.guides), banners: [], reports: clone(SAMPLE.reports), hoursAnswers: clone(SAMPLE.hours)};
+    const base = {courses: clone(SEED.courses), log: [], places: {}, guides: clone(SEED.guides), banners: [], reports: clone(SAMPLE.reports), palettes: clone(PALETTES), hoursAnswers: clone(SAMPLE.hours)};
     try{ return Object.assign(base, JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){ return base; }
   },
   write(s){ localStorage.setItem(KEY, JSON.stringify(s)); },
@@ -326,7 +338,7 @@ function renderLog(){
 function render(){
   document.querySelectorAll('header nav button').forEach(b => b.classList.toggle('on', b.dataset.go === (page === 'edit' ? 'list' : page)));
   badge();
-  ({list: renderList, edit: renderEdit, log: renderLog, todo: renderTodo, reports: renderReports, places: renderPlaces, guides: () => renderForm('guides'), banners: () => renderForm('banners')})[page]();
+  ({list: renderList, edit: renderEdit, log: renderLog, todo: renderTodo, reports: renderReports, places: renderPlaces, guides: () => renderForm('guides'), banners: () => renderForm('banners'), palettes: renderPalettes})[page]();
 }
 
 function picker(day, index){

@@ -75,6 +75,17 @@ dialog .actions{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
 #toast{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:4px;padding:6px 14px;display:none;z-index:5;max-width:90vw;text-align:center}
 .empty{padding:20px 0;color:var(--sub)}
 .thumb{display:grid;gap:8px}
+.fields .label{display:grid;grid-template-columns:60px minmax(0,1fr);gap:8px;align-items:start;color:var(--sub)}
+.swatches{display:flex;flex-wrap:wrap;gap:4px}
+.swatches button{display:flex;align-items:center;gap:2px;color:var(--text)}
+.swatches button.on{background:var(--blue-bg);border-color:var(--blue);font-weight:700}
+.swatches i{width:14px;height:14px;border:1px solid var(--line);border-radius:3px}
+.swatches i:last-of-type{margin-right:4px}
+.mini{width:120px}
+td.pname{width:100%;min-width:130px;white-space:normal}
+.ops{display:flex;flex-wrap:wrap;gap:4px;width:130px}
+.mini svg{display:block;width:100%;height:auto;border:1px solid var(--line)}
+td input[type=color]{width:48px;height:26px;padding:1px}
 .thumbGrid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:16px;align-items:start}
 .thumbGrid svg{display:block;width:100%;max-width:440px;height:auto;border:1px solid var(--line)}
 .thumbGrid input[type=color]{width:48px;height:26px;padding:1px}
@@ -87,7 +98,8 @@ dialog .actions{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
 <main class="shell">
   <header>
     <h1>혼행 운영자</h1>
-    <nav><button data-go="todo">할 일</button><button data-go="reports">신고</button><button data-go="list">코스</button><button data-go="places">장소</button><button data-go="guides">지원 안내</button><button data-go="banners">배너</button><button data-go="log">변경 이력</button></nav>
+    <nav><button data-go="todo">할 일</button><button data-go="reports">신고</button><button data-go="list">코스</button><button data-go="places">장소</button><button data-go="guides">지원 안내</button><button data-go="banners">배너</button>
+<button data-go="palettes">색 조합</button><button data-go="log">변경 이력</button></nav>
     <span class="sub">이 브라우저에만 저장됨</span>
     <button id="reset">초기화</button>
   </header>
@@ -118,7 +130,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 /* 저장소: 실제 DB의 함수(admin_courses, save_course, set_course_hidden)와 같은 규칙과 오류 이름을 쓴다 */
 const store = {
   read(){
-    const base = {courses: clone(SEED.courses), log: [], places: {}, guides: clone(SEED.guides), banners: [], reports: clone(SAMPLE.reports), hoursAnswers: clone(SAMPLE.hours)};
+    const base = {courses: clone(SEED.courses), log: [], places: {}, guides: clone(SEED.guides), banners: [], reports: clone(SAMPLE.reports), palettes: clone(PALETTES), hoursAnswers: clone(SAMPLE.hours)};
     try{ return Object.assign(base, JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){ return base; }
   },
   write(s){ localStorage.setItem(KEY, JSON.stringify(s)); },
@@ -326,7 +338,7 @@ function renderLog(){
 function render(){
   document.querySelectorAll('header nav button').forEach(b => b.classList.toggle('on', b.dataset.go === (page === 'edit' ? 'list' : page)));
   badge();
-  ({list: renderList, edit: renderEdit, log: renderLog, todo: renderTodo, reports: renderReports, places: renderPlaces, guides: () => renderForm('guides'), banners: () => renderForm('banners')})[page]();
+  ({list: renderList, edit: renderEdit, log: renderLog, todo: renderTodo, reports: renderReports, places: renderPlaces, guides: () => renderForm('guides'), banners: () => renderForm('banners'), palettes: renderPalettes})[page]();
 }
 
 function picker(day, index){
@@ -489,6 +501,7 @@ const PALETTES = [
   { id: 'ink-paper', name: '검정과 흰색 (제안)', background: '#161616', accent: '#ffffff' },
   { id: 'paper-ink', name: '흰색과 검정 (제안)', background: '#ffffff', accent: '#161616' },
 ];
+PALETTES.splice(PALETTES.findIndex(p => p.id === 'paper-ink') >>> 0, 1);
 
 const THUMB = {"surface": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 1200\">\u003cpath d=\"M1600 1200H805V0H1600V1200ZM1183.44 391.25L1326.19 563.186L951.423 571.297L967.064 652.188L993.134 717.422L1050.49 761.781L1071.76 761.387L1060.92 785.266L1345.07 782.656L1330.87 756.584L1332.04 756.562L1384.18 709.594L1418.07 644.359L1433.71 560.859L1354.67 562.569L1363.32 555.641L1209.51 370.375L1183.44 391.25ZM1330.87 756.584L1071.76 761.387L1073.95 756.562L1329.43 753.953L1330.87 756.584ZM1376.36 641.75L1347.68 693.938L1305.97 720.031L1081.77 722.641L1055.7 709.594L1016.6 660.016L1000.96 610.438L1381.57 602.609L1376.36 641.75ZM1337.25 576.516L1326.19 563.186L1354.67 562.569L1337.25 576.516ZM1238.19 367.766L1381.57 555.641L1407.64 537.375L1264.26 346.891L1238.19 367.766ZM1066.13 417.344L1055.7 440.828L1040.06 469.531L1045.27 511.281L1073.95 503.453L1071.34 472.141L1092.2 446.047L1102.63 417.344L1084.38 391.25L1066.13 417.344ZM1131.3 391.25L1126.09 414.734L1110.45 440.828L1113.05 482.578L1141.73 477.359L1139.12 446.047L1157.37 422.562L1167.8 396.469L1149.55 372.984L1131.3 391.25Z\"/>\u003c/svg>", "logo": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 1200\">\u003cpath d=\"M1425 1032.71L1428.93 1029.5L1437.14 1030.57L1447.5 1028.43L1457.5 1028.79L1468.57 1027.36L1472.86 1030.93L1470 1040.57L1459.29 1042L1450 1041.29L1438.57 1043.79L1428.57 1042.36L1425 1032.71Z\"/>\u003cpath d=\"M1443.93 1047L1455 1046.29L1466.43 1049.86L1473.57 1057.71L1477.14 1068.79L1474.64 1080.93L1468.93 1089.14L1457.86 1096.29L1447.14 1097L1435 1093.07L1427.14 1085.21L1422.86 1074.5L1425 1062.71L1431.43 1053.79L1443.93 1047ZM1446.79 1060.93L1441.07 1063.07L1437.86 1068.07L1437.14 1073.79L1439.64 1079.14L1444.29 1082.71L1451.07 1083.43L1456.79 1081.29L1460.71 1077L1461.43 1070.93L1458.93 1065.57L1453.93 1061.64L1446.79 1060.93Z\"/>\u003c/svg>", "shapes": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 1200\">\u003cpath d=\"M706.256 129.866C738.635 260.106 554.607 354 401.046 354C247.486 354 123 245.205 123 111C123 -23.2052 247.486 -132 401.046 -132C554.607 -132 671.547 -9.74534 706.256 129.866Z\"/>\u003cpath d=\"M870.914 121.559C888.952 194.45 786.435 247 700.891 247C615.347 247 546 186.111 546 111C546 35.8893 615.347 -25 700.891 -25C786.435 -25 851.579 43.4224 870.914 121.559Z\"/>\u003cpath d=\"M278.914 340.559C296.952 413.45 194.435 466 108.891 466C23.3472 466 -46 405.111 -46 330C-46 254.889 23.3472 194 108.891 194C194.435 194 259.579 262.422 278.914 340.559Z\"/>\u003c/svg>", "icons": {"meal": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\">\u003cg xmlns=\"http://www.w3.org/2000/svg\" fill=\"#000000\">\n    \u003cpath fill-rule=\"evenodd\" d=\"M32 117 217 113 211 145 198 170 178 188 70 190 48 173 38 148ZM51 132 57 151 72 170 82 175 168 174 184 164 195 144 197 129Z\" />\n    \u003cpath d=\"M79 188 177 187 183 198 74 199Z M131 40 190 111 180 119 121 48Z M152 31 207 104 197 111 142 39Z\" />\n    \u003cpath d=\"M76 58 83 48 90 58 86 69 78 79 79 91 68 94 66 78 72 67Z M101 48 108 41 115 50 111 60 104 69 105 81 94 83 93 67 99 57Z\" />\n  \u003c/g>\n\u003c/svg>", "walk": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\">\u003cg xmlns=\"http://www.w3.org/2000/svg\" fill=\"#000000\">\n    \u003cpath d=\"M132 20 150 24 160 36 158 51 146 61 130 57 121 43 124 29Z\" />\n    \u003cpath d=\"M121 61 145 63 160 79 166 101 185 112 180 126 153 119 143 101 136 132 154 151 173 190 155 200 135 169 116 155 102 185 78 216 61 205 82 171 96 128 104 91 91 103 85 128 70 124 75 94 96 71Z\" />\n    \u003cpath d=\"M149 193 170 184 184 192 190 202 171 211 157 207Z M60 201 79 211 76 222 60 230 46 221Z\" />\n  \u003c/g>\n\u003c/svg>", "train": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\">\u003cpath xmlns=\"http://www.w3.org/2000/svg\" fill=\"#000000\" fill-rule=\"evenodd\" d=\"M52 55 71 36 172 34 196 51 204 77 203 166 186 184 171 185 187 207 172 215 148 186 104 186 83 215 68 207 84 184 69 183 51 165 48 78ZM72 68 73 112 181 112 181 70 170 58 84 59ZM78 136 72 141 73 153 82 158 91 154 92 143 86 137ZM165 136 158 141 159 153 168 158 177 154 178 143 173 137Z\" />\n  \u003cpath xmlns=\"http://www.w3.org/2000/svg\" fill=\"#000000\" d=\"M120 58 129 58 129 112 120 112Z M69 195 187 195 191 205 65 205Z\" />\n\u003c/svg>", "bookshop": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\">\u003cpath xmlns=\"http://www.w3.org/2000/svg\" fill=\"#000000\" fill-rule=\"evenodd\" d=\"M49 87 62 52 194 52 207 87 202 105 193 110 193 207 61 207 61 110 51 105ZM72 109 72 194 184 194 184 109 175 105 164 110 151 105 139 110 126 105 114 110 101 105 89 110 80 105ZM73 64 67 87 75 95 85 95 91 64ZM102 64 98 88 104 95 113 95 117 64ZM128 64 128 88 135 95 144 95 142 64ZM153 64 156 88 163 95 172 95 167 64ZM178 64 182 89 189 95 197 94 190 64Z\" />\n  \u003cpath xmlns=\"http://www.w3.org/2000/svg\" fill=\"#000000\" d=\"M84 130 91 129 91 175 84 175Z M96 125 104 125 104 175 96 175Z M110 133 117 131 120 175 113 175Z M130 124 138 124 138 175 130 175Z M145 127 152 126 156 175 148 175Z M161 121 169 121 169 175 161 175Z M78 176 177 176 177 184 78 184Z\" />\n\u003c/svg>", "river": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\">\u003cpath xmlns=\"http://www.w3.org/2000/svg\" fill=\"#000000\" d=\"M20 151 54 117 76 124 105 83 126 93 148 65 185 108 205 102 237 141 226 151 202 121 181 128 149 86 130 113 108 104 80 145 57 136 32 161Z\" />\n  \u003cpath xmlns=\"http://www.w3.org/2000/svg\" d=\"M16 184 44 176 68 182 92 172 116 179 141 169 165 177 188 169 211 176 239 165 M21 207 48 199 72 205 96 195 120 202 145 192 169 200 192 192 216 199 239 190\" fill=\"none\" stroke=\"#000000\" stroke-width=\"10\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" />\n\u003c/svg>"}};
 /* 코스 썸네일. 그리는 함수, 색 조합, 심볼은 honhaeng-redesign/thumbnail에서 만들 때 가져온다(THUMB) */
@@ -500,7 +513,7 @@ const thumbAssets = {photo: NO_PHOTO, font: THUMB_FONT, surface: svgOf(THUMB.sur
   icons: Object.fromEntries(Object.entries(THUMB.icons).map(([k,v]) => [k, svgOf(v)]))};
 const photoPlaces = c => [...new Set(c.places.map(x => x.place_id))].filter(id => P[id]?.photo);
 function thumbOf(c){
-  const t = {title:'', background: PALETTES[0].background, accent: PALETTES[0].accent, symbol:'original', x:0, y:0, scale:1, ...c.thumb};
+  const t = {title:'', background: palettes()[0].background, accent: palettes()[0].accent, symbol:'original', x:0, y:0, scale:1, ...c.thumb};
   const usable = photoPlaces(c);
   if(!usable.includes(t.place_id)) t.place_id = usable[0] || '';
   return t;
@@ -529,7 +542,6 @@ function drawThumb(){
 }
 function thumbSection(c){
   const t = thumbOf(c), pick = (list, cur) => list.map(([v,l]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`).join('');
-  const palette = PALETTES.find(p => p.background === t.background && p.accent === t.accent);
   const range = (key, label, min, max, step) => `<label>${label}<input type="range" data-th="${key}" min="${min}" max="${max}" step="${step}" value="${t[key]}"></label>`;
   return `<section class="thumb">
     <div class="day"><h3>썸네일</h3>${c.thumb ? '' : '<span class="sub">기본 모양</span>'}</div>
@@ -537,7 +549,7 @@ function thumbSection(c){
       <div class="fields">
         <label>제목<textarea data-th="title" rows="2" placeholder="비우면 코스 제목">${esc(t.title)}</textarea></label>
         <label>사진<select data-th="place_id">${photoPlaces(c).length ? pick(photoPlaces(c).map(id => [id, P[id].name]), t.place_id) : '<option value="">쓸 수 있는 사진 없음</option>'}</select></label>
-        <label>색 조합<select data-th="palette">${pick([...(palette ? [] : [['','직접 고름']]), ...PALETTES.map(p => [p.id, p.name])], palette?.id || '')}</select></label>
+        <div class="label"><span>색 조합</span>${paletteButtons(t)}</div>
         <label>배경색<input type="color" data-th="background" value="${t.background}"></label>
         <label>글자색<input type="color" data-th="accent" value="${t.accent}"></label>
         <label>심볼<select data-th="symbol">${pick(Object.entries(SYMBOL_LABEL), t.symbol)}</select></label>
@@ -549,12 +561,96 @@ function thumbSection(c){
 document.addEventListener('input', e => {
   const key = e.target.dataset.th; if(!key || !draft) return;
   const value = e.target.value;
-  if(key === 'palette'){
-    const p = PALETTES.find(x => x.id === value); if(!p) return;
+  draft.thumb = {...thumbOf(draft), [key]: ['x','y','scale'].includes(key) ? +value : value};
+  drawThumb(); markSwatch(); mark();
+});
+
+/* 색 조합. 맨 위 조합이 기본이고, 썸네일을 고치지 않은 코스는 기본을 따른다 */
+const palettes = () => store.read().palettes;
+const sameColor = (a, b) => a.background === b.background && a.accent === b.accent;
+const usingPalette = p => store.courses().filter(c => c.thumb && sameColor(c.thumb, p));
+const swatch = p => `<i style="background:${p.background}"></i><i style="background:${p.accent}"></i>`;
+function markSwatch(){
+  const t = thumbOf(draft), list = palettes();
+  document.querySelectorAll('[data-pal]').forEach(b => b.classList.toggle('on', sameColor(list.find(p => p.id === b.dataset.pal), t)));
+}
+function paletteButtons(t){
+  return `<div class="swatches">${palettes().map(p => `<button data-pal="${p.id}" class="${sameColor(p, t) ? 'on' : ''}">${swatch(p)}${esc(p.name)}</button>`).join('')}<button data-palsave>지금 색을 새 조합으로 저장</button></div>`;
+}
+function sample(p){
+  const c = store.courses()[0], t = thumbOf(c);
+  const art = createThumbnailSvg({title: wrapTitle(c.title).slice(0,4), background: p.background, accent: p.accent}, thumbAssets);
+  if(t.place_id) art.querySelector('image').setAttribute('href', P[t.place_id].photo);
+  return art;
+}
+function renderPalettes(){
+  const list = palettes();
+  $('#view').innerHTML = `<div class="filters"><h2>색 조합</h2><button class="main end" data-palact="add">조합 추가</button></div>
+    <div class="sub">맨 위가 기본 색이에요. 썸네일을 따로 고치지 않은 코스는 기본 색을 따라요.</div>
+    <div class="scroll"><table><thead><tr><th>미리보기</th><th>이름</th><th>배경색</th><th>글자색</th><th>고른 코스</th><th></th></tr></thead><tbody>${list.map((p,i) => `<tr>
+      <td><div class="mini" id="mini-${p.id}"></div></td>
+      <td class="pname"><input id="pn-${p.id}" value="${esc(p.name)}" aria-label="조합 이름" data-dirty>${i ? '' : ' <span class="tag blue">기본</span>'}</td>
+      <td><input type="color" id="pb-${p.id}" data-mini="${p.id}" value="${p.background}" aria-label="배경색" data-dirty></td>
+      <td><input type="color" id="pa-${p.id}" data-mini="${p.id}" value="${p.accent}" aria-label="글자색" data-dirty></td>
+      <td>${usingPalette(p).length}개</td>
+      <td><div class="ops"><button class="main" data-palact="save" data-id="${p.id}">저장</button> ${i ? `<button data-palact="first" data-id="${p.id}">기본으로</button>` : ''} ${list.length > 1 ? `<button class="danger" data-palact="del" data-id="${p.id}">삭제</button>` : ''}</div></td>
+    </tr>`).join('')}</tbody></table></div>`;
+  list.forEach(p => $('#mini-' + p.id).append(sample(p)));
+}
+const fields = id => ['pn-' + id, 'pb-' + id, 'pa-' + id];
+function changePalettes(what, title, run, say, saved){
+  keep(saved, () => { update(run, what, title); render(); });
+  toast(say);
+}
+function savePalette(id){
+  const old = palettes().find(p => p.id === id);
+  const next = {id, name: $('#pn-' + id).value.trim(), background: $('#pb-' + id).value, accent: $('#pa-' + id).value};
+  if(!next.name) return toast('조합 이름을 입력해 주세요');
+  const users = usingPalette(old).map(c => c.id);
+  const run = apply => changePalettes('색 조합 저장', next.name, s => {
+    Object.assign(s.palettes.find(p => p.id === id), next);
+    if(apply) s.courses.filter(c => users.includes(c.id)).forEach(c => Object.assign(c.thumb, {background: next.background, accent: next.accent}));
+  }, apply ? `조합과 코스 ${users.length}개의 색을 바꿨어요` : '저장했어요', k => fields(id).includes(k));
+  if(sameColor(old, next) || !users.length) return run(false);
+  const d = $('#dialog');
+  d.innerHTML = `<h3>이 색을 쓰는 코스 ${users.length}개도 바꿀까요?</h3><p class="info">조합만 저장하면 코스는 지금 색을 그대로 써요</p><div class="actions"><button data-x>취소</button><button data-only>조합만 저장</button><button class="main" data-y>코스도 바꾸기</button></div>`;
+  d.querySelector('[data-x]').onclick = () => d.close();
+  d.querySelector('[data-only]').onclick = () => { d.close(); run(false); };
+  d.querySelector('[data-y]').onclick = () => { d.close(); run(true); };
+  d.showModal();
+}
+document.addEventListener('input', e => {
+  const id = e.target.dataset.mini; if(!id) return;
+  $('#mini-' + id).replaceChildren(sample({background: $('#pb-' + id).value, accent: $('#pa-' + id).value}));
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const {pal, palact, id} = b.dataset;
+  if(pal){
+    const p = palettes().find(x => x.id === pal);
     draft.thumb = {...thumbOf(draft), background: p.background, accent: p.accent};
     $('[data-th=background]').value = p.background; $('[data-th=accent]').value = p.accent;
-  }else draft.thumb = {...thumbOf(draft), [key]: ['x','y','scale'].includes(key) ? +value : value};
-  drawThumb(); mark();
+    drawThumb(); markSwatch(); mark();
+  }else if('palsave' in b.dataset){
+    const t = thumbOf(draft);
+    if(palettes().some(p => sameColor(p, t))) return toast('이미 있는 색 조합이에요');
+    const item = {id: 'p' + Date.now(), name: `새 조합 ${palettes().length + 1}`, background: t.background, accent: t.accent};
+    update(s => s.palettes.push(item), '색 조합 추가', item.name);
+    $('[data-palsave]').parentElement.outerHTML = paletteButtons(t); mark();
+    toast('저장했어요. 이름은 색 조합 메뉴에서 바꿀 수 있어요');
+  }else if(palact === 'add'){
+    const item = {id: 'p' + Date.now(), name: `새 조합 ${palettes().length + 1}`, background: '#161616', accent: '#ffffff'};
+    changePalettes('색 조합 추가', item.name, s => s.palettes.push(item), '추가했어요. 색을 고르고 저장해 주세요');
+  }else if(palact === 'save') savePalette(id);
+  else if(palact === 'first'){
+    const p = palettes().find(x => x.id === id);
+    ask(`${p.name}을(를) 기본 색으로 할까요?`, '썸네일을 따로 고치지 않은 코스의 색이 모두 바뀌어요', '기본으로', () =>
+      changePalettes('기본 색 변경', p.name, s => s.palettes.sort((a,b) => (b.id === id) - (a.id === id)), '기본 색을 바꿨어요'));
+  }else if(palact === 'del'){
+    const p = palettes().find(x => x.id === id);
+    ask('이 색 조합을 삭제할까요?', '이 색을 이미 쓰는 코스는 그대로예요', '삭제', () =>
+      changePalettes('색 조합 삭제', p.name, s => s.palettes = s.palettes.filter(x => x.id !== id), '삭제했어요', k => fields(id).includes(k)));
+  }
 });
 
 /* 할 일, 신고, 장소, 지원 안내, 배너. template.html의 store, ask, toast, esc를 함께 쓴다 */

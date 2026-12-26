@@ -82,6 +82,8 @@ def thumbnail_code():
     head = js[:js.index("async function checkedFetch")]
     draw = js[js.index("function addPaths"):]
     palettes = (THUMB / "palettes.js").read_text(encoding="utf-8").replace("export const palettes", "const PALETTES")
+    # 제목은 사진 위에 놓여 글자색이 어두우면 안 보인다. 그 조합은 넣지 않는다
+    palettes += "PALETTES.splice(PALETTES.findIndex(p => p.id === 'paper-ink') >>> 0, 1);\n"
     read = lambda p: (THUMB / "assets" / p).read_text(encoding="utf-8")
     assets = {"surface": read("graphics/original-surface.svg"), "logo": read("graphics/brand-mark.svg"), "shapes": read("graphics/organic-shapes.svg"),
               "icons": {n: read(f"symbols/{n}.svg") for n in ["meal", "walk", "train", "bookshop", "river"]}}
