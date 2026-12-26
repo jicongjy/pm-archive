@@ -49,8 +49,9 @@ function applyHidden(){
 
 const TONE = {new:'red', temp:'orange', hidden:'', kept:'green'};
 function badge(){
-  const n = store.read().reports.filter(r => r.status === 'new').length;
-  $('header [data-go=reports]').innerHTML = '신고' + (n ? `<span class="count">${n}</span>` : '');
+  const s = store.read(), count = n => n ? `<span class="count">${n}</span>` : '';
+  $('header [data-go=reports]').innerHTML = '신고' + count(s.reports.filter(r => r.status === 'new').length);
+  $('header [data-go=hours]').innerHTML = '영업시간 제보' + count(s.hoursAnswers.filter(h => !h.checked).length);
 }
 
 /* 할 일 */
@@ -72,9 +73,15 @@ function renderTodo(){
     ['영업시간 불일치 제보', hours.length, 'hours', '확인 후 장소의 영업시간을 수정해요']
   ];
   $('#view').innerHTML = `<div class="filters"><h2>할 일</h2></div>` + table(['할 일','건수','처리 방법',''],
-    rows.map(([name, n, to, how]) => `<tr class="${n ? 'hot' : ''}"><td>${name}</td><td>${n ? `<span class="tag ${to === 'reports' || to === 'list' ? 'red' : 'orange'}">${n}건</span>` : '<span class="tag">없음</span>'}</td><td class="wide">${how}</td><td>${to === 'hours' ? '' : to === 'review' ? '<button data-act="toReview">바로가기</button>' : `<button data-go="${to}">바로가기</button>`}</td></tr>`), '')
-    + (hours.length ? `<div class="filters"><h3>영업시간 불일치 제보</h3></div>` + table(['장소','지역','방문 시점','',''],
-      hours.map(h => `<tr><td class="wide">${esc(P[h.place_id]?.name || h.name)}</td><td>${esc(P[h.place_id]?.region || '')}</td><td>${esc(h.when)}</td><td>${P[h.place_id] ? `<button data-act="place" data-id="${h.place_id}">영업시간 수정</button>` : ''}</td><td><button data-act="hoursDone" data-id="${h.id}">확인 완료</button></td></tr>`), '') : '');
+    rows.map(([name, n, to, how]) => `<tr class="${n ? 'hot' : ''}"><td>${name}</td><td>${n ? `<span class="tag ${to === 'reports' || to === 'list' ? 'red' : 'orange'}">${n}건</span>` : '<span class="tag">없음</span>'}</td><td class="wide">${how}</td><td>${to === 'review' ? '<button data-act="toReview">바로가기</button>' : `<button data-go="${to}">바로가기</button>`}</td></tr>`), '');
+}
+
+/* 영업시간 제보 */
+function renderHours(){
+  const list = store.read().hoursAnswers.filter(h => !h.checked);
+  $('#view').innerHTML = `<div class="filters"><h2>영업시간 제보</h2><span class="sub">총 ${list.length}건 (예시 데이터)</span></div>
+    <div class="sub">후기에서 영업시간이 안내와 달랐다고 답한 장소예요.</div>`
+    + table(['장소','지역','방문 시점',''], list.map(h => `<tr><td class="wide">${esc(P[h.place_id]?.name || h.name)}</td><td>${esc(P[h.place_id]?.region || '')}</td><td>${esc(h.when)}</td><td>${P[h.place_id] ? `<button data-act="place" data-id="${h.place_id}">영업시간 수정</button> ` : ''}<button data-act="hoursDone" data-id="${h.id}">확인 완료</button></td></tr>`), '확인할 제보가 없어요');
 }
 
 /* 신고 */

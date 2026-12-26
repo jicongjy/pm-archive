@@ -79,7 +79,7 @@ function sample(p){
 }
 function renderPalettes(){
   const list = palettes();
-  $('#view').innerHTML = `<div class="filters"><h2>색 조합</h2><button class="main end" data-palact="add">조합 추가</button></div>
+  $('#view').innerHTML = `<div class="filters"><h2>썸네일 색</h2><button class="main end" data-palact="add">조합 추가</button></div>
     <div class="sub">맨 위가 기본 색이에요. 썸네일을 따로 고치지 않은 코스는 기본 색을 따라요.</div>
     <div class="scroll"><table><thead><tr><th>미리보기</th><th>이름</th><th>배경색</th><th>글자색</th><th>고른 코스</th><th></th></tr></thead><tbody>${list.map((p,i) => `<tr>
       <td><div class="mini" id="mini-${p.id}"></div></td>
@@ -131,7 +131,7 @@ document.addEventListener('click', e => {
     const item = {id: 'p' + Date.now(), name: `새 조합 ${palettes().length + 1}`, background: t.background, accent: t.accent};
     update(s => s.palettes.push(item), '색 조합 추가', item.name);
     $('[data-palsave]').parentElement.outerHTML = paletteButtons(t); mark();
-    toast('저장했어요. 이름은 색 조합 메뉴에서 바꿀 수 있어요');
+    toast('저장했어요. 이름은 썸네일 색 메뉴에서 바꿀 수 있어요');
   }else if(palact === 'add'){
     const item = {id: 'p' + Date.now(), name: `새 조합 ${palettes().length + 1}`, background: '#161616', accent: '#ffffff'};
     changePalettes('색 조합 추가', item.name, s => s.palettes.push(item), '추가했어요. 색을 고르고 저장해 주세요');
