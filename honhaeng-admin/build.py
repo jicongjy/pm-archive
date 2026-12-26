@@ -25,6 +25,9 @@ def key(name):
 
 
 ALIAS = {"장호해변과 장호항": "장호해변\u00b7장호항"}
+# 장소 원자료와 썸네일 폴더는 깃허브에 없다. 새로 받은 곳에서는 이미 만든 화면의 것을 다시 쓴다
+FULL = RAW.is_dir() and THUMB.is_dir()
+
 places, by_name = {}, {}
 for f in sorted(RAW.glob("*.json")):
     d = json.loads(f.read_text(encoding="utf-8"))
@@ -76,6 +79,14 @@ for name, regions, _, line, end in re.findall(r"^\| \*\*(.+?)\*\* \| (.*?) \| (.
 
 data = PHONE.sub("", json.dumps({"places": places, "courses": courses, "guides": guides}, ensure_ascii=False, separators=(",", ":"))).replace("<", "\\u003c").replace("\u00b7", ", ")
 
+def previous():
+    """이미 만든 화면에서 자료와 썸네일 그리기 부분을 꺼낸다."""
+    old = OUT.read_text(encoding="utf-8")
+    start = old.index("const SEED = ") + len("const SEED = ")
+    code = old[old.index("const createThumbnailSvg"):old.index("/* 코스 썸네일")]
+    return old[start:old.index(";\n", start)], code
+
+
 def thumbnail_code():
     """렌더러에서 파일을 불러오는 부분은 빼고, 그리는 부분만 가져온다."""
     js = (THUMB / "renderer.js").read_text(encoding="utf-8")
@@ -89,13 +100,21 @@ def thumbnail_code():
               "icons": {n: read(f"symbols/{n}.svg") for n in ["meal", "walk", "train", "bookshop", "river"]}}
     body = (head + draw).replace("export function", "function")
     return (f"const createThumbnailSvg = (() => {{\n{body}\nreturn createThumbnailSvg;\n}})();\n{palettes}\n"
-            f"const THUMB = {json.dumps(assets, ensure_ascii=False).replace('<', chr(92) + 'u003c')};\n"
-            + (ROOT / "honhaeng-admin/thumb.js").read_text(encoding="utf-8"))
+            f"const THUMB = {json.dumps(assets, ensure_ascii=False).replace('<', chr(92) + 'u003c')};\n")
 
 
-html = (ROOT / "honhaeng-admin/template.html").read_text(encoding="utf-8").replace("/*DATA*/null", data).replace("/*THUMB*/", thumbnail_code()).replace("/*MORE*/", (ROOT / "honhaeng-admin/more.js").read_text(encoding="utf-8"))
+if FULL:
+    code = thumbnail_code()
+else:
+    data, code = previous()
+code += (ROOT / "honhaeng-admin/thumb.js").read_text(encoding="utf-8")
+
+html = (ROOT / "honhaeng-admin/template.html").read_text(encoding="utf-8").replace("/*DATA*/null", data).replace("/*THUMB*/", code).replace("/*MORE*/", (ROOT / "honhaeng-admin/more.js").read_text(encoding="utf-8"))
 assert "\u00b7" not in html and not PHONE.search(html)
 OUT.write_text(html, encoding="utf-8")
-print(f"코스 {len(courses)}개, 장소 {len(places)}곳, {OUT.stat().st_size // 1024}KB")
-print(f"지원 안내 {len(guides)}개")
-print("장소를 못 찾은 코스:", missing or "없음")
+if FULL:
+    print(f"코스 {len(courses)}개, 장소 {len(places)}곳, {OUT.stat().st_size // 1024}KB")
+    print(f"지원 안내 {len(guides)}개")
+    print("장소를 못 찾은 코스:", missing or "없음")
+else:
+    print(f"화면 코드만 다시 만듦, {OUT.stat().st_size // 1024}KB. 코스와 장소 자료는 이전 것 그대로")
