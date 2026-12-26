@@ -75,3 +75,7 @@ GitHub Actions 예약(`.github/workflows/honhaeng-sync.yml`)은 꺼 두었다. 2
 ## 006_thumbnail.sql (실제 DB 적용 전)
 
 코스 썸네일 값(사진으로 쓸 장소, 색, 심볼, 위치, 제목). 005를 실행한 다음에 한 번만 실행한다. 임시 DB 시험 9개 통과.
+
+## 007_palettes.sql (실제 DB 적용 전)
+
+썸네일 색 조합 표와 저장, 기본 지정, 삭제. 006을 실행한 다음에 한 번만 실행한다. 임시 DB 시험 14개 통과.
