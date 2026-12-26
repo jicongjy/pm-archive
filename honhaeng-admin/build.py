@@ -9,7 +9,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOC = ROOT / "docs/261224_혼행_코스와제목_홍지영.md"
 RAW = ROOT / "honhaeng-research/261224/places_raw"
 OUT = ROOT / "docs/261224_혼행_운영자화면_홍지영.html"
-THUMB = ROOT / "honhaeng-redesign/thumbnail"
+# 이 저장소 안이나 옆에 받아 둔 honhaeng-helper에서 찾는다
+THUMB = next((d for d in (ROOT / "honhaeng-redesign/thumbnail", ROOT.parent / "honhaeng-helper/thumbnail") if d.is_dir()), ROOT / "honhaeng-redesign/thumbnail")
 KIND = {"12": "볼거리", "14": "문화시설", "15": "축제", "25": "길", "28": "레포츠", "32": "숙소", "38": "가게", "39": "음식점"}
 WHEN = {"아침": 480, "오전": 600, "점심": 720, "오후": 840, "저녁": 1080, "밤": 1200}
 PHONE = re.compile(r"(?<![\d.])0\d{1,2}[- )]\d{3,4}[- ]\d{4}(?!\d)")
@@ -26,9 +27,15 @@ def key(name):
 
 ALIAS = {"장호해변과 장호항": "장호해변\u00b7장호항"}
 # 장소 원자료와 썸네일 폴더는 깃허브에 없다. 새로 받은 곳에서는 이미 만든 화면의 것을 다시 쓴다
-FULL = RAW.is_dir() and THUMB.is_dir()
+HAS_RAW, HAS_THUMB = RAW.is_dir(), THUMB.is_dir()
 
 places, by_name = {}, {}
+if not HAS_RAW:  # 코스와 지원 안내 문서의 변경은 이 자료로도 반영된다. 새 장소만 못 넣는다
+    old = OUT.read_text(encoding="utf-8")
+    start = old.index("const SEED = ") + len("const SEED = ")
+    places = json.loads(old[start:old.index(";\n", start)])["places"]
+    for pid, p in places.items():
+        by_name.setdefault((p["region"], key(p["name"])), pid)
 for f in sorted(RAW.glob("*.json")):
     d = json.loads(f.read_text(encoding="utf-8"))
     region = d["region"] if isinstance(d["region"], str) else f.stem
@@ -79,12 +86,10 @@ for name, regions, _, line, end in re.findall(r"^\| \*\*(.+?)\*\* \| (.*?) \| (.
 
 data = PHONE.sub("", json.dumps({"places": places, "courses": courses, "guides": guides}, ensure_ascii=False, separators=(",", ":"))).replace("<", "\\u003c").replace("\u00b7", ", ")
 
-def previous():
-    """이미 만든 화면에서 자료와 썸네일 그리기 부분을 꺼낸다."""
+def previous_thumbnail():
+    """이미 만든 화면에서 썸네일 그리기 부분을 꺼낸다."""
     old = OUT.read_text(encoding="utf-8")
-    start = old.index("const SEED = ") + len("const SEED = ")
-    code = old[old.index("const createThumbnailSvg"):old.index("/* 코스 썸네일")]
-    return old[start:old.index(";\n", start)], code
+    return old[old.index("const createThumbnailSvg"):old.index("/* 코스 썸네일")]
 
 
 def thumbnail_code():
@@ -103,18 +108,16 @@ def thumbnail_code():
             f"const THUMB = {json.dumps(assets, ensure_ascii=False).replace('<', chr(92) + 'u003c')};\n")
 
 
-if FULL:
-    code = thumbnail_code()
-else:
-    data, code = previous()
+code = thumbnail_code() if HAS_THUMB else previous_thumbnail()
 code += (ROOT / "honhaeng-admin/thumb.js").read_text(encoding="utf-8")
 
 html = (ROOT / "honhaeng-admin/template.html").read_text(encoding="utf-8").replace("/*DATA*/null", data).replace("/*THUMB*/", code).replace("/*MORE*/", (ROOT / "honhaeng-admin/more.js").read_text(encoding="utf-8"))
 assert "\u00b7" not in html and not PHONE.search(html)
 OUT.write_text(html, encoding="utf-8")
-if FULL:
-    print(f"코스 {len(courses)}개, 장소 {len(places)}곳, {OUT.stat().st_size // 1024}KB")
-    print(f"지원 안내 {len(guides)}개")
-    print("장소를 못 찾은 코스:", missing or "없음")
-else:
-    print(f"화면 코드만 다시 만듦, {OUT.stat().st_size // 1024}KB. 코스와 장소 자료는 이전 것 그대로")
+print(f"코스 {len(courses)}개, 장소 {len(places)}곳, {OUT.stat().st_size // 1024}KB")
+print(f"지원 안내 {len(guides)}개")
+print("장소를 못 찾은 코스:", missing or "없음")
+if not HAS_RAW:
+    print("장소 원자료가 없어 장소 정보는 이전 화면의 것을 썼음")
+if not HAS_THUMB:
+    print("썸네일 폴더가 없어 썸네일 그리기는 이전 화면의 것을 썼음")
