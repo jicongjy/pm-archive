@@ -31,7 +31,9 @@ begin
   if tg_op = 'UPDATE' and new.user_id is not distinct from old.user_id
      and new.place_id is not distinct from old.place_id
      and new.collection_id is not distinct from old.collection_id
-     and new.visit_month = old.visit_month and new.visit_day is not distinct from old.visit_day then
+     and new.visit_month = old.visit_month and new.visit_day is not distinct from old.visit_day
+     -- 작성자가 글이나 답을 고치면 검사를 그대로 받는다
+     and new.body is not distinct from old.body and new.answers is not distinct from old.answers then
     return new;
   end if;
   -- 가려진 장소에는 새 후기를 받지 않는다
