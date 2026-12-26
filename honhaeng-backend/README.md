@@ -28,6 +28,8 @@ SQL Editor에 파일 전체를 붙여 넣고 한 번 실행한다. 쓴 후기가
 
 ## 바뀐 장소 매일 받기
 
+2026-12-27부터 Supabase에서도 매일 04:30에 받는다([설정과 끄는 법](functions/sync-places/README.md)). 아래 Mac 예약은 Supabase 쪽이 며칠 잘 도는 것을 확인한 뒤 끈다.
+
 `sync_places.py`가 지난 성공일 하루 전부터 오늘까지 바뀐 곳만 받아 반영한다. 내려간 곳은 지우지 않고 가린다. 직접 실행: `python3 honhaeng-backend/sync_places.py`
 
 자동 실행은 개발용 Mac의 예약(매일 10:00)이다. 잠자던 Mac은 깨어날 때 실행하고, 전원이 꺼져 있던 날의 변경은 다음 실행 때 함께 받는다.
