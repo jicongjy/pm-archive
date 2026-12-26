@@ -100,7 +100,10 @@ function messages(r){
   if(r.status === 'kept') return [['신고한 사람에게', `신고하신 후기를 확인한 결과 게시를 유지해요. 사유: ${r.note || '(처리 사유를 입력해 주세요)'}`]];
   return [];
 }
+// 지금 그 후기가 가려져 있는지. 같은 후기의 다른 신고까지 함께 본다
+const blindOf = (s, r) => sameReview(s, r).find(x => ['hidden','temp'].includes(x.status));
 function renderReport(s, r){
+  const blind = blindOf(s, r);
   const others = s.reports.filter(x => x.review.author === r.review.author && x.review.id !== r.review.id && ['hidden','temp'].includes(x.status));
   $('#view').innerHTML = `<div class="edit">
     <div><button data-act="back">목록으로</button></div>
@@ -112,20 +115,28 @@ function renderReport(s, r){
     <div class="fields"><label>처리 사유<textarea id="note" rows="2" data-dirty>${esc(r.note)}</textarea></label></div>
     <div class="filters">
       <button class="main" data-act="handle" data-id="hidden">블라인드</button>
-      <button class="danger" data-act="handle" data-id="temp">임시 블라인드 (30일)</button>
-      ${['hidden','temp'].includes(r.status) ? '' : '<button data-act="handle" data-id="kept">게시 유지</button>'}
-      ${['hidden','temp'].includes(r.status) ? '<button data-act="handle" data-id="kept">블라인드 해제</button>' : ''}
+      ${blind?.status === 'hidden' ? '' : `<button class="danger" data-act="handle" data-id="temp">${blind ? `임시 블라인드 유지 (${blind.until}까지)` : '임시 블라인드 (30일)'}</button>`}
+      <button data-act="handle" data-id="kept">${blind ? '블라인드 해제' : '게시 유지'}</button>
     </div>
     ${messages(r).length ? `<h3>처리 결과 안내 문구</h3>` + table(['받는 사람','문구',''], messages(r).map(([who, text]) => `<tr><td>${who}</td><td class="wide">${esc(text)}</td><td><button data-act="copy" data-id="${esc(text)}">복사</button></td></tr>`), '') + `<div><button data-act="notified" ${r.notified ? 'disabled' : ''}>발송 완료</button></div>` : ''}
   </div>`;
 }
 function handle(state){
-  const r = store.read().reports.find(x => x.id === sel), note = $('#note').value.trim();
+  const s = store.read(), r = s.reports.find(x => x.id === sel), note = $('#note').value.trim();
   if(state === 'kept' && !note) return toast('처리 사유를 입력해 주세요');
-  const n = sameReview(store.read(), r).length;
-  update(s => sameReview(s, r).forEach(x => { x.status = state; x.note = note; x.handled = today(); x.notified = ''; x.until = state === 'temp' ? addDays(today(), 30) : ''; }),
-    STATE[state], '후기 신고: ' + r.review.place, '');
-  render(); toast(n > 1 ? `같은 후기의 신고 ${n}건을 함께 처리했어요` : '처리했어요');
+  const n = sameReview(s, r).length;
+  // 이미 임시 블라인드 중이면 처음 만료일을 그대로 둔다. 다시 눌러도 30일이 늘지 않는다
+  const blind = blindOf(s, r);
+  const until = state !== 'temp' ? '' : blind?.status === 'temp' ? blind.until : addDays(today(), 30);
+  const run = () => {
+    update(s => sameReview(s, r).forEach(x => { x.status = state; x.note = note; x.handled = today(); x.notified = ''; x.until = until; }),
+      STATE[state], '후기 신고: ' + r.review.place, '');
+    render(); toast(n > 1 ? `같은 후기의 신고 ${n}건을 함께 처리했어요` : '처리했어요');
+  };
+  if(state === 'kept') return run();
+  const body = (state === 'temp' ? `${until}까지 이용자 화면에 노출되지 않아요` : '이용자 화면에서 바로 사라져요. 나중에 해제할 수 있어요')
+    + (n > 1 ? `\n같은 후기의 신고 ${n}건도 함께 처리돼요` : '');
+  ask(state === 'temp' ? '이 후기를 임시 블라인드할까요?' : '이 후기를 블라인드할까요?', body, STATE[state], run);
 }
 
 /* 장소 */

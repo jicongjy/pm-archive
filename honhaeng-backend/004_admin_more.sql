@@ -89,10 +89,15 @@ begin
   select jsonb_build_object('hidden', v.hidden, 'temp_until', v.temp_until) into old
     from public.reviews v where v.id = p_review for update;
   if not found then raise exception 'not_found'; end if;
+  -- 블라인드한 글을 임시 블라인드로 바꾸지 않는다. 먼저 해제해야 한다
+  if p_status = 'temp' and (old->>'hidden')::boolean and old->>'temp_until' is null then
+    raise exception 'already_hidden';
+  end if;
   update public.reviews set
     hidden = p_status <> 'kept',
     hidden_at = case when p_status = 'kept' then null else coalesce(hidden_at, now()) end,
-    temp_until = case when p_status = 'temp' then (now() at time zone 'Asia/Seoul')::date + 30 end
+    -- 이미 임시 블라인드 중이면 처음 만료일을 그대로 둔다
+    temp_until = case when p_status = 'temp' then coalesce(temp_until, (now() at time zone 'Asia/Seoul')::date + 30) end
   where id = p_review;
   update public.reports set status = p_status, note = nullif(btrim(p_note), ''), handled_at = now(), notified_at = null
   where review_id = p_review;
