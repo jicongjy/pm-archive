@@ -376,6 +376,23 @@ const link = (act, id, text) => `<button class="open" data-act="${act}" data-id=
 let formDirty = false, sel = null;
 const mf = {reportState:'', placeRegion:REGIONS[0], placeQuery:''};
 
+/* 다시 그려도 아직 저장하지 않은 입력은 남긴다. saved: 방금 저장한 칸 */
+const fieldKey = el => el.id || (el.dataset.h && 'h:' + el.dataset.h) || (el.dataset.r && 'r:' + el.dataset.r);
+const changed = el => el.type === 'checkbox' ? el.checked !== el.defaultChecked
+  : el.tagName === 'SELECT' ? el.selectedIndex !== Math.max(0, [...el.options].findIndex(o => o.defaultSelected))
+  : el.value !== el.defaultValue;
+function keep(saved, run){
+  const kept = [...document.querySelectorAll('#view input, #view select, #view textarea')]
+    .filter(el => fieldKey(el) && changed(el) && !saved?.(fieldKey(el)))
+    .map(el => [fieldKey(el), el.type === 'checkbox' ? el.checked : el.value]);
+  run();
+  document.querySelectorAll('#view input, #view select, #view textarea').forEach(el => {
+    const hit = kept.find(([k]) => k === fieldKey(el)); if(!hit) return;
+    if(el.type === 'checkbox') el.checked = hit[1]; else el.value = hit[1];
+    if('dirty' in el.dataset) formDirty = true;
+  });
+}
+
 function update(run, what, title, region){
   const s = store.read();
   run(s);
@@ -509,10 +526,14 @@ function renderPlace(id){
     <div class="filters"><button class="main" data-act="saveHours">영업시간 저장</button>${e.hours ? '<button data-act="delHours">확인한 영업시간 삭제</button>' : ''}</div>
   </div>`;
 }
-function placeUpdate(id, what, run, say){
-  update(s => { const e = s.places[id] ||= {}; run(e); }, what, P[id].name, P[id].region);
-  applyHidden(); render(); toast(say);
+function placeUpdate(id, what, run, say, saved){
+  keep(saved, () => {
+    update(s => { const e = s.places[id] ||= {}; run(e); }, what, P[id].name, P[id].region);
+    applyHidden(); render();
+  });
+  toast(say);
 }
+const isHours = k => k.startsWith('h:'), isFact = k => ['fi','fv','fd','fm'].includes(k);
 function saveHours(){
   const rows = [];
   for(const d of [0,1,2,3,4,5,6]){
@@ -525,7 +546,7 @@ function saveHours(){
     rows.push({weekday:d, opens, closes, breakStart:bs, breakEnd:be});
   }
   if(!rows.length) return toast('영업 요일을 하루 이상 입력해 주세요');
-  placeUpdate(sel, '영업시간 저장', e => e.hours = rows, '저장했어요. 공공데이터보다 먼저 적용돼요');
+  placeUpdate(sel, '영업시간 저장', e => e.hours = rows, '저장했어요. 공공데이터보다 먼저 적용돼요', isHours);
 }
 
 /* 지원 안내와 배너: 같은 방식의 목록과 입력 */
@@ -585,9 +606,9 @@ document.addEventListener('click', e => {
   else if(act === 'place'){ page = 'places'; sel = id; stay(); }
   else if(act === 'handle') handle(id);
   else if(act === 'copy') navigator.clipboard.writeText(id).then(() => toast('복사했어요'), () => toast('복사하지 못했어요. 문구를 끌어서 복사해 주세요'));
-  else if(act === 'notified'){ const r = store.read().reports.find(x => x.id === sel); update(s => sameReview(s, r).forEach(x => x.notified = today()), '결과 발송', '후기 신고: ' + r.review.place); render(); }
+  else if(act === 'notified'){ const r = store.read().reports.find(x => x.id === sel); keep(null, () => { update(s => sameReview(s, r).forEach(x => x.notified = today()), '결과 발송', '후기 신고: ' + r.review.place); render(); }); }
   else if(act === 'hoursDone'){ const h = store.read().hoursAnswers.find(x => x.id === id); update(s => s.hoursAnswers.find(x => x.id === id).checked = true, '영업시간 답 확인', P[h.place_id]?.name || h.name); render(); }
-  else if(act === 'saveCat') placeUpdate(sel, '노출 분류 저장', x => x.category = $('#cat').value, '저장했어요');
+  else if(act === 'saveCat') { const value = $('#cat').value; placeUpdate(sel, '노출 분류 저장', x => x.category = value, '저장했어요', k => k === 'cat'); }
   else if(act === 'hidePlace'){
     const hidden = !store.read().places[sel]?.hidden, n = store.courses().filter(c => c.places.some(x => x.place_id === sel)).length;
     const run = () => placeUpdate(sel, hidden ? '장소 숨김' : '장소 노출', x => x.hidden = hidden, hidden ? '숨겼어요' : '노출했어요');
@@ -598,14 +619,14 @@ document.addEventListener('click', e => {
     if(!value) return toast('확인한 내용을 입력해 주세요');
     if(!checked_on || !method) return toast('확인일과 확인 방법을 선택해 주세요');
     if(checked_on > today()) return toast('확인일은 오늘까지만 선택할 수 있어요');
-    placeUpdate(sel, '확인한 정보 저장', x => (x.facts ||= {})[k] = {value, checked_on, method}, '저장했어요');
+    placeUpdate(sel, '확인한 정보 저장', x => (x.facts ||= {})[k] = {value, checked_on, method}, '저장했어요', isFact);
   }
   else if(act === 'delFact') ask('확인한 정보를 삭제할까요?', ITEM[id], '삭제', () => placeUpdate(sel, '확인 정보 삭제', x => delete x.facts[id], '삭제했어요'));
   else if(act === 'copyMon'){ for(const k of ['opens','closes','breakStart','breakEnd']){ const v = $(`[data-h="1-${k}"]`).value; for(const d of [0,2,3,4,5,6]) $(`[data-h="${d}-${k}"]`).value = v; } formDirty = true; }
   else if(act === 'saveHours') saveHours();
-  else if(act === 'delHours') ask('확인한 영업시간을 삭제할까요?', '공공데이터 영업시간이 다시 적용돼요', '삭제', () => placeUpdate(sel, '확인 영업시간 삭제', x => delete x.hours, '삭제했어요'));
+  else if(act === 'delHours') ask('확인한 영업시간을 삭제할까요?', '공공데이터 영업시간이 다시 적용돼요', '삭제', () => placeUpdate(sel, '확인 영업시간 삭제', x => delete x.hours, '삭제했어요', isHours));
   else if(act === 'saveItem') saveItem();
-  else if(act === 'hideItem'){ const x = store.read()[page].find(y => y.id === sel); update(s => s[page].find(y => y.id === sel).hidden = !x.hidden, x.hidden ? '노출' : '숨김', x.title); render(); toast(x.hidden ? '노출했어요' : '숨겼어요'); }
+  else if(act === 'hideItem'){ const x = store.read()[page].find(y => y.id === sel); keep(null, () => { update(s => s[page].find(y => y.id === sel).hidden = !x.hidden, x.hidden ? '노출' : '숨김', x.title); render(); }); toast(x.hidden ? '노출했어요' : '숨겼어요'); }
   else if(act === 'up'){ const t = store.read().banners.find(x => x.id === id).title; update(s => { const i = s.banners.findIndex(x => x.id === id); [s.banners[i-1], s.banners[i]] = [s.banners[i], s.banners[i-1]]; }, '배너 순서', t); render(); }
 });
 document.addEventListener('input', e => { if('dirty' in e.target.dataset) formDirty = true; });
