@@ -20,6 +20,7 @@ button.main{background:var(--blue);border-color:var(--blue);color:#fff}
 button.main:hover{background:#0F2BC0}
 button.danger{color:var(--red);border-color:var(--red)}
 button:disabled{opacity:.35;cursor:default}
+input[type=checkbox]{width:auto;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 input,select,textarea{border:1px solid var(--line);border-radius:4px;padding:4px 8px;background:#fff;width:100%}
 .shell{padding:0 16px 48px}
@@ -133,11 +134,22 @@ const store = {
       if(i < 0) throw new Error('not_found');
       if(s.courses[i].updated_at !== expected) throw new Error('changed');
       next.hidden = s.courses[i].hidden;
+      next.reviewed = s.courses[i].reviewed;
       s.courses[i] = next;
     }
     s.log.unshift({at: Date.now(), what: c.id ? '코스 수정' : '코스 등록', title: next.title, region: next.region});
     this.write(s);
     return next;
+  },
+  setMany(ids, key, value){
+    const s = this.read();
+    const what = key === 'hidden' ? (value ? '숨김' : '노출') : (value ? '검토 끝' : '검토 전');
+    s.courses.filter(c => ids.includes(c.id) && !!c[key] !== value).forEach(c => {
+      c[key] = value;
+      if(key === 'hidden') c.updated_at = Date.now();
+      s.log.unshift({at: Date.now(), what, title: c.title, region: c.region});
+    });
+    this.write(s);
   },
   setHidden(id, hidden){
     const s = this.read(), c = s.courses.find(x => x.id === id);
@@ -166,7 +178,7 @@ function toast(text){
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.style.display = 'none', 2800);
 }
 
-let page = 'todo', filter = {region:'', state:'', days:''}, draft = null, original = '', expected = null;
+let page = 'todo', filter = {q:'', region:'', state:'', days:'', review:''}, draft = null, original = '', expected = null;
 const dirty = () => (draft && JSON.stringify(draft) !== original) || formDirty;
 
 function ask(title, body, yes, run){
@@ -191,27 +203,62 @@ function toggle(id){
   return next;
 }
 
-function renderList(){
-  const all = store.courses(), regions = [...new Set(SEED.courses.map(c => c.region))];
-  const rows = all.filter(c => (!filter.region || c.region === filter.region) && (!filter.state || status(c) === filter.state) && (!filter.days || c.days === +filter.days));
-  const opt = (v, label, cur) => `<option value="${esc(v)}"${String(cur) === String(v) ? ' selected' : ''}>${esc(label)}</option>`;
-  $('#view').innerHTML = `
-    <div class="filters">
-      <select data-f="region" aria-label="지역">${opt('', '모든 지역', filter.region)}${regions.map(r => opt(r, r, filter.region)).join('')}</select>
-      <select data-f="days" aria-label="기간">${opt('', '모든 기간', filter.days)}${[1,2,3].map(n => opt(n, DAYS[n], filter.days)).join('')}</select>
-      <select data-f="state" aria-label="상태">${opt('', '모든 상태', filter.state)}${['노출','숨김','노출 중단'].map(s => opt(s, s, filter.state)).join('')}</select>
-      <span class="sub">검색 결과 ${rows.length}개, 노출 ${all.filter(c => status(c) === '노출').length}개</span>
-      <button class="main end" data-new>코스 등록</button>
-    </div>
-    <div class="scroll"><table>
-      <thead><tr><th>제목</th><th>지역</th><th>기간</th><th>장소 수</th><th>5km 초과 구간</th><th>상태</th><th></th></tr></thead>
+const picked = new Set();
+const bulkBar = (n, buttons) => `<span class="sub">${n}개 선택</span>${buttons}`;
+function courseBar(){
+  const off = picked.size ? '' : ' disabled';
+  $('#bar').innerHTML = bulkBar(picked.size, [['show','노출하기'],['hide','숨기기'],['done','검토 끝'],['undone','검토 전으로']]
+    .map(([k,l]) => `<button data-bulk="${k}"${off}>${l}</button>`).join(''));
+  const all = $('[data-all]'), boxes = [...document.querySelectorAll('[data-ck]')];
+  if(all) all.checked = boxes.length > 0 && boxes.every(b => b.checked);
+}
+function courseRows(){
+  const all = store.courses(), q = filter.q.trim().toLowerCase();
+  const has = c => !q || c.title.toLowerCase().includes(q) || c.places.some(x => P[x.place_id]?.name.toLowerCase().includes(q));
+  const rows = all.filter(c => has(c) && (!filter.region || c.region === filter.region) && (!filter.state || status(c) === filter.state)
+    && (!filter.days || c.days === +filter.days) && (!filter.review || !!c.reviewed === (filter.review === 'done')));
+  [...picked].forEach(id => rows.some(c => c.id === id) || picked.delete(id));
+  $('#cnt').textContent = `검색 결과 ${rows.length}개, 전체 ${all.length}개 중 검토 끝 ${all.filter(c => c.reviewed).length}개, 노출 ${all.filter(c => status(c) === '노출').length}개`;
+  $('#cl').innerHTML = `<div class="scroll"><table>
+      <thead><tr><th><input type="checkbox" data-all aria-label="모두 선택"></th><th>제목</th><th>지역</th><th>기간</th><th>장소 수</th><th>5km 초과 구간</th><th>검토</th><th>상태</th><th></th></tr></thead>
       <tbody>${rows.map(c => `<tr>
+        <td><input type="checkbox" data-ck="${c.id}" aria-label="${esc(c.title)} 선택"${picked.has(c.id) ? ' checked' : ''}></td>
         <td class="wide"><button class="open" data-open="${c.id}">${esc(c.title)}</button></td>
         <td>${esc(c.region)}</td><td>${DAYS[c.days]}</td><td>${c.places.length}</td><td class="num">${far(c) || ''}</td>
+        <td><span class="tag ${c.reviewed ? 'blue' : 'orange'}">${c.reviewed ? '검토 끝' : '검토 전'}</span></td>
         <td><span class="tag ${status(c) === '노출' ? 'green' : status(c) === '노출 중단' ? 'red' : ''}">${status(c)}</span></td>
         <td><button data-toggle="${c.id}">${c.hidden ? '노출하기' : '숨기기'}</button></td>
       </tr>`).join('')}</tbody>
     </table></div>${rows.length ? '' : '<p class="empty">검색 결과가 없어요</p>'}`;
+  courseBar();
+}
+function renderList(){
+  const regions = [...new Set(SEED.courses.map(c => c.region))];
+  const opt = (v, label, cur) => `<option value="${esc(v)}"${String(cur) === String(v) ? ' selected' : ''}>${esc(label)}</option>`;
+  $('#view').innerHTML = `
+    <div class="filters">
+      <input id="cq" placeholder="제목이나 장소 이름" aria-label="제목이나 장소 이름" style="width:200px" value="${esc(filter.q)}">
+      <select data-f="region" aria-label="지역">${opt('', '모든 지역', filter.region)}${regions.map(r => opt(r, r, filter.region)).join('')}</select>
+      <select data-f="days" aria-label="기간">${opt('', '모든 기간', filter.days)}${[1,2,3].map(n => opt(n, DAYS[n], filter.days)).join('')}</select>
+      <select data-f="review" aria-label="검토">${opt('', '검토 전체', filter.review)}${opt('todo', '검토 전', filter.review)}${opt('done', '검토 끝', filter.review)}</select>
+      <select data-f="state" aria-label="상태">${opt('', '모든 상태', filter.state)}${['노출','숨김','노출 중단'].map(s => opt(s, s, filter.state)).join('')}</select>
+      <button class="main end" data-new>코스 등록</button>
+    </div>
+    <div class="filters" id="bar"></div>
+    <div class="sub" id="cnt"></div>
+    <div id="cl"></div>`;
+  $('#cq').oninput = e => { filter.q = e.target.value; courseRows(); };
+  courseRows();
+}
+function bulkCourses(kind){
+  const ids = [...picked], list = store.courses().filter(c => picked.has(c.id));
+  const done = () => { picked.clear(); render(); };
+  if(kind === 'done' || kind === 'undone'){ store.setMany(ids, 'reviewed', kind === 'done'); done(); return toast(`${ids.length}개를 ${kind === 'done' ? '검토 끝' : '검토 전'}으로 표시했어요`); }
+  const hidden = kind === 'hide';
+  const notes = hidden ? [] : [[list.filter(c => !c.reviewed).length, '검토 전인 코스'], [list.filter(c => blocked(c).length).length, '숨긴 장소가 있어 노출되지 않는 코스']]
+    .filter(([n]) => n).map(([n, l]) => `${l} ${n}개가 들어 있어요`);
+  ask(`코스 ${ids.length}개를 ${hidden ? '숨길까요?' : '노출할까요?'}`, notes.join('\n') || (hidden ? '이용자 화면에서 안 보이게 돼요' : '이용자 화면에 보이게 돼요'), hidden ? '숨기기' : '노출하기',
+    () => { store.setMany(ids, 'hidden', hidden); done(); toast(hidden ? '숨겼어요' : '노출했어요'); });
 }
 const far = c => c.places.filter((x,i) => i && c.places[i-1].day === x.day && km(P[c.places[i-1].place_id], P[x.place_id]) > 5).length;
 
@@ -251,6 +298,7 @@ function renderEdit(){
     </section>
     ${body}
     <div class="bar"><span id="state"></span>
+      ${saved ? `<button data-review="${c.id}">${saved.reviewed ? '검토 전으로' : '검토 끝'}</button>` : ''}
       ${saved ? `<button data-toggle="${c.id}">${saved.hidden ? '노출하기' : '숨기기'}</button>` : ''}
       <button class="main" data-save>저장</button></div>
   </div>`;
@@ -259,7 +307,7 @@ function renderEdit(){
 function mark(){
   const s = $('#state'); if(!s) return;
   const saved = draft.id && store.courses().find(x => x.id === draft.id);
-  s.textContent = dirty() ? '저장하지 않은 내용이 있어요' : saved ? `지금 상태: ${status(saved)}` : '새 코스는 숨김으로 저장돼요';
+  s.textContent = dirty() ? '저장하지 않은 내용이 있어요' : saved ? `지금 상태: ${status(saved)}, ${saved.reviewed ? '검토 끝' : '검토 전'}` : '새 코스는 숨김으로 저장돼요';
 }
 
 function renderLog(){
@@ -327,6 +375,11 @@ document.addEventListener('click', e => {
     if(page === 'edit'){ draft = null; open(next); } else render();
   }
   else if('save' in d) save();
+  else if(d.bulk) bulkCourses(d.bulk);
+  else if(d.review){
+    const value = !store.courses().find(x => x.id === d.review).reviewed;
+    store.setMany([d.review], 'reviewed', value); render();
+  }
   else if('add' in d) picker(+d.add);
   else if('swap' in d) picker(draft.places[+d.swap].day, +d.swap);
   else if('del' in d){ draft.places.splice(+d.del, 1); render(); }
@@ -357,6 +410,14 @@ function newCourse(){
   d.querySelector('[data-y]').onclick = () => { const region = d.querySelector('#r').value; d.close(); open({id:null, region, days:1, title:'', titles:[], intro:'', note:'', places:[], hidden:true, updated_at:null}); };
   d.showModal();
 }
+document.addEventListener('change', e => {
+  const t = e.target.dataset, set = page === 'places' ? pickedPlaces : picked;
+  const put = box => box.checked ? set.add(box.dataset.ck) : set.delete(box.dataset.ck);
+  if('ck' in t) put(e.target);
+  else if('all' in t) document.querySelectorAll('[data-ck]').forEach(b => { b.checked = e.target.checked; put(b); });
+  else return;
+  page === 'places' ? placeBar() : courseBar();
+});
 /*MORE*/
 render();
 </script>

@@ -15,7 +15,8 @@ const table = (heads, rows, empty) => rows.length ? `<div class="scroll"><table>
 const link = (act, id, text) => `<button class="open" data-act="${act}" data-id="${esc(id)}">${esc(text)}</button>`;
 
 let formDirty = false, sel = null;
-const mf = {reportState:'', placeRegion:REGIONS[0], placeQuery:''};
+const mf = {reportState:'', placeRegion:REGIONS[0], placeQuery:'', placeState:''};
+const pickedPlaces = new Set();
 
 /* 다시 그려도 아직 저장하지 않은 입력은 남긴다. saved: 방금 저장한 칸 */
 const fieldKey = el => el.id || (el.dataset.h && 'h:' + el.dataset.h) || (el.dataset.r && 'r:' + el.dataset.r);
@@ -62,6 +63,7 @@ function renderTodo(){
   const guides = s.guides.filter(g => !g.hidden && ((g.ends_on && daysLeft(g.ends_on) <= 14) || daysLeft(g.checked_on) <= -30));
   const hours = s.hoursAnswers.filter(h => !h.checked);
   const rows = [
+    ['검토 전 코스', s.courses.filter(c => !c.reviewed).length, 'review', '내용을 확인한 뒤 검토 끝으로 표시해요'],
     ['새 신고', fresh.length, 'reports', '내용 확인 후 블라인드, 임시 블라인드, 게시 유지 중에서 선택해요'],
     ['만료 7일 이내 임시 블라인드', due.length, 'reports', '만료 전에 다시 검토해요'],
     ['처리 결과 미발송 신고', unnotified.length, 'reports', '문구를 복사해 보낸 뒤 발송 완료를 눌러요'],
@@ -70,7 +72,7 @@ function renderTodo(){
     ['영업시간 불일치 제보', hours.length, 'hours', '확인 후 장소의 영업시간을 수정해요']
   ];
   $('#view').innerHTML = `<div class="filters"><h2>할 일</h2></div>` + table(['할 일','건수','처리 방법',''],
-    rows.map(([name, n, to, how]) => `<tr class="${n ? 'hot' : ''}"><td>${name}</td><td>${n ? `<span class="tag ${to === 'reports' || to === 'list' ? 'red' : 'orange'}">${n}건</span>` : '<span class="tag">없음</span>'}</td><td class="wide">${how}</td><td>${to === 'hours' ? '' : `<button data-go="${to}">바로가기</button>`}</td></tr>`), '')
+    rows.map(([name, n, to, how]) => `<tr class="${n ? 'hot' : ''}"><td>${name}</td><td>${n ? `<span class="tag ${to === 'reports' || to === 'list' ? 'red' : 'orange'}">${n}건</span>` : '<span class="tag">없음</span>'}</td><td class="wide">${how}</td><td>${to === 'hours' ? '' : to === 'review' ? '<button data-act="toReview">바로가기</button>' : `<button data-go="${to}">바로가기</button>`}</td></tr>`), '')
     + (hours.length ? `<div class="filters"><h3>영업시간 불일치 제보</h3></div>` + table(['장소','지역','방문 시점','',''],
       hours.map(h => `<tr><td class="wide">${esc(P[h.place_id]?.name || h.name)}</td><td>${esc(P[h.place_id]?.region || '')}</td><td>${esc(h.when)}</td><td>${P[h.place_id] ? `<button data-act="place" data-id="${h.place_id}">영업시간 수정</button>` : ''}</td><td><button data-act="hoursDone" data-id="${h.id}">확인 완료</button></td></tr>`), '') : '');
 }
@@ -120,21 +122,40 @@ function handle(state){
 }
 
 /* 장소 */
+function placeBar(){
+  const off = pickedPlaces.size ? '' : ' disabled';
+  $('#bar').innerHTML = bulkBar(pickedPlaces.size, `<select id="bc" aria-label="적용할 노출 분류">${opts(CATEGORY.map(c => [c,c]), $('#bc')?.value, '분류 선택')}</select><button data-act="bulkCat"${off}>분류 적용</button>`);
+  const all = $('[data-all]'), boxes = [...document.querySelectorAll('[data-ck]')];
+  if(all) all.checked = boxes.length > 0 && boxes.every(b => b.checked);
+}
+const PLACE_STATE = {noCat: e => !e.category, noFact: e => !Object.keys(e.facts || {}).length && !e.hours, hidden: e => e.hidden};
 function renderPlaces(){
   if(sel && P[sel]) return renderPlace(sel);
-  const s = store.read();
-  $('#view').innerHTML = `<div class="filters"><select data-mf="placeRegion" aria-label="지역">${opts(REGIONS.map(r => [r,r]), mf.placeRegion)}</select><input id="pq" placeholder="장소 이름" aria-label="장소 이름" style="width:220px" value="${esc(mf.placeQuery)}"><span class="sub" id="pc"></span></div><div id="pl"></div>`;
+  $('#view').innerHTML = `<div class="filters"><select data-mf="placeRegion" aria-label="지역">${opts(REGIONS.map(r => [r,r]), mf.placeRegion)}</select><select data-mf="placeState" aria-label="장소 상태">${opts([['noCat','분류 없음'],['noFact','확인한 정보 없음'],['hidden','숨김']], mf.placeState, '모든 장소')}</select><input id="pq" placeholder="장소 이름" aria-label="장소 이름" style="width:200px" value="${esc(mf.placeQuery)}"><span class="sub" id="pc"></span></div><div class="filters" id="bar"></div><div id="pl"></div>`;
   const list = () => {
+    const s = store.read();
     mf.placeQuery = $('#pq').value;
-    const q = mf.placeQuery.trim().toLowerCase();
-    const found = Object.entries(P).filter(([,p]) => p.region === mf.placeRegion && p.name.toLowerCase().includes(q)).sort((a,b) => a[1].name.localeCompare(b[1].name, 'ko'));
+    const q = mf.placeQuery.trim().toLowerCase(), match = PLACE_STATE[mf.placeState];
+    const found = Object.entries(P).filter(([id,p]) => p.region === mf.placeRegion && p.name.toLowerCase().includes(q) && (!match || match(s.places[id] || {}))).sort((a,b) => a[1].name.localeCompare(b[1].name, 'ko'));
+    const shown = found.slice(0,100);
+    [...pickedPlaces].forEach(id => shown.some(x => x[0] === id) || pickedPlaces.delete(id));
     $('#pc').textContent = `${found.length}곳${found.length > 100 ? ', 앞의 100곳만 보여요' : ''}`;
-    $('#pl').innerHTML = table(['이름','종류','노출 분류','확인한 정보','확인한 영업시간','상태'], found.slice(0,100).map(([id,p]) => {
+    $('#pl').innerHTML = table(['<input type="checkbox" data-all aria-label="모두 선택">','이름','종류','노출 분류','확인한 정보','확인한 영업시간','상태'], shown.map(([id,p]) => {
       const e = s.places[id] || {};
-      return `<tr><td class="wide">${link('place', id, p.name)}</td><td>${esc(p.kind)}</td><td>${esc(e.category || '')}</td><td>${Object.keys(e.facts || {}).length || ''}</td><td>${e.hours ? '있음' : ''}</td><td><span class="tag ${e.hidden ? '' : 'green'}">${e.hidden ? '숨김' : '노출'}</span></td></tr>`;
+      return `<tr><td><input type="checkbox" data-ck="${id}" aria-label="${esc(p.name)} 선택"${pickedPlaces.has(id) ? ' checked' : ''}></td><td class="wide">${link('place', id, p.name)}</td><td>${esc(p.kind)}</td><td>${esc(e.category || '')}</td><td>${Object.keys(e.facts || {}).length || ''}</td><td>${e.hours ? '있음' : ''}</td><td><span class="tag ${e.hidden ? '' : 'green'}">${e.hidden ? '숨김' : '노출'}</span></td></tr>`;
     }), '찾는 장소가 없어요');
+    placeBar();
   };
   $('#pq').oninput = list; list();
+}
+function bulkCategory(){
+  const category = $('#bc').value, ids = [...pickedPlaces];
+  if(!category) return toast('분류를 선택해 주세요');
+  ask(`장소 ${ids.length}곳의 노출 분류를 바꿀까요?`, `모두 ${category}(으)로 바뀌어요`, '바꾸기', () => {
+    const s = store.read();
+    ids.forEach(id => { (s.places[id] ||= {}).category = category; s.log.unshift({at: Date.now(), what: '노출 분류 저장', title: P[id].name, region: P[id].region}); });
+    store.write(s); pickedPlaces.clear(); render(); toast(`${ids.length}곳의 분류를 바꿨어요`);
+  });
 }
 const hhmm = m => m == null ? '' : String(Math.floor(m / 60) % 24).padStart(2,'0') + ':' + String(m % 60).padStart(2,'0');
 const mins = t => t ? +t.slice(0,2) * 60 + +t.slice(3) : null;
@@ -246,6 +267,8 @@ document.addEventListener('click', e => {
   else if(act === 'report' || act === 'item'){ sel = id; stay(); }
   else if(act === 'place'){ page = 'places'; sel = id; stay(); }
   else if(act === 'handle') handle(id);
+  else if(act === 'bulkCat') bulkCategory();
+  else if(act === 'toReview'){ page = 'list'; sel = null; Object.assign(filter, {q:'', region:'', state:'', days:'', review:'todo'}); stay(); }
   else if(act === 'copy') navigator.clipboard.writeText(id).then(() => toast('복사했어요'), () => toast('복사하지 못했어요. 문구를 끌어서 복사해 주세요'));
   else if(act === 'notified'){ const r = store.read().reports.find(x => x.id === sel); keep(null, () => { update(s => sameReview(s, r).forEach(x => x.notified = today()), '결과 발송', '후기 신고: ' + r.review.place); render(); }); }
   else if(act === 'hoursDone'){ const h = store.read().hoursAnswers.find(x => x.id === id); update(s => s.hoursAnswers.find(x => x.id === id).checked = true, '영업시간 답 확인', P[h.place_id]?.name || h.name); render(); }
