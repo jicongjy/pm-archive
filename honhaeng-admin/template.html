@@ -74,6 +74,12 @@ dialog .actions{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
 .pick div{flex:1;min-width:0}
 #toast{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:4px;padding:6px 14px;display:none;z-index:5;max-width:90vw;text-align:center}
 .empty{padding:20px 0;color:var(--sub)}
+.thumb{display:grid;gap:8px}
+.thumbGrid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:16px;align-items:start}
+.thumbGrid svg{display:block;width:100%;max-width:440px;height:auto;border:1px solid var(--line)}
+.thumbGrid input[type=color]{width:48px;height:26px;padding:1px}
+.thumbGrid input[type=range]{padding:0;border:0}
+@media (max-width:760px){.thumbGrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.stop .line{grid-template-columns:1fr}.fields label{grid-template-columns:1fr;gap:2px}.chips{padding-left:0}}
 </style>
 </head>
@@ -296,6 +302,7 @@ function renderEdit(){
       <label>소개<textarea data-intro rows="2">${esc(c.intro)}</textarea></label>
       <label>기간<select data-days>${[1,2,3].map(n => `<option value="${n}"${c.days === n ? ' selected' : ''}>${DAYS[n]}</option>`).join('')}</select></label>
     </section>
+    ${thumbSection(c)}
     ${body}
     <div class="bar"><span id="state"></span>
       ${saved ? `<button data-review="${c.id}">${saved.reviewed ? '검토 전으로' : '검토 끝'}</button>` : ''}
@@ -303,6 +310,7 @@ function renderEdit(){
       <button class="main" data-save>저장</button></div>
   </div>`;
   mark();
+  drawThumb();
 }
 function mark(){
   const s = $('#state'); if(!s) return;
@@ -390,7 +398,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   const t = e.target.dataset; if(!draft) return;
-  if('title' in t) draft.title = e.target.value;
+  if('title' in t){ draft.title = e.target.value; drawThumb(); }
   else if('intro' in t) draft.intro = e.target.value;
   else if('tip' in t) draft.places[+t.tip].tip = e.target.value;
   mark();
@@ -418,6 +426,7 @@ document.addEventListener('change', e => {
   else return;
   page === 'places' ? placeBar() : courseBar();
 });
+/*THUMB*/
 /*MORE*/
 render();
 </script>

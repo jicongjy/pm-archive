@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """코스 초안 문서와 장소 자료를 읽어 운영자 화면(HTML 한 장)을 만든다.
   python3 honhaeng-admin/build.py
+썸네일 그리기는 honhaeng-redesign/thumbnail(다른 저장소, 코덱스가 관리)에서 읽어 온다.
 """
 import json, pathlib, re
 
@@ -8,6 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOC = ROOT / "docs/261224_혼행_코스와제목_홍지영.md"
 RAW = ROOT / "honhaeng-research/261224/places_raw"
 OUT = ROOT / "docs/261224_혼행_운영자화면_홍지영.html"
+THUMB = ROOT / "honhaeng-redesign/thumbnail"
 KIND = {"12": "볼거리", "14": "문화시설", "15": "축제", "25": "길", "28": "레포츠", "32": "숙소", "38": "가게", "39": "음식점"}
 WHEN = {"아침": 480, "오전": 600, "점심": 720, "오후": 840, "저녁": 1080, "밤": 1200}
 PHONE = re.compile(r"(?<![\d.])0\d{1,2}[- )]\d{3,4}[- ]\d{4}(?!\d)")
@@ -32,6 +34,9 @@ for f in sorted(RAW.glob("*.json")):
         places[pid] = {"region": f.stem, "name": p["name"], "kind": KIND.get(str(p["type_id"]), ""),
                        "lat": float(p["lat"]) if p.get("lat") else None, "lng": float(p["lng"]) if p.get("lng") else None,
                        "hours": clean(p.get("hours")), "closed": clean(p.get("closed"))}
+        # 썸네일은 잘라 쓰므로 변경이 허용된 1유형 사진만 넘긴다
+        if p.get("photo_license") == "Type1" and p.get("photo_url"):
+            places[pid]["photo"] = p["photo_url"]
         by_name.setdefault((f.stem, key(p["name"])), pid)
 
 courses, missing, region = [], [], None
@@ -70,7 +75,23 @@ for name, regions, _, line, end in re.findall(r"^\| \*\*(.+?)\*\* \| (.*?) \| (.
                    "body": clean(line), "link": "", "checked_on": "2026-12-24", "ends_on": day[0] if day else "", "hidden": False})
 
 data = PHONE.sub("", json.dumps({"places": places, "courses": courses, "guides": guides}, ensure_ascii=False, separators=(",", ":"))).replace("<", "\\u003c").replace("\u00b7", ", ")
-html = (ROOT / "honhaeng-admin/template.html").read_text(encoding="utf-8").replace("/*DATA*/null", data).replace("/*MORE*/", (ROOT / "honhaeng-admin/more.js").read_text(encoding="utf-8"))
+
+def thumbnail_code():
+    """렌더러에서 파일을 불러오는 부분은 빼고, 그리는 부분만 가져온다."""
+    js = (THUMB / "renderer.js").read_text(encoding="utf-8")
+    head = js[:js.index("async function checkedFetch")]
+    draw = js[js.index("function addPaths"):]
+    palettes = (THUMB / "palettes.js").read_text(encoding="utf-8").replace("export const palettes", "const PALETTES")
+    read = lambda p: (THUMB / "assets" / p).read_text(encoding="utf-8")
+    assets = {"surface": read("graphics/original-surface.svg"), "logo": read("graphics/brand-mark.svg"), "shapes": read("graphics/organic-shapes.svg"),
+              "icons": {n: read(f"symbols/{n}.svg") for n in ["meal", "walk", "train", "bookshop", "river"]}}
+    body = (head + draw).replace("export function", "function")
+    return (f"const createThumbnailSvg = (() => {{\n{body}\nreturn createThumbnailSvg;\n}})();\n{palettes}\n"
+            f"const THUMB = {json.dumps(assets, ensure_ascii=False).replace('<', chr(92) + 'u003c')};\n"
+            + (ROOT / "honhaeng-admin/thumb.js").read_text(encoding="utf-8"))
+
+
+html = (ROOT / "honhaeng-admin/template.html").read_text(encoding="utf-8").replace("/*DATA*/null", data).replace("/*THUMB*/", thumbnail_code()).replace("/*MORE*/", (ROOT / "honhaeng-admin/more.js").read_text(encoding="utf-8"))
 assert "\u00b7" not in html and not PHONE.search(html)
 OUT.write_text(html, encoding="utf-8")
 print(f"코스 {len(courses)}개, 장소 {len(places)}곳, {OUT.stat().st_size // 1024}KB")
