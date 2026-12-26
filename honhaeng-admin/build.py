@@ -92,14 +92,21 @@ def previous_thumbnail():
     return old[old.index("const createThumbnailSvg"):old.index("/* 코스 썸네일")]
 
 
+PALETTES_SET = [
+    ("gongju", "연두와 갈색", "#a14d29", "#bdfd94"),
+    ("sky-red", "하늘과 빨강", "#e22028", "#9bccd0"),
+    ("orange-mint", "주황과 민트", "#b2d9b9", "#ff6a3d"),
+    ("pink-gray", "분홍과 회색", "#788388", "#ff6e85"),
+]
+
+
 def thumbnail_code():
     """렌더러에서 파일을 불러오는 부분은 빼고, 그리는 부분만 가져온다."""
     js = (THUMB / "renderer.js").read_text(encoding="utf-8")
     head = js[:js.index("async function checkedFetch")]
     draw = js[js.index("function addPaths"):]
-    palettes = (THUMB / "palettes.js").read_text(encoding="utf-8").replace("export const palettes", "const PALETTES")
-    # 제목은 사진 위에 놓여 글자색이 어두우면 안 보인다. 그 조합은 넣지 않는다
-    palettes += "PALETTES.splice(PALETTES.findIndex(p => p.id === 'paper-ink') >>> 0, 1);\n"
+    # 색 조합은 사용자가 정한 4쌍이다(2026-12-27). 첫 번째가 기본. background는 오른쪽 면, accent는 글자와 덩어리
+    palettes = "const PALETTES = " + json.dumps([dict(zip(("id", "name", "background", "accent"), p)) for p in PALETTES_SET], ensure_ascii=False) + ";\n"
     read = lambda p: (THUMB / "assets" / p).read_text(encoding="utf-8")
     assets = {"surface": read("graphics/original-surface.svg"), "logo": read("graphics/brand-mark.svg"), "shapes": read("graphics/organic-shapes.svg"),
               "icons": {n: read(f"symbols/{n}.svg") for n in ["meal", "walk", "train", "bookshop", "river"]}}

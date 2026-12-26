@@ -16,8 +16,10 @@ grant all on table public.thumbnail_palettes to service_role;
 create policy read_all on public.thumbnail_palettes for select to anon, authenticated using (true);
 
 insert into public.thumbnail_palettes values
-  ('gongju', '공주 기준', '#a14d29', '#bdfd94', 0),
-  ('ink-paper', '검정과 흰색 (제안)', '#161616', '#ffffff', 1);
+  ('gongju', '연두와 갈색', '#a14d29', '#bdfd94', 0),
+  ('sky-red', '하늘과 빨강', '#e22028', '#9bccd0', 1),
+  ('orange-mint', '주황과 민트', '#b2d9b9', '#ff6a3d', 2),
+  ('pink-gray', '분홍과 회색', '#788388', '#ff6e85', 3);
 
 -- p: {"id"(없으면 새로),"name","background","accent"}. p_apply: 옛 색을 쓰던 코스도 새 색으로 바꾼다
 create function public.save_palette(p jsonb, p_apply boolean default false) returns text
