@@ -1,20 +1,36 @@
 // 코스와 제목 검사. 실행: node tools/check.js (걸린 것이 있으면 종료 코드 1)
 const path=require('path'),root=path.dirname(__dirname);global.window={};
 require(root+'/data.js');require(root+'/courses.js');
+const fs=require('fs');fs.readdirSync(root).filter(f=>/^courses-.+\.js$/.test(f)).sort().forEach(f=>require(root+'/'+f));
+const only=process.argv[2];   // 지역 이름을 주면 그 지역만 검사
 const P=window.HH_PLACES,C=window.HH_COURSES,byName=n=>P.find(p=>p.name===n);
 const km=(a,b)=>{const r=Math.PI/180,x=(b.lng-a.lng)*r*Math.cos((a.lat+b.lat)*r/2),y=(b.lat-a.lat)*r;return Math.hypot(x,y)*6371};
 const AT={am:10,lunch:12,pm:14,dinner:18};
 let bad=0,titles=new Set();
 for(const c of C){
+ if(only&&c.region!==only)continue;
  const err=[],warn=[];
  if(c.title.length>36)err.push('제목이 36자를 넘음 '+c.title.length);
  if(!c.title.includes(c.region))err.push('제목에 지역 이름 없음');
  if(/[?？!·]|\p{Extended_Pictographic}/u.test(c.title))err.push('제목에 질문, 느낌표, 이모지, 가운데 점');
  if(titles.has(c.title))err.push('제목 중복');titles.add(c.title);
+ const all=c.days.flat().map(s=>byName(s[0])).filter(Boolean);
+ const words=all.flatMap(p=>(p.name+' '+p.menu).split(/[^가-힣A-Za-z0-9]+/)).concat(c.days.flat().flatMap(s=>s[2].split(/[^가-힣A-Za-z0-9]+/))).filter(w=>w.length>=2&&w!==c.region);
+ if(!words.some(w=>c.title.includes(w.slice(0,Math.max(2,Math.min(w.length,3))))))err.push('제목에 실제 장소나 메뉴 이름이 없음');
+ const ids=c.days.flat().map(s=>s[0]);if(new Set(ids).size!==ids.length)err.push('같은 장소가 두 번');
  const dayBad=[[],[],[],[],[],[],[]];
  c.days.forEach((d,i)=>{
   const dn=(i+1)+'일차 ';
-  if(d.length<3||d.length>5)err.push(dn+'장소 '+d.length+'곳(3~5곳)');
+  const last=i===c.days.length-1&&c.days.length>1;
+  if(d.length>5||d.length<(last?2:3))err.push(dn+'장소 '+d.length+'곳(3~5곳, 마지막 날은 2곳 가능)');
+  if(c.days.length>1&&!last&&!d.some(s=>s[1]==='dinner'))err.push(dn+'저녁 없음(여행 첫날과 둘째 날은 저녁 필요)');
+  const order=['am','lunch','pm','dinner'];if(d.some((s,k)=>k&&order.indexOf(s[1])<order.indexOf(d[k-1][1])))err.push(dn+'때 순서가 뒤바뀜');
+  for(const s of d){const p=byName(s[0]);if(!p)continue;
+   if(p.region!==c.region)err.push(dn+s[0]+' 다른 지역');
+   if(p.cat==='레저'||p.cat==='축제')err.push(dn+s[0]+' 캠핑장, 체험장, 축제는 넣지 않음');
+   if((s[1]==='lunch'||s[1]==='dinner')&&!['음식점','시장','카페','간식'].includes(p.cat))err.push(dn+s[0]+' 식사 칸에 식당이 아님');}
+  const pts=d.map(s=>byName(s[0])).filter(Boolean),ccw=(a,b,c)=>(c.lat-a.lat)*(b.lng-a.lng)-(b.lat-a.lat)*(c.lng-a.lng);
+  for(let a=0;a<pts.length-1;a++)for(let b=a+2;b<pts.length-1;b++)if(ccw(pts[a],pts[a+1],pts[b])*ccw(pts[a],pts[a+1],pts[b+1])<0&&ccw(pts[b],pts[b+1],pts[a])*ccw(pts[b],pts[b+1],pts[a+1])<0)warn.push(dn+'동선이 엇갈림');
   if(!d.some(s=>s[1]==='lunch'))err.push(dn+'점심 없음');
   let t=10,prev=null;
   for(const [name,slot,hook] of d){

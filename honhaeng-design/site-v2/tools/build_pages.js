@@ -3,6 +3,7 @@
 // 공개 주소를 주면 대표 주소(canonical)와 sitemap.xml, robots.txt도 만든다.
 const fs=require('fs'),path=require('path'),root=path.dirname(__dirname);global.window={};
 require(root+'/data.js');require(root+'/courses.js');
+fs.readdirSync(root).filter(f=>/^courses-.+\.js$/.test(f)).sort().forEach(f=>require(root+'/'+f));
 const P=window.HH_PLACES,C=window.HH_COURSES,BASE=process.argv[2]?process.argv[2].replace(/\/?$/,'/'):'';
 const esc=t=>String(t||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const lines=t=>String(t||'').split('\n').filter(Boolean).map(esc).join('<br>');
