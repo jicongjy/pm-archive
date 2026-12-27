@@ -16,7 +16,7 @@ def fetch(q):
 def category(r):
     t=r['type_id']; n=r['name']; m=(r['menu_text'] or '')+' '+n
     if t=='39':
-        if re.search('떡|빵|베이커리|모찌|제과|도넛|호두',n): return '간식'
+        if re.search('떡|빵|베이커리|모찌|제과|도넛|호두',n+' '+(r['menu_text'] or '')): return '간식'
         if re.search('카페|홍차|전통차|커피|라떼|아메리카노|에스프레소|찻|다방|드립|에이드',m): return '카페'
         return '음식점'
     if t=='38': return '시장' if '시장' in n else '소품'
@@ -56,17 +56,24 @@ def hours(r):
     wk=week_of(t)
     return {'s':wk,'w':wk} if wk else None
 def closed_days(c):
-    days='일월화수목금토'; out=set()
-    for m in re.finditer(r'매주\s*((?:[일월화수목금토](?:요일)?\s*[,~\-]?\s*)+)',c or ''):
+    """'매주' 뒤에 이어지는 요일을 모두 읽는다. 매월 첫째 주 같은 달 단위 휴무는 읽지 않는다."""
+    days='일월화수목금토'; out=set(); c=c or ''
+    D=r'[일월화수목금토](?:요일)?(?![가-힣])|[일월화수목금토]요일'
+    SEP=r'\s*(?:[,~\-/.ㆍ]|및|과|와|\s)\s*'
+    heads=[m.end() for m in re.finditer(r'매주\s*',c)]
+    if re.match(r'\s*(?:[일월화수목금토](?:요일)?\s*[,~\-/.ㆍ]\s*)+[일월화수목금토](?:요일)?',c): heads.append(0)
+    for h in heads:
+        m=re.match(rf'\s*((?:(?:{D})(?:{SEP})?)+)',c[h:])
+        if not m: continue
         g=m.group(1).replace('요일','')
-        r=re.search(r'([일월화수목금토])\s*[~\-]\s*([일월화수목금토])',g)
-        if r:
-            a,b=days.index(r.group(1)),days.index(r.group(2))
+        for a,b in re.findall(r'([일월화수목금토])\s*[~\-]\s*([일월화수목금토])',g):
+            x,y=days.index(a),days.index(b)
             while True:
-                out.add(a)
-                if a==b: break
-                a=(a+1)%7
-        else: out.update(days.index(x) for x in g if x in days)
+                out.add(x)
+                if x==y: break
+                x=(x+1)%7
+        out.update(days.index(x) for x in g if x in days)
+    if re.search(r'매주\s*주말',c): out.update([0,6])
     return sorted(out)
 def main():
     rows=[]
@@ -80,6 +87,8 @@ def main():
     out=[]
     for r in rows:
         if r.get('hidden') or not r.get('lat'): continue
+        if re.search('하이마트|베스트샵|삼성스토어|디지털프라자',r['name']): continue
+        if r['name']=='비치조각공원': continue  # 2025.12부터 그 자리가 공사 중(2027.2 준공 목표)
         lic=r['photo_license'] if r.get('photo_url') and r.get('photo_license') in ('Type1','Type3') else ''
         out.append({'id':r['id'],'name':clean(r['name']),'cat':category(r),'region':r['_region'],
           'lat':round(r['lat'],6),'lng':round(r['lng'],6),'addr':clean(r['address']),'hs':hours(r),'rest':closed_days(r['closed_text']),
