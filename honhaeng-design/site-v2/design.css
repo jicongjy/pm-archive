@@ -64,3 +64,39 @@ button,input,select,textarea{font-family:inherit}
 @media(max-width:640px){.app:has(#mbar:not([hidden])) .toast{bottom:calc(236px + env(safe-area-inset-bottom))}}
 
 .dbphoto{margin:0 0 16px}.dbphoto img{display:block;width:100%;height:auto;border-radius:16px}.dbphoto figcaption{font-size:11px;color:var(--sub);margin-top:4px}
+
+/* 12-27: 바깥 회색 여백과 둥근 틀 없애기(사용자 요청) */
+html,body{background:#fff}
+.page{max-width:none;padding:0;margin:0}
+.app,.app.home-view{border:0;border-radius:0;min-height:100vh;min-height:100dvh}
+.app>.top,.app>.body{max-width:none}
+.body{padding-left:max(16px,calc((100% - 1200px)/2));padding-right:max(16px,calc((100% - 1200px)/2))}
+.app-note{padding-bottom:28px}
+.meta.regions{flex-wrap:nowrap;overflow-x:auto;margin:0 0 14px;padding-bottom:2px;scrollbar-width:none}.meta.regions::-webkit-scrollbar{display:none}.meta.regions .chip{flex:none;min-height:36px;padding:6px 14px}
+.count{margin:0 0 10px}.btn.wide{width:100%;margin-top:18px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:11px;font-weight:600;color:var(--sub)}
+.dayh{margin:14px 0 8px;font-size:14px}.pmap{margin:0}.pmap figcaption{font-size:11px;color:var(--sub)}
+.myhead>i{display:grid;place-items:center}
+.ed-raw{display:block;width:100%;height:100%;background:#f4f4f2}.ed-raw img{width:100%;height:100%;object-fit:contain;display:block}
+.cstrip .ph{display:block;aspect-ratio:4/3;border-radius:12px}
+/* 배너 */
+.bn{margin:0 0 48px}
+.bnt{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.bnt::-webkit-scrollbar{display:none}
+.bnc{flex:0 0 88%;scroll-snap-align:start;position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#222;color:#fff;text-align:left;font:inherit;cursor:pointer}
+.bnp{position:absolute;inset:0}
+.bnx{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 20px;background:linear-gradient(transparent,rgba(0,0,0,.72));display:grid;gap:4px}
+.bnx small{font-size:13px;opacity:.85}.bnx b{font-size:24px;line-height:1.3;letter-spacing:-.04em}
+.bnf{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}.bnf i{flex:1;height:2px;background:var(--line)}.bnf u{display:block;height:100%;background:var(--ink);transition:margin .2s}
+@media(min-width:700px){.bnc{flex-basis:calc((100% - 20px)/2.3)}.bnc{aspect-ratio:4/3}}
+.bn-b .bnc{background:none;color:var(--ink);aspect-ratio:auto;border-radius:0}.bn-b .bnp{position:static;display:block;aspect-ratio:4/3;border-radius:14px}.bn-b .bnx{position:static;background:none;padding:10px 0 0}.bn-b .bnx b{font-size:19px}
+.bn-c .bnc{flex-basis:68%;aspect-ratio:3/4}@media(min-width:700px){.bn-c .bnc{flex-basis:calc((100% - 30px)/3.4)}}
+.cstrip{grid-template-columns:repeat(2,1fr)}
+.cstrip button{position:relative;overflow:hidden;aspect-ratio:4/3;min-height:0}
+.cstrip button .ph{position:absolute!important;inset:0;display:block!important;opacity:1!important;border-radius:0}
+.cstrip button:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.72))}
+.cstrip button i,.cstrip button b,.cstrip button small{position:relative;z-index:1;color:#fff}
+.cstrip button i{color:#161616}
+.cstrip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 16px;gap:8px;flex:none}
+.cstrip button{flex:0 0 62%;aspect-ratio:4/3;height:auto;scroll-snap-align:start}
+.cstrip button i{position:absolute;top:12px;left:12px;z-index:1}
+@media(min-width:700px){.cstrip button{flex-basis:240px}}
