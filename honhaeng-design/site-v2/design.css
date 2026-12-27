@@ -63,3 +63,4 @@ button,input,select,textarea{font-family:inherit}
 .mb-row button{min-height:44px;border:1px solid var(--line);background:var(--soft);border-radius:12px;font:inherit;font-size:12px;font-weight:600;color:var(--ink);padding:0 4px}
 @media(max-width:640px){.app:has(#mbar:not([hidden])) .toast{bottom:calc(236px + env(safe-area-inset-bottom))}}
 
+.dbphoto{margin:0 0 16px}.dbphoto img{display:block;width:100%;height:auto;border-radius:16px}.dbphoto figcaption{font-size:11px;color:var(--sub);margin-top:4px}
