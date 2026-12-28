@@ -14,8 +14,6 @@ function coverSvg(x,n,extra,esc,place){
  var photo=place&&place.photo?place.photo:"";
  if(photo&&place.lic==="3"&&!window.HH_DECORATE_TYPE3)return '<span class="ed-card ed-raw"><img loading="lazy" src="'+esc(photo)+'" alt="" onerror="this.remove()"></span>';
  var s=x.type==="course"?(/책방/.test(x.name)?"bookshop":/국밥|짬뽕|보리밥|두부/.test(x.name)?"meal":"walk"):(COVER_SYMBOL[x.cat]||"walk");
- var title=(x.type==="support"?x.region+" 열차 할인":x.name).replace(/\s*\[[^\]]*\]|\s*\([^)]*\)/g,"").replace(/,/g,"");
- var L=coverLines(title),text=extra==="ed-small"?"":'<text x="101" y="'+(1090-170*(L.length-1))+'" fill="'+fg+'" stroke="rgba(0,0,0,.45)" stroke-width="16" paint-order="stroke" font-weight="700" font-size="140">'+L.map(function(l,i){return'<tspan x="101" dy="'+(i?170:0)+'">'+esc(l)+'</tspan>'}).join("")+'</text>';
  return '<svg class="ed-card" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><mask id="'+id+'" maskUnits="userSpaceOnUse" x="805" y="0" width="795" height="1200"><rect x="805" width="795" height="1200" fill="#fff"/><g transform="translate(940 335) scale(2)">'+COVER_PATHS[s]+'</g></mask>'
-  +'<rect width="1600" height="1200" fill="#3a3a37"/>'+(photo?'<image href="'+esc(photo)+'" width="1600" height="1200" preserveAspectRatio="xMidYMid slice"/>':'')+'<rect x="805" width="795" height="1200" fill="'+bg+'" mask="url(#'+id+')"/><g fill="'+fg+'">'+COVER_LOGO+COVER_SHAPES+'</g>'+text+'</svg>';
+  +'<rect width="1600" height="1200" fill="#3a3a37"/>'+(photo?'<image href="'+esc(photo)+'" width="1600" height="1200" preserveAspectRatio="xMidYMid slice"/>':'')+'<rect x="805" width="795" height="1200" fill="'+bg+'" mask="url(#'+id+')"/><g fill="'+fg+'">'+COVER_LOGO+COVER_SHAPES+'</g></svg>';
 }

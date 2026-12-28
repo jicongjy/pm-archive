@@ -1842,6 +1842,191 @@ $("#mcancel").addEventListener("click",function(){S.pending=null;$("#shade").cla
 S.trips=[{name:"내 여행",date:"",cur:0,alts:[{days:[[],[]]}]}];
 function route2(){var m=location.hash.match(/^#(?:p|c)\/(\w+)$/);if(!m||!it(m[1]))return;if(it(m[1]).region)S.region=it(m[1]).region;S.sheet=m[1];render()}
 addEventListener("hashchange",route2);
+/* ───── 12-28 휴대폰 점검 반영: 홈, 카드, 상세, 일정 짜기 ───── */
+function isPhone(){return matchMedia("(max-width:760px)").matches}
+function svgl(d){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
+var NAVI={explore:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',feed:'<rect x="4" y="4" width="7" height="9" rx="1.5"/><rect x="13" y="4" width="7" height="5" rx="1.5"/><rect x="4" y="15" width="7" height="5" rx="1.5"/><rect x="13" y="11" width="7" height="9" rx="1.5"/>',canvas:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/>',live:'<circle cx="12" cy="12" r="8"/><path d="m15 9-2 4-4 2 2-4z"/>'};
+Array.prototype.forEach.call(document.querySelectorAll("#menu button"),function(b){var t=b.textContent.trim();b.innerHTML=svgl(NAVI[b.dataset.go]||NAVI.live)+'<span>'+t+'</span>'});
+$("#candBtn").innerHTML=svgl('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/>')+'<span class="lbl">담은 곳</span> <b id="cnt">0</b>';
+$("#candBtn").setAttribute("aria-label","담은 곳");
+
+/* 카드: 이름은 사진 위(어둡게 깐 바탕), 아래에는 겹치지 않는 정보만 */
+pcard=function(x,attr,o){
+ o=o||{};var c=x.type==="course",name=x.type==="support"?x.name:x.name.replace(/\s*\[[^\]]*\]/g,"");
+ var img='<span class="pimg ed-wrap">'+editorialThumb(x)+(c?'<span class="kind">'+lenText(x.days.length)+'</span>':mark(x.id))+'<span class="tt">'+esc(name)+'</span></span>';
+ var sub=c?x.stops.slice(0,3).map(function(id){return esc(it(id).name.replace(/\s*\[[^\]]*\]/g,""))}).join(" → "):esc(o.why||x.hook);
+ return'<button class="pcard" '+attr+'="'+x.id+'">'+img+(o.time?'<time>'+o.time+'</time>':'')+'<small>'+(c?x.region+', '+x.stops.length+'곳':x.type==="support"?x.region:x.cat)+'</small><span class="s">'+sub+'</span></button>'};
+
+/* 영업시간: 글자로 먼저 말하고 막대는 보조 */
+hb=function(h,unk){
+ if(unk)return'<p class="hrs-none">영업시간은 아래 이용 정보를 확인해 주세요</p>';
+ if(!h)return'<p class="hrs"><b>오늘은 쉬어요</b></p>';
+ if(h[0]<=0&&h[1]>=24)return'<p class="hrs"><b>언제든 갈 수 있어요</b></p>';
+ var n=new Date(),t=n.getHours()+n.getMinutes()/60,st=t<h[0]?fmt(h[0])+"에 열어요":t>=h[1]?"지금은 닫았어요":h[1]-t<1?"곧 닫아요":"지금 열려 있어요";
+ var a=Math.max(0,h[0]),b=Math.min(24,h[1]);
+ return'<p class="hrs"><b>'+fmt(a)+' ~ '+fmt(b)+'</b><span>'+st+'</span></p><div class="hbar"><i style="left:'+a/24*100+'%;width:'+Math.max(2,(b-a)/24*100)+'%"></i></div><div class="hax"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>24시</span></div>'};
+
+/* 홈: 둘러보라고 늘어놓지 않고, 조건을 고르면 오늘 갈 수 있는 하루를 내놓는다 */
+S.fLen=1;S.fWalk=false;S.fPick=0;
+function courseCheck(c){
+ var bad=0,w=0;c.days.forEach(function(day,k){var tm=courseTimes(day),prev=null;day.forEach(function(s,i){var p=it(s.id);if(!p.unk&&!openAt(p,k,tm[i]))bad++;if(prev&&km(prev,p)<=1.5)w+=walk(prev,p);prev=p})});
+ return{bad:bad,walk:w}}
+function finder(){
+ var all=regionCourses();if(!all.length)return"";
+ var l=all.filter(function(c){return c.days.length===S.fLen&&(!S.fWalk||!c.ride)}).map(function(c){return{c:c,k:courseCheck(c)}}).sort(function(a,b){return a.k.bad-b.k.bad});
+ var seg=function(k,v,label){return'<button class="'+(S[k]===v?"on":"")+'" data-find="'+k+':'+v+'">'+label+'</button>'};
+ var h='<section class="finder"><h2>오늘 혼자, 어떻게 다닐까요</h2><p class="sub">고르면 문 여는 시간에 맞는 순서를 바로 보여 줘요</p>'
+  +'<div class="seg">'+seg("fLen",1,"당일")+seg("fLen",2,"1박 2일")+seg("fLen",3,"2박 3일")+'</div><div class="seg">'+seg("fWalk",false,"차편도 괜찮아요")+seg("fWalk",true,"걸어서만")+'</div>';
+ if(!l.length)return h+'<p class="fnone">이 조건에 맞는 코스는 아직 없어요. '+(S.fWalk?"‘차편도 괜찮아요’로 바꿔 보세요.":"다른 기간을 골라 보세요.")+'</p></section>';
+ var cur=l[S.fPick%l.length],c=cur.c,day=c.days[0],tm=courseTimes(day),prev=null;
+ h+='<article class="fres"><button class="fcov" data-open="'+c.id+'"><span style="'+bg(c)+'"></span><b>'+esc(c.name)+'</b></button>'
+  +'<ul class="fchips"><li>'+c.stops.length+'곳</li><li>'+(c.ride?"차편 확인 필요":"걸어서 "+cur.k.walk+"분")+'</li><li'+(cur.k.bad?' class="warn"':'')+'>'+(cur.k.bad?"시간 안 맞는 곳 "+cur.k.bad:"오늘 출발하면 시간이 맞아요")+'</li></ul><ol class="fline">'
+  +day.map(function(s,i){var p=it(s.id),leg=prev?far(prev,p):"";prev=p;var o=p.unk?"시간 확인 필요":openAt(p,0,tm[i])?until(hoursOn(p,0)):"이 시간엔 닫아요";
+   return(leg?'<li class="leg">'+leg+'</li>':'')+'<li class="st"><time>'+fmt(tm[i])+'</time><button data-open="'+p.id+'"><span class="ph" style="'+bg(p)+'"></span><span class="tx"><b>'+esc(p.name.replace(/\s*\[[^\]]*\]/g,""))+'</b><small>'+esc(o)+'</small></span></button></li>'}).join("")+'</ol>'
+  +(c.days.length>1?'<p class="small sub">1일차만 보여 줘요. 전체는 사진을 눌러 보세요.</p>':'')
+  +'<div class="facts"><button class="btn" data-plan="'+c.id+'">이대로 일정 만들기</button>'+(l.length>1?'<button class="btn line" data-find="next">다른 코스 '+(S.fPick%l.length+1)+'/'+l.length+'</button>':'')+'</div>'
+  +'<p class="small sub">식당의 1인 주문은 아직 확인 전이에요. 가기 전에 물어봐 주세요.</p></article></section>';
+ return h}
+function openNow(){
+ var n=new Date(),t=n.getHours()+n.getMinutes()/60,off=0,label="지금 가도 열려 있는 곳";
+ var pick=function(o,at){return inRegion(function(x){if(x.unk||["레저","축제"].indexOf(x.cat)>=0)return false;var h=hoursOn(x,o);return!!h&&h[0]<=at&&at<h[1]-.5&&h[1]-h[0]<23})};
+ var l=pick(0,t);if(l.length<4){off=1;t=10;l=pick(1,10);label="내일 오전 10시에 여는 곳"}
+ if(!l.length)return"";
+ var seen={},mix=[],rest=[];l.forEach(function(x){if((seen[x.cat]=(seen[x.cat]||0)+1)<=3)mix.push(x);else rest.push(x)});
+ return'<section class="shelf"><h2>'+label+'</h2><p class="small sub">혼자 비는 시간에 바로 가요</p><div class="rail2">'+mix.slice(0,12).map(function(x){return pcard(x,"data-open",{why:until(hoursOn(x,off))})}).join("")+'</div></section>'}
+function quick(){
+ var q=[["음식점","혼밥할 곳"],["카페","앉아 쉴 곳"],["산책","걸을 곳"],["전시","볼 곳"]].map(function(v){var p=inRegion(function(x){return x.cat===v[0]&&x.photo})[0];return p?'<button data-quick="'+v[0]+'"><span style="'+bg(p)+'"></span><b>'+v[1]+'</b></button>':""}).join("");
+ return'<section class="shelf"><h2>하나만 필요할 때</h2><p class="small sub">종류를 골라 바로 찾아요</p><div class="quick">'+q+'</div></section>'}
+var oldHome=home;
+home=function(){
+ if(S.q)return oldHome();
+ var lc=liveCard();
+ return(lc||'<div class="intro"><h1>혼자 가는 '+S.region+' 여행</h1><p>계획은 저희가 맞춰 볼게요. 고르기만 하세요.</p></div>')+regionChips()+finder()+openNow()+courseShelf()+quick()+banner()
+  +shelf("열차 할인","방문 인증을 하면 열차 운임 50% 쿠폰",S.region==="공주"?["c2"]:["s"+["삼척","청도","영월","하동"].indexOf(S.region)],{light:true})};
+
+/* 사진 격자(탐색과 상세 아래): 두 줄로 높이를 다르게 */
+var RATIO=["3/4","1/1","4/5","2/3","5/6"];
+function pins(list){
+ var col=["",""],hgt=[0,0];
+ list.forEach(function(p,i){var r=RATIO[(i*3+1)%RATIO.length].split("/"),k=hgt[0]<=hgt[1]?0:1;hgt[k]+=r[1]/r[0]+.25;
+  col[k]+='<button class="wpin" data-open="'+p.id+'"><span class="wimg" style="padding-top:'+(r[1]/r[0]*100).toFixed(1)+"%;"+bg(p)+'">'+mark(p.id)+'<b>'+esc(p.name.replace(/\s*\[[^\]]*\]/g,""))+'</b></span><small>'+p.cat+'</small></button>'});
+ return'<div class="wgrid"><div>'+col[0]+'</div><div>'+col[1]+'</div></div>'}
+var oldMosaic=mosaic;
+mosaic=function(){
+ if(!isPhone())return oldMosaic();
+ var all=inRegion(function(x){return(!S.cat||x.cat===S.cat)&&matchQ(x)}),l=all.slice(0,24*S.page);
+ return regionChips()+chips("cat",[["","전체"]].concat(CATS.filter(function(c){return inRegion(function(x){return x.cat===c}).length}).map(function(c){return[c,c]})),S.cat)+'<p class="small sub count">'+all.length+'곳</p>'+pins(l)+(all.length>l.length?'<button class="btn line wide" data-more="1">더 보기</button>':'')};
+
+/* 휴대폰 상세: 핀터레스트처럼 큰 사진, 정보, 이어서 둘러보기 */
+var oldModal=modalView;
+modalView=function(x){
+ if(!isPhone())return oldModal(x);
+ var back='<button class="pback" data-sx="1" aria-label="뒤로">'+svgl('<path d="M15 5 8 12l7 7"/>')+'</button>';
+ if(x.type==="course")return back+courseView(x).replace(/^<button class="vx"[^>]*>✕<\/button>/,"");
+ var place=x.type==="place",on=saved(x.id),at=place?placed(x.id):[],p=place?x:null;
+ var h=back+'<div class="mwrap"><div class="pd"><div class="pdimg">'+(x.photo?'<img src="'+esc(x.photo)+'" alt="'+esc(x.name)+'" onerror="this.parentNode.classList.add(\'none\');this.remove()">':'<div class="pdcov">'+editorialThumb(x,"ed-small")+'</div>')+'</div>';
+ h+='<div class="pdact">'+(place?'<button class="vbtn'+(on?" on":"")+'" aria-label="'+(on?"담은 곳에서 빼기":"담기")+'" data-save="'+x.id+'">'+(on?"♥":"♡")+'</button><a class="vbtn" aria-label="길찾기" target="_blank" rel="noopener" href="'+mapUrl(x)+'">'+svgl('<path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>')+'</a>':'')+'<button class="btn" data-plan="'+x.id+'">일정에 넣기</button></div>';
+ h+='<small class="sub">'+x.region+', '+x.cat+'</small><h2 class="dname">'+esc(x.name)+'</h2><p class="dhook">'+esc(x.hook)+'</p>';
+ if(at.length)h+='<p class="vnote">일정에 있어요: '+at.map(function(a){return(a.day+1)+"일차 "+hm(a.t)}).join(", ")+'</p>';
+ h+=detail(x,false,true).replace('<p class="lead">'+esc(x.why)+'</p>',x.why===x.hook?"":'<p class="lead">'+esc(x.why)+'</p>')+'</div>';
+ if(p){var near=ITEMS.filter(function(o){return o.type==="place"&&o.region===p.region&&o.id!==p.id&&o.photo}).sort(function(a,b){return km(p,a)-km(p,b)}).slice(0,20);
+  h+='<div class="pdmore"><h3>여기서 이어서 가기 좋은 가까운 곳</h3>'+pins(near)+'</div>'}
+ return h+'</div>'};
+
+/* 휴대폰 뒤로 가기: 상세를 하나씩 거슬러 올라간다 */
+var stack=[],shown=null,popping=false,skip=0,oldRender=render;
+render=function(){
+ oldRender();
+ var now=S.sheet&&S.sheet!=="cmp"?S.sheet:null;
+ if(isPhone()){
+  if(popping)popping=false;
+  else if(now&&now!==shown){stack.push(shown);history.pushState({hh:stack.length},"")}
+  else if(!now&&shown&&stack.length){var n=stack.length;stack=[];skip++;history.go(-n)}
+  if(now&&now!==shown){var m=$("#sheet .mwrap");if(m)m.scrollTop=0}
+ }
+ shown=now;
+ document.documentElement.classList.toggle("lock",!!S.sheet);
+ if(S.view!=="canvas"||S.sheet)closeDrawer()};
+addEventListener("popstate",function(){if(skip){skip--;return}if(!stack.length)return;S.sheet=stack.pop();S.rvOpen=false;popping=true;render()});
+document.addEventListener("click",function(e){if(!isPhone()||!e.target.closest("#sheet [data-sx]")||!stack.length||S.sheet==="cmp")return;e.stopImmediatePropagation();history.back()},true);
+
+/* 휴대폰 일정 짜기 */
+var oldCanvas=canvas,oldTour=tour,oldMbar=mbar;
+tour=function(){if(isPhone()){var b=$("#tour");if(b)b.remove();return}oldTour()};
+mbar=function(){if(isPhone()){$("#mbar").hidden=true;return}oldMbar()};
+function ten(v){return Math.ceil(v/10)*10}
+function gapMin(a,b){if(!a.id||!b.id)return 0;var x=it(a.id),y=it(b.id);return km(x,y)<=1.5?ten(walk(x,y)):30}
+function resched(l,start){var t=start;l.forEach(function(e,i){if(i)t=l[i-1].t+l[i-1].d+gapMin(l[i-1],e);e.t=Math.max(FROM,Math.min(ten(t),TO-e.d))})}
+function move(k,to){var l=sorted(S.day),i=l.map(function(e){return e.k}).indexOf(k);if(i<0)return;to=Math.max(0,Math.min(l.length-1,to));if(to===i)return;var start=l[0].t,e=l.splice(i,1)[0];l.splice(to,0,e);resched(l,start);render()}
+canvas=function(){
+ if(!isPhone())return oldCanvas();
+ var l=sorted(S.day),ids=l.filter(function(e){return e.id}).map(function(e){return e.id}),w=0,far_=0;
+ for(var i=1;i<ids.length;i++){var a=it(ids[i-1]),b=it(ids[i]);if(km(a,b)<=1.5)w+=walk(a,b);else far_++}
+ var h=tripBar()+'<div class="mp"><div class="mdays">'+S.plan.map(function(d,k){return'<button class="'+(k===S.day?"on":"")+'" data-dayno="'+k+'"><b>'+(k+1)+'일차</b><small>'+d.length+'개</small></button>'}).join("")+'</div>';
+ if(l.length)h+='<p class="msum">'+hm(l[0].t)+'부터 '+hm(Math.max.apply(null,l.map(function(e){return e.t+e.d})))+'까지, '+ids.length+'곳'+(w?', 걷기 '+w+'분':'')+(far_?', 차편 확인 '+far_+'구간':'')+'</p>';
+ h+='<ol class="mlist">';var prev=null;
+ l.forEach(function(e,i){
+  var p=e.id&&it(e.id),warn=warnOf(e);
+  if(p&&prev){var k=km(prev,p);h+='<li class="mleg"><span>'+(k<=1.5?'걸어서 약 '+walk(prev,p)+'분':'직선거리 '+k.toFixed(1)+'km, 차편 확인')+'</span><a href="'+mapUrl(p)+'" target="_blank" rel="noopener">길찾기</a></li>'}
+  if(p)prev=p;
+  h+='<li class="mc'+(warn?" bad":"")+'" data-k="'+e.k+'"><button class="mbody" data-ed="'+e.k+'"><time>'+hm(e.t)+'<em>'+dur(e.d)+'</em></time>'+(p?'<span class="ph" style="'+bg(p)+'"></span>':'<span class="ph ic0">'+icon(iconOf(e))+'</span>')+'<span class="tx"><b>'+esc(e.name.replace(/\s*\[[^\]]*\]/g,""))+'</b><small>'+(p?p.cat+', '+(p.unk?"시간 확인 필요":until(hoursOn(p,curTrip().date?offOf(curTrip(),S.day):0))):esc(e.memo||"메모"))+'</small>'+(warn?'<small class="w">'+warn+'</small>':'')+'</span></button><span class="mh" data-mh="'+e.k+'" aria-label="끌어서 순서 바꾸기" role="button">'+svgl('<path d="M5 9h14M5 15h14"/>')+'</span></li>'});
+ h+='</ol>';
+ if(!l.length)h+='<div class="mempty"><b>'+(S.day+1)+'일차가 비어 있어요</b><p>담은 곳이나 가까운 추천에서 골라 넣으세요.</p><button class="btn line" data-go="courses">짜여 있는 코스 가져오기</button></div>';
+ else h+='<p class="small sub mtip">오른쪽 ≡를 잡고 끌면 순서가 바뀌고 시각이 다시 맞춰져요. 카드를 누르면 시각을 고쳐요.</p>';
+ h+='<button class="btn wide madd" data-mopen="1">＋ 장소 넣기</button>';
+ var pts=ids.length>1?dayMap():"";if(pts)h+='<details class="mmap"><summary>동선 위치 보기</summary>'+pts+'</details>';
+ return h+'</div>'};
+function drawer(html){var d=$("#drawer");if(!d){d=document.createElement("div");d.id="drawer";$("#app").appendChild(d)}var s=d.querySelector(".dr"),top=s?s.scrollTop:0;d.innerHTML='<div class="dr" role="dialog" aria-modal="true">'+html+'</div>';d.querySelector(".dr").scrollTop=top;document.documentElement.classList.add("lock")}
+function closeDrawer(){var d=$("#drawer");if(d){d.remove();if(!S.sheet)document.documentElement.classList.remove("lock")}}
+function drHead(t){return'<div class="drh"><b>'+t+'</b><button data-mclose="1">닫기</button></div>'}
+function drRow(x,extra){var inx=placed(x.id).some(function(a){return a.day===S.day});return'<li><span class="ph" style="'+bg(x)+'"></span><span class="tx"><b>'+esc(x.name.replace(/\s*\[[^\]]*\]/g,""))+'</b><small>'+x.cat+', '+(x.unk?"시간 확인 필요":until(hoursOn(x,0)))+(extra?', '+extra:'')+'</small></span><button class="btn sm'+(inx?" line":"")+'" data-mput="'+x.id+'"'+(inx?" disabled":"")+'>'+(inx?"넣음":"넣기")+'</button></li>'}
+function addDrawer(){
+ var rg=tripRegion(curTrip(),S.day),sv=S.saved.map(it).filter(function(x){return x.type==="place"}),l=sorted(S.day).filter(function(e){return e.id}),last=l.length?it(l[l.length-1].id):null;
+ var rec=inRegion(function(x){return x.photo&&!x.unk&&["음식점","카페","산책","유적","전시","책방","시장"].indexOf(x.cat)>=0&&sv.indexOf(x)<0&&(!S.mcat||x.cat===S.mcat)});
+ if(last&&last.region===rg)rec.sort(function(a,b){return km(last,a)-km(last,b)});
+ drawer(drHead((S.day+1)+"일차에 넣기")+(sv.length?'<h4>담은 곳</h4><ul class="drl">'+sv.map(function(x){return drRow(x)}).join("")+'</ul>':'')
+  +'<h4>'+(last&&last.region===rg?"마지막 곳에서 가까운 순":rg+" 추천")+'</h4>'+chips("mcat",[["","전체"],["음식점","밥"],["카페","카페"],["산책","산책"],["유적","유적"],["전시","전시"]],S.mcat||"")
+  +'<ul class="drl">'+rec.slice(0,15).map(function(x){return drRow(x,last&&last.region===rg?far(last,x):"")}).join("")+'</ul><h4>이동, 숙소, 메모</h4><div class="drb">'+Object.keys(BASIC).map(function(k){return'<button class="btn line" data-mtpl="'+k+'">'+BASIC[k][0]+'</button>'}).join("")+'</div>')}
+function edDrawer(k){
+ var e=ent(k);if(!e){closeDrawer();return}var p=e.id&&it(e.id),l=sorted(S.day),i=l.indexOf(e),warn=warnOf(e);
+ var step=function(label,val,a,b){return'<div class="stp"><em>'+label+'</em><button data-me="'+a+':'+k+'" aria-label="'+label+' 줄이기">−</button><b>'+val+'</b><button data-me="'+b+':'+k+'" aria-label="'+label+' 늘리기">＋</button></div>'};
+ drawer(drHead(esc(e.name))+(warn?'<p class="w">'+warn+'</p>':'')+step("시작",hm(e.t),"t-","t+")+step("머무는 시간",dur(e.d),"d-","d+")
+  +'<div class="drb two"><button class="btn line" data-me="up:'+k+'"'+(i<=0?" disabled":"")+'>앞 순서로</button><button class="btn line" data-me="dn:'+k+'"'+(i>=l.length-1?" disabled":"")+'>뒤 순서로</button></div>'
+  +'<div class="drb two">'+(p?'<button class="btn line" data-open="'+p.id+'">장소 정보</button><a class="btn line" href="'+mapUrl(p)+'" target="_blank" rel="noopener">길찾기</a>':'<button class="btn line" data-me="form:'+k+'">내용 고치기</button>')+'</div><div class="drb"><button class="linkbtn" data-me="del:'+k+'">일정에서 빼기</button></div>')}
+document.addEventListener("click",function(ev){
+ var t=ev.target.closest("[data-find],[data-quick],[data-ed],[data-mopen],[data-mclose],[data-mput],[data-mtpl],[data-me],[data-mcat]");
+ if(!t){if(ev.target.id==="drawer")closeDrawer();return}var d=t.dataset;
+ if(d.find){if(d.find==="next")S.fPick++;else{var a=d.find.split(":");S[a[0]]=a[0]==="fLen"?+a[1]:a[1]==="true";S.fPick=0}var y=scrollY;render();scrollTo(0,y);return}
+ if(d.quick){S.cat=d.quick;S.page=1;S.view="feed";S.pin=null;render();scrollTo(0,0);return}
+ if(d.ed){edDrawer(d.ed);return}
+ if(d.mopen){S.mcat="";addDrawer();return}
+ if(d.mclose){closeDrawer();return}
+ if(d.mcat!==undefined){S.mcat=d.mcat;addDrawer();return}
+ if(d.mput){var l=sorted(S.day),last=l[l.length-1],x=it(d.mput),gap=last&&last.id?gapMin(last,{id:x.id}):0,dd=STAY[x.cat]||60,h=hoursOn(x,0),want=last?last.t+last.d+gap:10*60;
+  if(h&&!x.unk)want=Math.max(want,h[0]*60);var at=freeAt(ten(want),dd);if(at===null){toast("들어갈 시간이 없어요");return}
+  var e=mk(x.id,at);S.plan[S.day].push(e);keep(x.id);S.sel=null;render();addDrawer();toast(hm(at)+"에 넣었어요");return}
+ if(d.mtpl){closeDrawer();var def=BASIC[d.mtpl][1];form(d.mtpl,null,Math.min(lastEnd(),TO-def));return}
+ if(d.me){var v=d.me.split(":"),c=v[0],e2=ent(v[1]);if(!e2)return;
+  if(c==="del"){closeDrawer();drop(e2.k);return}
+  if(c==="form"){closeDrawer();form(e2.x,e2,e2.t);return}
+  if(c==="up"||c==="dn"){var i=sorted(S.day).indexOf(e2);move(e2.k,i+(c==="up"?-1:1));edDrawer(e2.k);return}
+  var t2=e2.t,d2=e2.d;if(c==="t-")t2-=10;if(c==="t+")t2+=10;if(c==="d-")d2-=30;if(c==="d+")d2+=30;
+  if(d2<MIN||t2<FROM||t2+d2>TO)return;
+  var hit=S.plan[S.day].filter(function(o){return o!==e2&&t2<o.t+o.d&&t2+d2>o.t})[0];
+  if(hit){var rest=sorted(S.day),j=rest.indexOf(e2);if(c==="t-"){toast("앞 일정과 겹쳐요");return}e2.t=t2;e2.d=d2;var cur=e2;rest.slice(j+1).forEach(function(o){if(o.t<cur.t+cur.d)o.t=Math.min(TO-o.d,cur.t+cur.d);cur=o})}else{e2.t=t2;e2.d=d2}
+  render();edDrawer(e2.k)}});
+/* 손가락으로 순서 끌기 */
+var md=null;
+document.addEventListener("pointerdown",function(ev){var g=ev.target.closest&&ev.target.closest("[data-mh]");if(!g)return;ev.preventDefault();
+ var li=g.closest(".mc"),all=Array.prototype.slice.call(document.querySelectorAll(".mc"));
+ md={k:g.dataset.mh,li:li,all:all,i:all.indexOf(li),to:all.indexOf(li),y:ev.pageY,mid:all.map(function(c){var r=c.getBoundingClientRect();return r.top+scrollY+r.height/2}),h:li.offsetHeight+34};
+ li.classList.add("drag");try{g.setPointerCapture(ev.pointerId)}catch(e){}});
+document.addEventListener("pointermove",function(ev){if(!md)return;var dy=ev.pageY-md.y,c=md.mid[md.i]+dy,to=0;
+ md.mid.forEach(function(m,i){if(i!==md.i&&c>m)to++});md.to=to;md.li.style.transform="translateY("+dy+"px)";
+ md.all.forEach(function(el,i){if(i===md.i)return;var s=(i>md.i&&i<=to)?-md.h:(i<md.i&&i>=to)?md.h:0;el.style.transform=s?"translateY("+s+"px)":""});
+ if(ev.clientY<90)scrollBy(0,-12);else if(ev.clientY>innerHeight-110)scrollBy(0,12)});
+function mdEnd(cancel){if(!md)return;var m=md;md=null;m.all.forEach(function(el){el.style.transform=""});m.li.classList.remove("drag");if(!cancel&&m.to!==m.i){move(m.k,m.to);toast("순서를 바꾸고 시각을 다시 맞췄어요")}}
+document.addEventListener("pointerup",function(){mdEnd()});document.addEventListener("pointercancel",function(){mdEnd(true)});
 load();
 render();
 route2();
