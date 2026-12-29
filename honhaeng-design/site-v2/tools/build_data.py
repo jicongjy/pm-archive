@@ -55,6 +55,9 @@ def hours(r):
         return {'s':su,'w':wi} if su and wi else None
     wk=week_of(t)
     return {'s':wk,'w':wk} if wk else None
+def cut(t,n):
+    """길면 낱말 중간에서 끊지 않고 '…'를 붙인다"""
+    return t if len(t)<=n else t[:n].rsplit(' ',1)[0]+' …'
 def closed_days(c):
     """'매주' 뒤에 이어지는 요일을 모두 읽는다. 매월 첫째 주 같은 달 단위 휴무는 읽지 않는다."""
     days='일월화수목금토'; out=set(); c=c or ''
@@ -92,8 +95,8 @@ def main():
         lic=r['photo_license'] if r.get('photo_url') and r.get('photo_license') in ('Type1','Type3') else ''
         out.append({'id':r['id'],'name':clean(r['name']),'cat':category(r),'region':r['_region'],
           'lat':round(r['lat'],6),'lng':round(r['lng'],6),'addr':clean(r['address']),'hs':hours(r),'rest':closed_days(r['closed_text']),
-          'ht':clean(r['hours_text']),'ct':clean(r['closed_text']),'menu':clean(r['menu_text'])[:60],'fee':clean(r['fee_text'])[:120],
-          'park':clean(r['parking_text'])[:80],'photo':r['photo_url'].replace('http:','https:') if lic else '','lic':lic[-1:]})
+          'ht':clean(r['hours_text']),'ct':clean(r['closed_text']),'menu':clean(r['menu_text'])[:60],'fee':cut(clean(r['fee_text']),300),
+          'park':cut(clean(r['parking_text']),200),'photo':r['photo_url'].replace('http:','https:') if lic else '','lic':lic[-1:]})
     with open(f'{ROOT}/data.js','w') as f:
         f.write('// tools/build_data.py가 만든 파일. 손으로 고치지 않는다. 출처: 한국관광공사 관광정보\nwindow.HH_PLACES='+json.dumps(out,ensure_ascii=False,separators=(',',':'))+';\n')
     k=sum(1 for x in out if x['hs']); print('places',len(out),'hours parsed',k,'Type1',sum(x['lic']=='1' for x in out),'Type3',sum(x['lic']=='3' for x in out))

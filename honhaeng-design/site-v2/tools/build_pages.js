@@ -6,7 +6,8 @@ require(root+'/data.js');require(root+'/courses.js');
 fs.readdirSync(root).filter(f=>/^courses-.+\.js$/.test(f)).sort().forEach(f=>require(root+'/'+f));
 const P=window.HH_PLACES,C=window.HH_COURSES,BASE=process.argv[2]?process.argv[2].replace(/\/?$/,'/'):'';
 const esc=t=>String(t||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const lines=t=>String(t||'').split('\n').filter(Boolean).map(esc).join('<br>');
+const lines=t=>String(t||'').replace(/([0-9)])\s*-\s+(?=[가-힣])/g,'$1\n').split('\n').map(l=>l.replace(/^\s*-\s*/,'')).filter(Boolean).map(esc).join('<br>');
+const bare=n=>String(n).replace(/\s*\[[^\]]*\]/g,'');
 const out=root+'/p';fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);
 const urls=[];
 function page(file,title,desc,img,body,ld){
@@ -28,10 +29,10 @@ for(const p of P){
  const desc=`${p.region} ${p.cat} ${p.name}의 영업시간, 휴무, 주소${p.menu?', 대표 메뉴 '+p.menu:''}를 확인하고 혼행 일정에 넣어 보세요.`;
  const near=P.filter(q=>q.region===p.region&&q!==p&&q.cat!=='레저').map(q=>[Math.hypot(q.lat-p.lat,q.lng-p.lng),q]).sort((a,b)=>a[0]-b[0]).slice(0,4).map(a=>a[1]);
  page(p.id+'.html',`${p.region} ${p.name}`,desc,p.lic==='1'?p.photo:'',
- `<nav><a href="${encodeURIComponent(p.region)}.html">${p.region}</a> / ${p.cat}</nav><h1>${esc(p.name)}</h1>
+ `<nav><a href="${encodeURIComponent(p.region)}.html">${p.region}</a> / ${p.cat}</nav><h1>${esc(bare(p.name))}</h1>
 ${p.photo?`<figure><img src="${esc(p.photo)}" alt="${esc(p.name)} 사진"><figcaption>사진: 한국관광공사</figcaption></figure>`:''}
 <dl>${row('영업시간',lines(p.ht))}${row('휴무',lines(p.ct))}${row('대표',esc(p.menu))}${row('요금',lines(p.fee))}${row('주소',esc(p.addr))}${row('주차',lines(p.park))}</dl>
-<p class="acts"><a class="btn" href="../index.html#p/${p.id}">일정에 넣기</a><a class="btn line" target="_blank" rel="noopener" href="https://map.kakao.com/link/to/${encodeURIComponent(p.name.replace(/,/g,' '))},${p.lat},${p.lng}">길찾기</a></p>
+<p class="acts"><a class="btn" href="../index.html#p/${p.id}">앱에서 보기</a><a class="btn line" target="_blank" rel="noopener" href="https://map.kakao.com/link/to/${encodeURIComponent(p.name.replace(/,/g,' '))},${p.lat},${p.lng}">길찾기</a></p>
 <h2>가까운 곳</h2><div class="grid">${near.map(q=>card(q.id+'.html',q,q.name,q.cat)).join('')}</div>`,
  {'@context':'https://schema.org','@type':p.cat==='음식점'?'Restaurant':p.cat==='카페'?'CafeOrCoffeeShop':'TouristAttraction',name:p.name,address:p.addr,geo:{'@type':'GeoCoordinates',latitude:p.lat,longitude:p.lng}});
 }
@@ -40,15 +41,15 @@ for(const c of C){
  page(c.id+'.html',c.title,c.why,first?first.photo:'',
  `<nav><a href="${encodeURIComponent(c.region)}.html">${c.region}</a> / 코스</nav><h1>${esc(c.title)}</h1><p class="lead">${esc(c.why)}</p>
 ${c.ride?'<p class="note">차나 버스로 옮겨야 하는 구간이 있어요. 차편은 아직 확인된 자료가 없어요.</p>':''}<p class="note">식당의 1인 주문은 아직 확인된 자료가 없어요. 방문 전에 확인해 주세요.</p>
-${c.days.map((d,i)=>`${c.days.length>1?`<h2>${i+1}일차</h2>`:''}<ol>${d.map(s=>{const p=byName(s[0]);return`<li><a href="${p.id}.html">${esc(p.name)}</a><span>${esc(s[2])}</span></li>`}).join('')}</ol>`).join('')}
-<p class="acts"><a class="btn" href="../index.html#c/${c.id}">일정에 넣기</a></p>`);
+${c.days.map((d,i)=>`${c.days.length>1?`<h2>${i+1}일차</h2>`:''}<ol>${d.map(s=>{const p=byName(s[0]);return`<li><a href="${p.id}.html">${esc(bare(p.name))}</a><span>${esc(s[2])}</span></li>`}).join('')}</ol>`).join('')}
+<p class="acts"><a class="btn" href="../index.html#c/${c.id}">앱에서 코스 보기</a></p>`);
 }
 const regions=[...new Set(P.map(p=>p.region))];
 for(const r of regions){
  const list=P.filter(p=>p.region===r),cs=C.filter(c=>c.region===r),cats=[...new Set(list.map(p=>p.cat))];
  page(r+'.html',`${r} 혼자 여행 갈 곳`,`${r}의 음식점, 카페, 산책길, 유적 ${list.length}곳을 영업시간과 함께 확인해요.`,'',
  `<h1>${r} 갈 곳 ${list.length}곳</h1>${cs.length?`<h2>코스</h2><ul>${cs.map(c=>`<li><a href="${c.id}.html">${esc(c.title)}</a></li>`).join('')}</ul>`:''}
-${cats.map(k=>`<h2>${k}</h2><ul class="cols">${list.filter(p=>p.cat===k).map(p=>`<li><a href="${p.id}.html">${esc(p.name)}</a></li>`).join('')}</ul>`).join('')}`);
+${cats.map(k=>`<h2>${k}</h2><ul class="cols">${list.filter(p=>p.cat===k).map(p=>`<li><a href="${p.id}.html">${esc(bare(p.name))}</a></li>`).join('')}</ul>`).join('')}`);
 }
 page('index.html','전체 장소와 코스','혼행에 담을 수 있는 지역별 장소와 코스 목록이에요.','',`<h1>전체 장소와 코스</h1><ul>${regions.map(r=>`<li><a href="${encodeURIComponent(r)}.html">${r} ${P.filter(p=>p.region===r).length}곳</a></li>`).join('')}</ul>`);
 if(BASE){

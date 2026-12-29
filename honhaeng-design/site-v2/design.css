@@ -187,3 +187,21 @@ html.lock,html.lock body{overflow:hidden}
 .wgrid>div{display:flex;flex-direction:column}.wpin{flex:none}.wimg{height:0}
 @media(max-width:760px){.top .menu,.home-view .top .menu{background:#fff}[data-coach]{display:none!important}}
 .seg{max-width:640px}
+
+/* 12-29 QA */
+.wimg .mark,.pinimg .mark{background:none!important;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.rdel{float:right;font-size:12px}
+@media(max-width:760px){
+ .top .menu #liveTab,.top .menu #liveTab.on{background:none!important;color:#9a9a96;animation:none;padding:4px 0;margin:0;box-shadow:none;flex:1;border:0}
+ .top .menu #liveTab.on{color:var(--ink)}
+ #liveTab:before,#liveTab.on:before{left:calc(50% + 10px);top:8px;margin:0;width:7px;height:7px;background:var(--ink);animation:none}
+ #liveTab,#liveTab.on{outline:0;padding-left:0!important}
+ .mleg a{padding:12px 4px}.linkbtn,.nm{min-height:44px}.meta.regions .chip{min-height:44px}.tvhead{flex-wrap:wrap}.tvhead>*:first-child{flex:1 1 100%}
+ .dots3{min-width:44px;min-height:44px}.sheet .vx{width:44px;height:44px}#candBtn{min-width:44px}
+ html:has(#drawer) .toast{top:calc(12px + env(safe-area-inset-top));bottom:auto}
+}
+@media(max-width:760px){
+ .top .menu #liveTab{color:#9a9a96!important}.top .menu #liveTab.on{color:var(--ink)!important}
+ .top .menu #liveTab:before{background:var(--ink)!important}
+ .pback{opacity:.94}.mwrap.scrolled .pback{opacity:0;pointer-events:none}
+}
