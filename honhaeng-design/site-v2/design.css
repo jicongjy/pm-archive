@@ -211,3 +211,24 @@ html.lock,html.lock body{overflow:hidden}
 .wpin .wd{color:var(--ink);font-size:13px;margin-top:6px}
 @media(max-width:760px){.wpin .pimg .tt{font-size:13px}.pdcov{aspect-ratio:4/3;overflow:hidden}.pdcov>*{width:100%;height:100%;display:block}}
 .finder h2{margin-bottom:12px}
+
+/* 일정 짜기: 촘촘하게 */
+@media(max-width:760px){
+ .mtop{display:flex;align-items:center;gap:6px;margin:0 0 8px}.mtop .sp{flex:1}.mtop .tpick{min-height:40px;font-size:16px;padding:0 4px;border:0;max-width:44vw}
+ .mtop .tpick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .mplans{display:flex;background:var(--soft);border-radius:999px;padding:3px}.mplans button{border:0;background:none;border-radius:999px;font:inherit;font-size:12px;padding:0 11px;min-height:32px;white-space:nowrap}.mplans button.on{background:#fff;font-weight:700}
+ .mcmp{border:0;background:none;font:inherit;font-size:13px;font-weight:600;min-height:40px;padding:0 4px;text-decoration:underline}
+ .mdays{padding:4px 0;top:0}.mdays button{display:flex;justify-content:center;align-items:center;gap:6px;min-height:36px;padding:0;border-radius:999px}
+ .msum{margin:6px 0 4px;font-size:12px;font-weight:400;color:var(--sub)}
+ .mc{border:0;border-radius:0;margin:0;background:#fff}.mc.bad{border:0}.mc.drag{border-radius:12px}
+ .mc .mbody{display:flex;align-items:center;gap:10px;flex:1;min-width:0;border:0;background:none;padding:6px 0;font:inherit;text-align:left;min-height:56px}
+ .mc .mbody time{width:42px;flex:none;font-size:13px;font-weight:700;display:block}
+ .mc .ph{width:44px;height:44px;border-radius:10px}.mc .tx b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mc .mh{width:40px}
+ .mleg,.mleg+li{border:0}.mleg{display:block;font-size:11px;color:var(--sub);padding:0 0 0 52px;line-height:18px;background:linear-gradient(var(--line),var(--line)) 20px 0/1.5px 100% no-repeat}
+ .mmap{margin:10px 0}.mmap summary{font-size:13px;min-height:36px;display:flex;align-items:center}
+ .mp{padding-bottom:70px}.madd{position:fixed;left:16px;width:calc(100% - 32px)!important;bottom:calc(70px + env(safe-area-inset-bottom));z-index:6;min-height:48px;margin:0;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+ .drl li{padding:5px 0}.drl .ph{width:44px;height:44px;border-radius:10px}.drl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .madd1{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1}
+ .dr{height:82%}.dr .meta{flex-wrap:nowrap;overflow-x:auto}.dr .meta .chip{flex:none;min-height:36px}
+}
