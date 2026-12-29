@@ -205,3 +205,9 @@ html.lock,html.lock body{overflow:hidden}
  .top .menu #liveTab:before{background:var(--ink)!important}
  .pback{opacity:.94}.mwrap.scrolled .pback{opacity:0;pointer-events:none}
 }
+
+/* 탐색: 디자인 표지 + 설명 */
+.wpin{margin-bottom:14px}.wpin .pimg{display:block;position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:16px;width:100%}.wpin .mark{position:absolute;right:8px;top:8px;color:#fff;background:none;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.wpin .wd{color:var(--ink);font-size:13px;margin-top:6px}
+@media(max-width:760px){.wpin .pimg .tt{font-size:13px}.pdcov{aspect-ratio:4/3;overflow:hidden}.pdcov>*{width:100%;height:100%;display:block}}
+.finder h2{margin-bottom:12px}
