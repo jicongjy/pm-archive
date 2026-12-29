@@ -1389,9 +1389,9 @@ function regionChips(){return chips("region",REGIONS.map(function(r){return[r,r]
 function inRegion(f){return ITEMS.filter(function(x){return x.type==="place"&&x.region===S.region&&(!f||f(x))}).sort(function(a,b){return(a.photo?0:1)-(b.photo?0:1)||(a.lic==="1"?0:1)-(b.lic==="1"?0:1)})}
 var CATS=["음식점","카페","간식","산책","유적","책방","전시","시장","소품","축제","레저"];
 function mosaic(){
- var all=inRegion(function(x){return(!S.cat||x.cat===S.cat)&&x.id!==S.pin&&matchQ(x)});
+ var th=S.cat.indexOf("t:")===0?themeOf(S.cat.slice(2)):null,all=inRegion(function(x){return(th?th.f(x):!S.cat||x.cat===S.cat)&&x.id!==S.pin&&matchQ(x)});
  var l=all.slice(0,24*S.page),cells=l.map(function(x){return pcard(x,innerWidth<=640?"data-open":"data-pin")});
- var h=regionChips()+chips("cat",[["","전체"]].concat(CATS.filter(function(c){return inRegion(function(x){return x.cat===c}).length}).map(function(c){return[c,c]})),S.cat)+'<p class="small sub count">'+all.length+'곳</p><div class="xp">'+cells.join("")+'</div>'+(all.length>l.length?'<button class="btn line wide" data-more="1">더 보기</button>':'');
+ var h=regionChips()+chips("cat",[["","전체"]].concat(THEMES.filter(function(t){return inRegion(t.f).length}).map(function(t){return["t:"+t.k,t.chip]}),CATS.filter(function(c){return inRegion(function(x){return x.cat===c}).length}).map(function(c){return[c,c]})),S.cat)+(th&&th.note?'<p class="small sub">'+th.note+'</p>':"")+'<p class="small sub count">'+all.length+'곳</p><div class="xp">'+cells.join("")+'</div>'+(all.length>l.length?'<button class="btn line wide" data-more="1">더 보기</button>':'');
 return S.pin?'<div class="side"><div class="pinone"><button class="btn line sm" data-pin="">닫기</button>'+detail(it(S.pin),true)+'</div><div class="rest"><h2>이어서 둘러보기</h2>'+h+'</div></div>':h}
 
 /* 일정 짜기: 담은 곳, 일정, 정보 */
@@ -1865,7 +1865,7 @@ pcard=function(x,attr,o){
  var m1,m2;
  if(c){var k=courseCheck(x);m1=lenText(x.days.length)+" "+x.stops.length+"곳";m2=x.ride?"차편 확인 필요":"걷기 "+k.walk+"분"}
  else if(x.type==="support"){m1="운임 50% 쿠폰";m2=x.region}
- else{m1=o.why||(x.info&&x.info.menu)||x.cat;m2=(x.town?x.town+", ":"")+x.cat}
+ else{m1=o.why||(x.info&&x.info.menu)||x.cat;m2=(x.town?x.town+", ":"")+x.cat;if(m1===x.cat){m1=x.town?x.town:x.region;m2=x.cat}}
  return'<button class="pcard" '+attr+'="'+x.id+'">'+img+(o.time?'<time>'+o.time+'</time>':'')+'<span class="m1">'+esc(m1)+'</span><span class="m2">'+esc(m2)+'</span></button>'};
 
 /* 영업시간: 글자로 먼저 말하고 막대는 보조 */
@@ -1883,38 +1883,36 @@ function startOff(){return new Date().getHours()>=10?1:0}
 function courseCheck(c){
  var bad=0,w=0,off=startOff();c.days.forEach(function(day,k){var tm=courseTimes(day),prev=null;day.forEach(function(s,i){var p=it(s.id);if(!p.unk&&!openAt(p,k+off,tm[i]))bad++;if(prev&&km(prev,p)<=1.5)w+=walk(prev,p);prev=p})});
  return{bad:bad,walk:w}}
-function finder(){
- var all=regionCourses();if(!all.length)return"";
- var l=all.filter(function(c){return c.days.length===S.fLen&&(!S.fWalk||!c.ride)}).map(function(c){return{c:c,k:courseCheck(c)}}).sort(function(a,b){return a.k.bad-b.k.bad});
- var seg=function(k,v,label){return'<button class="'+(S[k]===v?"on":"")+'" data-find="'+k+':'+v+'">'+label+'</button>'};
- var h='<section class="finder"><h2>추천 코스</h2>'
-  +'<div class="ftabs"><div class="ft">'+seg("fLen",1,"당일")+seg("fLen",2,"1박 2일")+seg("fLen",3,"2박 3일")+'</div><button class="fwalk'+(S.fWalk?' on':'')+'" data-find="fWalk:'+!S.fWalk+'" aria-pressed="'+S.fWalk+'">도보만</button></div>';
- if(!l.length)return h+'<p class="fnone">조건에 맞는 코스가 없어요. '+(S.fWalk?"‘도보만’을 꺼 보세요.":"다른 기간을 골라 보세요.")+'</p></section>';
- var cur=l[S.fPick%l.length],c=cur.c,day=c.days[0],tm=courseTimes(day),prev=null;
- h+='<article class="fres"><button class="fcov" data-open="'+c.id+'"><span style="'+bg(c)+'"></span><b>'+esc(c.name)+'</b></button>'
-  +'<ul class="fchips"><li>'+c.stops.length+'곳</li><li>'+(c.ride?"차편 확인 필요":"걸어서 "+cur.k.walk+"분")+'</li><li'+(cur.k.bad?' class="warn"':'')+'>'+(cur.k.bad?"영업 시간 밖 "+cur.k.bad+"곳":(startOff()?"내일":"오늘")+" 10시 출발 기준")+'</li></ul><ol class="fline">'
-  +day.map(function(s,i){var p=it(s.id),leg=prev?far(prev,p):"";prev=p;var o=p.unk?"시간 확인 필요":openAt(p,startOff(),tm[i])?until(hoursOn(p,startOff())):"영업 시간 밖";
-   return(leg?'<li class="leg">'+leg+'</li>':'')+'<li class="st"><time>'+fmt(tm[i])+'</time><button data-open="'+p.id+'"><span class="ph" style="'+bg(p)+'"></span><span class="tx"><b>'+esc(p.name.replace(/\s*\[[^\]]*\]/g,""))+'</b><small>'+esc(o)+'</small></span></button></li>'}).join("")+'</ol>'
-  +(c.days.length>1?'<p class="small sub">1일차 일정이에요. 사진을 누르면 전체가 보여요.</p>':'')
-  +'<div class="facts"><button class="btn" data-plan="'+c.id+'">이 코스로 일정 만들기</button>'+(l.length>1?'<button class="btn line" data-find="next">다른 코스 보기 '+(S.fPick%l.length+1)+'/'+l.length+'</button>':'')+'</div>'
-  +'<p class="small sub">1인 주문이 되는지는 식당에 확인해 주세요.</p></article></section>';
- return h}
-function openNow(){
- var n=new Date(),t=n.getHours()+n.getMinutes()/60,off=0,label="지금 영업 중";
- var pick=function(o,at){return inRegion(function(x){if(x.unk||["레저","축제"].indexOf(x.cat)>=0)return false;var h=hoursOn(x,o);return!!h&&h[0]<=at&&at<h[1]-.5&&h[1]-h[0]<23})};
- var l=pick(0,t);if(l.length<4){off=1;t=10;l=pick(1,10);label="내일 오전 영업"}
- if(!l.length)return"";
- var seen={},mix=[],rest=[];l.forEach(function(x){if((seen[x.cat]=(seen[x.cat]||0)+1)<=3)mix.push(x);else rest.push(x)});
- return'<section class="shelf"><h2>'+label+'</h2><div class="rail2">'+mix.slice(0,12).map(function(x){return pcard(x,"data-open",{why:until(hoursOn(x,off)).replace(/까지$/,"까지 영업")})}).join("")+'</div></section>'}
-function quick(){
- var q=[["음식점","음식점"],["카페","카페"],["산책","산책"],["전시","전시"]].map(function(v){var p=inRegion(function(x){return x.cat===v[0]&&x.photo})[0];return p?'<button data-quick="'+v[0]+'"><span style="'+bg(p)+'"></span><b>'+v[1]+'</b></button>':""}).join("");
- return'<section class="shelf"><h2>종류별 장소</h2><div class="quick">'+q+'</div></section>'}
+/* 홈의 상황별 분류. 기준은 실제 자료(분류, 대표 메뉴, 영업시간)만 쓴다 */
+var ONEBOWL=/국밥|국수|칼국수|덮밥|비빔밥|해장국|짬뽕|우동|라면|김밥|곰탕|설렁탕|육개장|냉면|돈까스|돈가스/;
+function closeAt(x){var h=x.unk?null:hoursOn(x,0);return h&&h[1]-h[0]<23?h[1]:0}
+var THEMES=[
+ {k:"meal",chip:"혼밥",title:"혼자 밥 먹기 어색할 때",note:"한 그릇 메뉴를 파는 식당",f:function(x){return x.cat==="음식점"&&ONEBOWL.test(x.info.menu||"")}},
+ {k:"stay",chip:"앉아 쉬기",title:"오래 앉아 있고 싶을 때",f:function(x){return x.cat==="카페"||x.cat==="책방"}},
+ {k:"walk",chip:"걷기",title:"천천히 걷고 싶은 날",f:function(x){return x.cat==="산책"}},
+ {k:"late",chip:"저녁",title:"해가 진 뒤에도 갈 곳",note:"저녁 8시 넘어까지 여는 곳",f:function(x){return closeAt(x)>=20}},
+ {k:"market",chip:"구경",title:"구경하며 시간 보내기",f:function(x){return x.cat==="시장"||x.cat==="소품"}},
+ {k:"indoor",chip:"실내",title:"비가 오는 날에는",f:function(x){return x.cat==="전시"||x.cat==="책방"}}];
+function themeOf(k){return THEMES.filter(function(t){return t.k===k})[0]}
+function themeShelf(t){
+ var l=inRegion(function(x){return x.photo&&t.f(x)});if(l.length<3)return"";
+ return'<section class="shelf"><div class="shead2"><h2>'+t.title+'</h2><button class="linkbtn" data-theme="'+t.k+'">더 보기</button></div>'+(t.note?'<p class="small sub">'+t.note+'</p>':'')
+  +'<div class="rail2">'+l.slice(0,10).map(function(x){var h=closeAt(x);return pcard(x,"data-open",{why:x.info.menu||(h?fmt(h)+"까지 영업":x.cat)})}).join("")+'</div></section>'}
+/* 맨 위: 코스를 크게, 옆으로 넘겨 고른다 */
+function heroCourses(){
+ var l=regionCourses();if(!l.length)return courseShelf();
+ return'<section class="shelf hero"><div class="shead2"><h2>혼자 가기 좋은 코스</h2><button class="linkbtn" data-go="courses">전체 보기</button></div><div class="rail2">'+l.map(function(x){return pcard(x,"data-open")}).join("")+'</div></section>'}
+function railBanner(){
+ var id=S.region==="공주"?"c2":"s"+["삼척","청도","영월","하동"].indexOf(S.region),p=inRegion(function(x){return x.photo&&x.lic==="1"&&x.cat!=="음식점"})[0];
+ return'<button class="bnr" data-open="'+id+'"'+(p?' style="background-image:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.25)),url(\''+esc(p.photo)+'\')"':'')+'><small>열차 할인</small><b>기차 타고<br>반값에 떠나 보세요</b><span>방문 인증하면 운임 50% 쿠폰</span></button>'}
+/* 광고 자리 시안: 실제 업체가 아닌 가상의 상품 */
+function sampleAd(){return'<button class="adx" data-ad="1"><span class="adpic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M5 10a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2ZM9 13h6v4H9Z"/></svg></span><span class="adtx"><b>하루치만 담는 가벼운 배낭</b><small>느린보 배낭</small></span><em>광고 예시</em></button>'}
 var oldHome=home;
 home=function(){
  if(S.q)return oldHome();
- var lc=liveCard();
- return(lc||'<div class="intro"><h1>혼자 가는 '+S.region+' 여행</h1><p>코스 '+regionCourses().length+'개, 장소 '+inRegion(function(x){return x.type==="place"}).length+'곳</p></div>')+regionChips()+finder()+openNow()+courseShelf()+quick()+banner()
-  +shelf("열차 할인","",S.region==="공주"?["c2"]:["s"+["삼척","청도","영월","하동"].indexOf(S.region)],{light:true})};
+ var T=themeShelf;
+ return(liveCard()||"")+'<div class="hometabs">'+regionChips()+'</div>'+heroCourses()
+  +T(THEMES[0])+T(THEMES[1])+railBanner()+T(THEMES[2])+T(THEMES[3])+sampleAd()+T(THEMES[4])+T(THEMES[5])};
 
 /* 사진 격자(탐색과 상세 아래): 두 줄로 높이를 다르게 */
 var RATIO=["3/4","1/1","4/5","2/3","5/6"];
@@ -1926,8 +1924,8 @@ function pins(list){
 var oldMosaic=mosaic;
 mosaic=function(){
  if(!isPhone())return oldMosaic();
- var all=inRegion(function(x){return(!S.cat||x.cat===S.cat)&&matchQ(x)}),l=all.slice(0,24*S.page);
- return regionChips()+chips("cat",[["","전체"]].concat(CATS.filter(function(c){return inRegion(function(x){return x.cat===c}).length}).map(function(c){return[c,c]})),S.cat)+'<p class="small sub count">'+all.length+'곳</p>'+pins(l)+(all.length>l.length?'<button class="btn line wide" data-more="1">더 보기</button>':'')};
+ var th=S.cat.indexOf("t:")===0?themeOf(S.cat.slice(2)):null,all=inRegion(function(x){return(th?th.f(x):!S.cat||x.cat===S.cat)&&matchQ(x)}),l=all.slice(0,24*S.page);
+ return regionChips()+chips("cat",[["","전체"]].concat(THEMES.filter(function(t){return inRegion(t.f).length}).map(function(t){return["t:"+t.k,t.chip]}),CATS.filter(function(c){return inRegion(function(x){return x.cat===c}).length}).map(function(c){return[c,c]})),S.cat)+(th&&th.note?'<p class="small sub">'+th.note+'</p>':"")+'<p class="small sub count">'+all.length+'곳</p>'+pins(l)+(all.length>l.length?'<button class="btn line wide" data-more="1">더 보기</button>':'')};
 
 /* 휴대폰 상세: 핀터레스트처럼 큰 사진, 정보, 이어서 둘러보기 */
 var oldModal=modalView;
@@ -2022,10 +2020,10 @@ function edDrawer(k){
   +'<div class="drb two"><button class="btn line" data-me="up:'+k+'"'+(i<=0?" disabled":"")+'>위로</button><button class="btn line" data-me="dn:'+k+'"'+(i>=l.length-1?" disabled":"")+'>아래로</button></div>'
   +'<div class="drb two">'+(p?'<button class="btn line" data-open="'+p.id+'">장소 정보</button><a class="btn line" href="'+mapUrl(p)+'" target="_blank" rel="noopener">길찾기</a>':'<button class="btn line" data-me="form:'+k+'">수정</button>')+'</div><div class="drb"><button class="linkbtn" data-me="del:'+k+'">일정에서 빼기</button></div>')}
 document.addEventListener("click",function(ev){
- var t=ev.target.closest("[data-find],[data-quick],[data-ed],[data-mopen],[data-mclose],[data-mput],[data-mtpl],[data-me],[data-mcat]");
+ var t=ev.target.closest("[data-theme],[data-ad],[data-ed],[data-mopen],[data-mclose],[data-mput],[data-mtpl],[data-me],[data-mcat]");
  if(!t){if(ev.target.id==="drawer")closeDrawer();return}var d=t.dataset;
- if(d.find){if(d.find==="next")S.fPick++;else{var a=d.find.split(":");S[a[0]]=a[0]==="fLen"?+a[1]:a[1]==="true";S.fPick=0}var y=scrollY;render();scrollTo(0,y);return}
- if(d.quick){S.cat=d.quick;S.page=1;S.view="feed";S.pin=null;render();scrollTo(0,0);return}
+ if(d.theme){S.cat="t:"+d.theme;S.page=1;S.view="feed";S.pin=null;render();scrollTo(0,0);return}
+ if(d.ad){toast("광고 자리를 보여 주는 예시예요");return}
  if(d.ed){edDrawer(d.ed);return}
  if(d.mopen){S.mcat=null;addDrawer();return}
  if(d.mclose){closeDrawer();return}
