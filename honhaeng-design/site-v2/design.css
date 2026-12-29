@@ -232,3 +232,21 @@ html.lock,html.lock body{overflow:hidden}
  .madd1{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1}
  .dr{height:82%}.dr .meta{flex-wrap:nowrap;overflow-x:auto}.dr .meta .chip{flex:none;min-height:36px}
 }
+
+/* 12-29 아이폰 화면 반영: 카드 정보 위계, 탭, 버튼 높이 */
+.shelf h2{margin:0 0 12px}.shead2 h2{margin:0}.shead2{margin:0 0 12px}
+.pcard .m1,.pcard .m2{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.4;letter-spacing:-.01em;text-align:left}
+.pcard .m1{font-size:14px;font-weight:700;color:var(--ink);margin-top:8px}.pcard .m2{font-size:12px;color:var(--sub)}
+html body .app.app .pimg .mark,html body .app.app .wpin .mark{background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.6);padding:0;min-width:0;width:auto;height:auto}
+.ftabs{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line)}
+.ft{display:flex;gap:20px}html body .app.app .ft button{border:0;background:none;padding:0;min-height:40px;font:inherit;font-size:14px;font-weight:600;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:0!important}
+html body .app.app .ft button.on{color:var(--ink);border-bottom-color:var(--ink)}
+html body .app.app .fwalk{border:1px solid var(--line);background:#fff;color:var(--sub);font:inherit;font-size:12px;font-weight:600;height:30px;padding:0 12px;border-radius:999px!important;margin-bottom:5px}
+html body .app.app .fwalk.on{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:760px){
+ html body .app.app .meta .chip{min-height:34px;height:34px;padding:0 14px;border-radius:999px!important;font-size:13px}
+ html body .app.app .btn{min-height:44px;padding-top:0;padding-bottom:0;border-radius:12px!important}html body .app.app .btn.sm{min-height:34px}
+ html body .app.app .pdact .btn,html body .app.app .madd1{border-radius:999px!important}
+ html body .app.app .madd{min-height:46px}
+}
+html body .app.app .pcard{display:flex;flex-direction:column;justify-content:flex-start}html body .app.app .pcard .pimg{margin-bottom:0;flex:none}
