@@ -264,3 +264,8 @@ html body .app.app .shelf.hero .pimg .tt{font-size:20px;left:14px;right:14px;bot
 .adpic{width:56px;height:56px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
 .adtx{display:grid;flex:1;min-width:0}.adtx b{font-size:14px}.adtx small{font-size:12px;color:var(--sub)}.adx em{font-style:normal;font-size:10px;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:1px 5px;align-self:flex-start;white-space:nowrap}
 @media(min-width:761px){html body .app.app .shelf.hero .rail2 .pcard{flex-basis:calc((100% - 32px)/3)}.bnr{min-height:220px;padding:28px}.bnr b{font-size:30px}}
+
+a.btn{display:flex;align-items:center;justify-content:center}
+@media(max-width:760px){html body #toast,html body .toast{top:calc(12px + env(safe-area-inset-top));bottom:auto}
+ html body .app.app .hometabs .meta .chip{min-width:44px}.shead2 .linkbtn{min-height:36px;padding:0 0 0 12px}}
+@media(min-width:761px){.hometabs~.shelf .rail2{overflow:hidden}.hometabs~.shelf .rail2 .pcard:nth-child(n+5){display:none}.hometabs~.shelf.hero .rail2 .pcard:nth-child(n+4){display:none}}
