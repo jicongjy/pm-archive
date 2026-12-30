@@ -437,3 +437,15 @@ html body .app.app .mytabs button.on{background:#fff;color:var(--text);font-weig
 html body .app.app .myhead{margin-bottom:4px}.myhead+p.sub{margin:0 0 4px;font-size:12px}.myhead span.sub{display:none}
 html body .app.app .trips .trip.ph .tbody b{color:#fff}
 html body .app.app .trips .trip.ph .tbody>:first-child:not(b){background:rgba(0,0,0,.55);color:#fff;border-color:transparent}
+/* 탭: 상자, 테두리, 밑줄 없이 글자 크기와 진하기로만 (마이페이지, 일차, A안 B안) */
+html body .app.app .mytabs{display:flex;gap:18px;align-items:baseline;background:none;border:0;border-radius:0;padding:0;margin:14px 0 16px}
+html body .app.app .mytabs button,html body .app.app .mytabs button.on{background:none;border:0;border-radius:0;box-shadow:none;padding:0;min-height:44px;font-size:19px;font-weight:700;letter-spacing:-.03em;color:#B4B4B0;white-space:nowrap}
+html body .app.app .mytabs button.on{color:var(--text)}
+.mytabs b{font-size:12px;font-weight:700;vertical-align:super;margin-left:1px}
+html body .app.app .mdays,html body .app.app .mplans,html body .app.app .plans{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+html body .app.app .mdays{display:flex;gap:18px;margin:4px 0 8px}
+html body .app.app .mplans{display:flex;gap:12px;align-items:center}
+html body .app.app .mdays button,html body .app.app .mplans button[data-alt],html body .app.app .plans button[data-alt]{flex:none;width:auto;background:none;border:0;border-radius:0;box-shadow:none;padding:0 2px;min-height:40px;font-weight:700;color:#B4B4B0;white-space:nowrap}
+html body .app.app .mdays button.on,html body .app.app .mplans button[data-alt].on,html body .app.app .plans button[data-alt].on{background:none;color:var(--text)}
+html body .app.app .mdays button b{font-size:17px}html body .app.app .mdays button small{font-size:11px;font-weight:700;color:inherit;vertical-align:super;margin-left:2px}
+html body .app.app .mplans button[data-alt]{font-size:15px}
