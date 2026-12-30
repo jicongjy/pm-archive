@@ -55,7 +55,8 @@ html,body{background:#fff}
 .page{max-width:none;padding:0;margin:0}
 .app,.app.home-view{border:0;border-radius:0;min-height:100vh;min-height:100dvh}
 .app>.top,.app>.body{max-width:none}
-.body{padding-left:max(16px,calc((100% - 1200px)/2));padding-right:max(16px,calc((100% - 1200px)/2))}
+/* 머리와 본문의 양옆은 한 값을 같이 쓴다. 아주 넓은 화면에서는 둘 다 1600px에서 멈춘다 */
+.body{padding-left:16px;padding-right:16px}@media(min-width:761px){html body .app.app>.top,html body .app.app>.body{--edge:max(24px,calc((100% - 1600px)/2));padding-left:var(--edge);padding-right:var(--edge)}}@media(min-width:1100px){html body .app.app>.top,html body .app.app>.body{--edge:max(36px,calc((100% - 1600px)/2))}}
 .app-note{padding-bottom:28px}
 .meta.regions{flex-wrap:nowrap;overflow-x:auto;margin:0 0 14px;padding-bottom:2px;scrollbar-width:none}.meta.regions::-webkit-scrollbar{display:none}.meta.regions .chip{flex:none;min-height:36px;padding:6px 14px}
 .count{margin:0 0 10px}.btn.wide{width:100%;margin-top:18px}
@@ -592,13 +593,8 @@ html body .app.app .wrail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type
 /* 하루 뽑기: 앞뒤 구역과 확실히 나뉘게 어두운 판 위에 카드를 놓는다 */
 html body .app.app .shelf.pick{box-sizing:border-box;padding:34px 36px 36px;border-radius:24px;background:#1b1b1a;color:#fff;overflow:hidden;min-height:470px}
 html body .app.app .shelf.pick .shead2{margin:0}html body .app.app .shelf.pick h2{color:#fff}html body .app.app .shelf.pick .shead2 .linkbtn{background:rgba(255,255,255,.14);color:#fff}
-html body .app.app .shelf.pick .dsub{margin:6px 0 0;font-size:15px;color:#c9c9c5}.dnote{margin:12px 0 0;font-size:13px;color:#a9a9a5;text-align:center}
+html body .app.app .shelf.pick .dsub{margin:6px 0 0;font-size:15px;color:#c9c9c5}
 .cback{display:grid;place-items:center;border-radius:18px;background:var(--now);color:#15170F;box-shadow:inset 0 0 0 7px var(--now),inset 0 0 0 9px rgba(21,23,15,.85)}.cback svg{width:40%;max-width:84px}
-html body .app.app .deck{position:relative;display:block;width:100%;height:270px;margin:14px 0 6px;padding:0;border:0;background:none;cursor:pointer}
-.deck>span{position:absolute;left:50%;top:26px;width:150px;height:210px;margin-left:-75px;transform-origin:50% 130%;transform:rotate(calc(var(--i)*11deg));transition:transform .3s;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}.deck .cback{width:100%;height:100%}
-.deck:active>span:nth-child(3){transform:translateY(-16px)}
-.shuf .deck>span{animation:shuf .95s cubic-bezier(.5,0,.3,1) both;animation-delay:calc((var(--i) + 2)*25ms)}
-@keyframes shuf{0%{transform:rotate(calc(var(--i)*11deg))}22%{transform:rotate(0)}40%{transform:translateX(calc(var(--i)*46px)) rotate(calc(var(--i)*-5deg))}58%{transform:none}74%{transform:translateX(calc(var(--i)*-46px)) rotate(calc(var(--i)*5deg))}100%{transform:none}}
 html body .app.app .shelf.pick .pkhead{display:flex;align-items:baseline;gap:8px;margin:16px 0 14px;color:#fff}.shelf.pick .pkhead b{flex:1;font-size:22px}.shelf.pick .pkhead i{font-style:normal;font-size:22px;color:#c9c9c5}
 html body .app.app .shelf.pick .scene{position:relative;border-radius:18px;background:#fff;color:var(--ink);perspective:900px}
 .sface{display:block;box-sizing:border-box;height:100%;padding:8px 8px 16px}.sface>em,.sface>b,.sface>small{padding:0 8px}html body .app.app .sface .pimg{border-radius:12px!important}
@@ -608,7 +604,7 @@ html body .app.app .shelf.pick .pkacts{margin:18px 0 0}html body .app.app .shelf
 .deal .scene,.deal .scene>.cback,.deal .sface{animation-delay:calc(var(--i,4)*170ms)}.deal .scene>.cback{animation-delay:calc(var(--i)*170ms + 330ms)}.deal .sface{animation-delay:calc(var(--i)*170ms + 580ms)}
 @keyframes dealin{from{transform:translateY(120px) rotate(8deg);opacity:0}}@keyframes flipb{50%,to{transform:rotateY(90deg)}to{visibility:hidden}}@keyframes flipf{from{transform:rotateY(-90deg)}}
 @media(max-width:760px){html body .app.app .shelf.pick{margin-left:-16px;margin-right:-16px;padding:32px 16px 34px;border-radius:0}html body .app.app .shelf.pick .rail2.scenes{margin:0 -16px;padding:0 16px;scroll-padding:0 16px}}
-@media(prefers-reduced-motion:reduce){.shuf .deck>span,.deal .scene,.deal .scene>.cback,.deal .sface{animation:none}.deal .scene>.cback{display:none}}
+@media(prefers-reduced-motion:reduce){.deal .scene,.deal .sface{animation:none}.deal .scene>.cback{display:none}}
 /* 여행지 창: 화면보다 길면 목록만 밀리고, 닫기는 늘 보인다 */
 html body .app.app .shade>.modal:not(.bigmap){max-height:calc(100dvh - 40px - env(safe-area-inset-bottom));overflow:auto;box-sizing:border-box}
 html body .app.app .shade>.rgm{display:flex;flex-direction:column;overflow:hidden!important;padding-bottom:16px}.rgm .rglist{flex:1;min-height:0;overflow:auto;margin:8px 0 0}.rgm .acts{flex:none;margin-top:12px}html body .app.app .rgm .acts .btn{width:100%}
@@ -629,7 +625,7 @@ html body .app.app .pgc.sel{padding:10px 12px 12px}html body .app.app .pgc.sel .
 .pgc .msum{padding-bottom:14px}
 html body .app.app .tview .pgc>h3{margin:0 0 6px;font-size:18px}.tview .pgc .stop:first-child{border-top:0}.tview .tvhead{margin-bottom:16px}
 html body .app.app .shelf.pick .shead2{display:flex;align-items:center;min-height:36px}html body .app.app .shelf.pick p.dsub{margin:8px 0 0!important}
-html body .app.app .draw0 .deck{height:296px;margin:18px 0 0}html body .app.app .draw0 .pkacts{height:auto;margin:0 auto!important}html body .app.app .draw0 .pkacts .btn{min-height:52px;height:auto}html body .app.app .draw0 p.dnote{position:static;margin:14px 0 0!important}
+html body .app.app .draw0 .pkacts{height:auto;margin:0 auto!important}html body .app.app .draw0 .pkacts .btn{min-height:52px;height:auto}html body .app.app .draw0 p
 html body .app.app .shelf.pick .rail2.scenes{align-items:stretch}html body .app.app .shelf.pick .scenes>.scene{height:auto;align-self:stretch}
 html body .app.app .shelf.worry h2{margin:0 0 14px}
 @media(min-width:761px){html body .app.app .hft{max-width:412px}}
@@ -717,10 +713,6 @@ html body .app.app .cv3 .ev1.sel{background:#fff;border-color:var(--ink);box-sha
 html body .app.app .rgs .on span{box-shadow:0 0 0 3px #fff,0 0 0 7px var(--now)}html body .app.app .rglist button.on{box-shadow:inset 0 0 0 3px var(--now);border-color:var(--ink)}
 @media(max-width:760px){html body .app.app .menu button.on{background:none!important}html body .app.app .menu button.on svg{box-sizing:content-box;padding:2px 13px;margin:-2px 0;border-radius:999px;background:var(--now)}}
 /* 어디로 갈까요: 이 줄 아래가 고른 지역에 따라 바뀐다 */
-html body .app.app .where{margin:0 0 var(--g-sec)}.where .shead2 h2{margin:0}.rgs{display:flex;gap:22px;margin:14px -7px 0;padding:8px 7px;overflow-x:auto;scrollbar-width:none}.rgs::-webkit-scrollbar{display:none}
-.rgs button{flex:none;display:grid;justify-items:center;gap:12px;padding:0;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer}.rgs span{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:var(--ink) center/cover;color:#fff}.rgs span svg{width:38px;height:42px}.rgs b{font-size:15px;font-weight:600;letter-spacing:-.03em}.rgs .on b{font-weight:800}
-.where>p{margin:12px 0 0;font-size:14px;color:#5f5f5f}.where>p b{color:var(--ink)}
-@media(max-width:760px){.rgs{gap:16px;margin-left:-16px;margin-right:-16px;padding:8px 23px}.rgs span{width:70px;height:70px}.rgs span svg{width:30px}}
 html body .app.app .hintro{--hb:112px!important}html body .app.app .hgo{position:relative;z-index:3;flex:none;margin:0 0 18px 24px;min-height:44px;padding:0 18px;border:1.5px solid #fff;border-radius:999px;background:rgba(0,0,0,.28);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}html body .app.app .hintro .hhow{margin:0 0 6px}
 @media(max-width:760px){html body .app.app .hintro{--hb:92px!important}.hsl{flex-direction:column;align-items:flex-start;justify-content:flex-end}html body .app.app .hgo{margin:4px 0 14px}}
 /* 줄 제목 */
@@ -740,11 +732,6 @@ html body .app.app .bnt small,html body .app.app .adbt small{font-size:15px;font
 html body .app.app .adbt{gap:4px}html body .app.app .adbt em{justify-self:start;margin:0 0 6px;padding:2px 8px;border:1px solid var(--ink);border-radius:6px;font-size:12px;font-weight:600;font-style:normal;color:var(--ink)}.adbt strong{font-size:22px;font-weight:800;letter-spacing:-.03em}.bnr:hover .trn{transform:translateX(18px)}.trn{transition:transform .6s}
 @media(max-width:760px){html body .app.app .bnr,html body .app.app .adb{display:flex;align-items:flex-start;justify-content:flex-start}html body .app.app .bnr{min-height:312px}.bnt,.adbt{flex:none;align-content:start;padding:24px 20px}html body .app.app .bnt b,html body .app.app .adbt b{font-size:27px}html body .app.app .adb{min-height:410px}}
 html body .app.app .pgc .dayb{margin:0;padding:0;border:0}html body .app.app .pgc .dco{padding:12px 0;border-radius:0;border-top:1px solid var(--line)}
-/* 하루 뽑기: PC에서는 코스 수만큼 펼친다 */
-html body .app.app .deck.wide{height:300px;margin:22px 0 14px}.deck.wide>span{top:34px;left:calc(50% - 75px + var(--i)*min(104px,(100% - 190px)/(var(--n) - 1)));margin:0;transform-origin:50% 100%;transform:translateY(calc(var(--y)*34px)) rotate(calc(var(--i)*18deg/var(--n)));transition:transform .18s}
-.deck.wide>span:hover{transform:translateY(-26px)}.shuf .deck.wide>span{animation:gather .95s cubic-bezier(.5,0,.3,1) both;animation-delay:0s}.shuf .deck.wide>.mine{z-index:5;animation:mine .95s cubic-bezier(.5,0,.3,1) both}
-@keyframes gather{to{left:calc(50% - 75px);transform:none;opacity:.25}}@keyframes mine{40%{transform:translateY(-34px)}to{left:calc(50% - 75px);transform:translateY(-10px) scale(1.12)}}
-@media(prefers-reduced-motion:reduce){.shuf .deck.wide>span{animation:none}}
 /* PC 일정 짜기 */
 @media(min-width:1101px){html body .app.app .cv3{grid-template-columns:348px 316px minmax(0,1fr);gap:22px}}
 html body .app.app .cv3>.find{max-height:none;padding:14px;border-radius:20px;overflow:visible}.fhead{display:flex;gap:8px}.fhead label{display:flex;align-items:center;gap:6px;font-size:0}.fhead select,.fhead input{min-height:44px;border:1px solid #CFCFCB;border-radius:12px;background:#fff;font:inherit;font-size:15px;color:var(--ink)}.fhead select{padding:0 8px;font-weight:700}.fhead input{flex:1;min-width:0;width:100%;padding:0 12px}
@@ -763,3 +750,24 @@ html body .app.app .bacts .btn.line.on{background:var(--soft2)}
 @media(min-width:761px){html body .app.app .licgo{padding:20px 28px;border-radius:20px}.licgo img{width:168px;height:auto}.licgo b{font-size:22px;letter-spacing:-.04em}.licgo small{font-size:15px}}
 .dcn b,.dcn small{display:block}.dcn b{font-size:15px;line-height:1.35}.dcn small{margin-top:2px;font-size:13px;color:#5f5f5f}
 .trart{display:block;position:relative;overflow:hidden}.trart svg{position:absolute;inset:0;width:100%;height:100%}html body .app.app a.btn{text-decoration:none}
+/* 하루 뽑기: 앞면(그림, 단서 둘)이 보이게 깐다. 라임 테두리는 지금 고른 카드 */
+.hand{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px;margin:26px 0 24px;padding:6px 0}
+html body .app.app .pcd{display:flex;flex-direction:column;min-width:0;padding:0;border:0;border-radius:18px;overflow:hidden;background:#fff;color:#15170F;font:inherit;text-align:left;cursor:pointer;transform:rotate(calc((var(--i) - (var(--n) - 1)/2)*.7deg)) translateY(calc((var(--i) - (var(--n) - 1)/2)*(var(--i) - (var(--n) - 1)/2)*2px));transition:transform .2s,opacity .3s,box-shadow .15s}
+.cart{display:block;aspect-ratio:160/150;overflow:hidden}.cart svg{display:block;width:100%;height:100%}
+.cclue{display:flex;flex-direction:column;flex:1;padding:14px 14px 16px}html body .app.app .cclue b{display:block;font-size:18px;font-weight:700;line-height:1.35;letter-spacing:-.03em;word-break:keep-all}.cclue small{margin-top:auto;padding-top:12px;font-size:13px;color:#5f5f5f}
+html body .app.app .pcd.hot,html body .app.app .pcd.mine{box-shadow:0 0 0 5px var(--now)}
+@media(hover:hover){.draw0:not(.spin) .pcd:hover{transform:translateY(-12px)!important;box-shadow:0 0 0 5px var(--now)!important}}
+html body .app.app .hand .pcd.mine{transform:translateY(-12px) scale(1.04);z-index:2}.hand .pcd.off{opacity:.18}.spin .pkacts{visibility:hidden}
+html body .app.app .shelf.pick .pkacts{display:flex;gap:10px;justify-content:center;max-width:none!important;width:auto!important}html body .app.app .shelf.pick .pkacts .btn{flex:0 1 260px;width:auto;min-height:52px}
+.pkrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5fr);gap:22px;align-items:stretch}html body .app.app .pcd.still{transform:none;cursor:default}.pkrow>.rail2{min-width:0}
+@media(max-width:1199px) and (min-width:761px){html body .app.app .cclue b{font-size:16px}}
+@media(max-width:760px){.hand{display:flex;gap:12px;margin:18px -16px 20px;padding:8px 16px 12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 16px;scrollbar-width:none}.hand::-webkit-scrollbar{display:none}html body .app.app .hand .pcd{flex:0 0 170px;scroll-snap-align:start;transform:none}html body .app.app .hand .pcd.mine{transform:none}.spin .hand{scroll-snap-type:none}.pkrow{display:block}html body .app.app .pkrow>.pcd{display:none}html body .app.app .shelf.pick .pkacts .btn{flex:1 1 0;padding:0 8px}}
+@media(prefers-reduced-motion:reduce){html body .app.app .pcd{transition:none}}
+/* 띠: 지금 갈 수 있는 곳 */
+html body .app.app .band{display:flex;align-items:center;gap:18px;width:100%;margin:0 0 var(--g-sec);padding:16px 22px;border:0;border-radius:20px;background:var(--ink);color:#fff;font:inherit;text-align:left;cursor:pointer}
+.bpics{display:flex;flex:none}.bpics i{width:52px;height:52px;margin-left:-14px;border-radius:50%;background-size:cover;box-shadow:0 0 0 3px var(--ink)}.bpics i:first-child{margin-left:0}
+.btxt{flex:1;min-width:0}html body .app.app .btxt b{display:block;font-size:20px;letter-spacing:-.03em;color:#fff}.btxt small{display:block;margin-top:3px;font-size:14px;color:#c9c9c5}.bgo{flex:none;font-style:normal;font-size:24px}
+@media(max-width:760px){html body .app.app .band{gap:12px;padding:16px}.bpics i{width:36px;height:36px;margin-left:-22px;box-shadow:0 0 0 2px var(--ink)}html body .app.app .btxt b{font-size:16px}.btxt small{font-size:13px}}
+/* 일정 만들기 확인 */
+html body .app.app .mkm{width:min(460px,100%)}.mkm .mkn{margin:6px 0 14px;font-size:15px;font-weight:600}.mkl{list-style:none;margin:0;padding:4px 16px;border-radius:14px;background:var(--soft)}.mkl li{display:flex;gap:14px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}.mkl li:first-child{border-top:0}.mkl time{flex:none;width:46px;font-weight:700}
+.mkd{display:block;margin:18px 0 0}.mkd b{display:block;margin:0 0 8px;font-size:15px}html body .app.app .mkd input{width:100%;min-height:48px;box-sizing:border-box;font-size:16px}.mkm .mkw{margin:8px 0 0;color:var(--ink)}
