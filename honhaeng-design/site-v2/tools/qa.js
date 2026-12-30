@@ -42,7 +42,7 @@ const J={
  compare:async p=>{await seed(p,{off:5,alts:true});await go(p,'canvas');await click(p,'[data-cmp]')},
  altCopy:async p=>{await J.plan(p);await click(p,'[data-altcopy]')},newTrip:async p=>{await J.plan(p);await click(p,'[data-tpick]');await click(p,'[data-newtrip]')},
  tripMenu:async p=>{await J.plan(p);await click(p,'[data-tmenu]')},
- live:async p=>{await seed(p,{live:true});await go(p,'feed');await p.evaluate(()=>document.querySelector('#liveTab').click())},
+ liveNone:async p=>{await go(p,'live')},liveTry:async p=>{await go(p,'live');await click(p,'[data-trylive]')},liveNight:async p=>{await J.liveTry(p);await click(p,'[data-tryat="1110"]')},draw:async p=>{await click(p,'.deck');await p.waitForTimeout(3000)},regionPick:async p=>{await click(p,'[data-rgopen]')},live:async p=>{await seed(p,{live:true});await go(p,'feed');await p.evaluate(()=>document.querySelector('#liveTab').click())},
  liveEnd:async p=>{await J.live(p);await click(p,'[data-wrap]')},arrive:async p=>{await J.liveEnd(p);await click(p,'[data-arrive]')},
  record:async p=>{await J.liveEnd(p);await click(p,'[data-record]')},
  my:async p=>{await seed(p,{off:5});await p.evaluate(()=>document.querySelector('#who').click())},
@@ -51,12 +51,12 @@ const J={
 };
 const measure=()=>{const out=[],vis=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width&&r.height&&c.visibility!=='hidden'&&c.opacity!=='0'};
  const W=document.documentElement.clientWidth;if(document.documentElement.scrollWidth>W+1)out.push('가로 넘침 '+document.documentElement.scrollWidth);
- document.querySelectorAll('img').forEach(i=>{if(vis(i)&&i.complete&&!i.naturalWidth)out.push('깨진 사진 '+i.src.slice(-40))});
+ document.querySelectorAll('img').forEach(i=>{if(vis(i)&&i.getAttribute('src')&&i.complete&&!i.naturalWidth)out.push('깨진 사진 '+i.src.slice(-40))});
  const scope=document.querySelector('.shade.dyn')||document.querySelector('#drawer')||(document.querySelector('#sheetwrap.on')?document.querySelector('#sheet'):document.querySelector('.app'));
  const seen={};scope.querySelectorAll('button,a,h1,h2,h3,b,small,span,p').forEach(e=>{if(!vis(e)||e.closest('.leaflet-container,svg,.demo'))return;const c=getComputedStyle(e),r=e.getBoundingClientRect();
   const own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());if(!own)return;const t=e.textContent.trim();
   if(e.scrollWidth>e.clientWidth+2&&c.overflow!=='visible'&&c.textOverflow!=='ellipsis')out.push('글자 잘림 '+t.slice(0,24));
-  const rail=e.closest('.rail2,.regions,.bml,.tscroll,.cmp2,.meta');if(!rail&&(r.right>W+2||r.left<-2))out.push('화면 밖 '+t.slice(0,24));
+  const rail=e.closest('.rail2,.hrail,.regions,.bml,.tscroll,.cmp2,.meta');if(!rail&&(r.right>W+2||r.left<-2))out.push('화면 밖 '+t.slice(0,24));
   const rgb=s=>(s.match(/[\d.]+/g)||[]).map(Number);let b=e,bgc=null,img=false;while(b&&!bgc){const k=getComputedStyle(b),v=rgb(k.backgroundColor);if(k.backgroundImage!=='none'||b.matches('.pimg,.trip.ph,.bnr,.adb')){img=true;break}if(v.length<4||v[3]>.5)bgc=v;b=b.parentElement}
   if(bgc&&!img){const L=v=>{const f=x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(v[0])+.7152*f(v[1])+.0722*f(v[2])};const a=L(rgb(c.color)),d=L(bgc),k=(Math.max(a,d)+.05)/(Math.min(a,d)+.05);if(k<3&&!e.disabled&&!e.closest('[disabled],[aria-hidden]'))out.push('흐린 글자 '+k.toFixed(1)+' '+t.slice(0,24))}
   if(e.matches('button,a')){const k=t;if(!e.closest('.rail2,.xp,.wgrid,.stops,.lvlist,.pkstops,.pane,.mlist,.drl,.vcmp,.rglist,.mygrid,.lvalt,.swapbox,.menu,#menu')){seen[k]=(seen[k]||0)+1}

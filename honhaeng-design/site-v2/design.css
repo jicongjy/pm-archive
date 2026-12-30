@@ -533,18 +533,19 @@ html body .app.app .drdel{display:inline-flex;align-items:center;justify-content
 @media(max-width:379px){html body .app.app .pimg .tt{font-size:16px}}
 @media(max-width:349px){html body .app.app .pcard .pimg,html body .app.app .wpin .pimg{aspect-ratio:1/1.12}html body .app.app .pimg .tt{font-size:15px}}
 /* 첫 화면: 화면을 꽉 채운 사진 한 장과 한마디 */
-html body .app.app .hintro{position:relative;overflow:hidden;display:flex;align-items:flex-end;margin:0 0 40px;min-height:540px;border-radius:24px;background:#1b1b1a;color:#fff}
-.hpic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hintro:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.05) 32%,rgba(0,0,0,.18) 52%,rgba(0,0,0,.82));pointer-events:none}
-.htx{position:relative;z-index:1;width:100%;padding:40px 44px}
-html body .app.app .hintro h1{margin:0 0 12px;font-size:60px;font-weight:800;line-height:1.16;letter-spacing:-.05em;color:#fff}
+html body .app.app .hintro{--hb:178px;position:relative;overflow:hidden;display:grid;margin:0 0 40px;min-height:540px;border-radius:24px;background:#1b1b1a;color:#fff}
+.hpic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p)}.hsl:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.05) 32%,rgba(0,0,0,.18) 52%,rgba(0,0,0,.82));pointer-events:none}
+.hrail{grid-area:1/1;display:flex;min-width:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;outline-offset:-4px}.hrail::-webkit-scrollbar{display:none}
+.hsl{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:flex-end;padding:150px 44px var(--hb)}.hh{position:relative;z-index:1}
+.htx{grid-area:1/1;align-self:end;position:relative;z-index:2;box-sizing:border-box;width:100%;height:var(--hb);padding:0 44px;pointer-events:none}.htx button{pointer-events:auto}
+.hft{display:flex;align-items:center;gap:4px;margin-top:12px;max-width:none}.hft .hby{flex:1;margin:0!important}.hdots{display:flex;gap:5px}.hdots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.42);transition:width .25s}.hdots i.on{width:20px;background:#fff}
+html body .app.app .harr{width:44px;height:44px;border:0;background:none;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+html body .app.app .hintro .hh{margin:0 0 12px;font-size:60px;font-weight:800;line-height:1.16;letter-spacing:-.05em;color:#fff}
 html body .app.app .hintro .hhow{margin:0 0 20px;font-size:18px;font-weight:500;line-height:1.5;color:#fff}
 html body .app.app .hintro .hreg{display:flex;align-items:center;gap:10px;width:100%;max-width:400px;min-height:54px;padding:0 18px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .hreg small{font-size:13px;color:var(--sub)}.hreg b{font-size:17px}.hreg i{margin-left:auto;font-style:normal;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .hby{display:block;margin-top:12px;font-size:11px;color:rgba(255,255,255,.8)}
 /* 혼자라서 망설였다면 */
-html body .app.app .worry h2{margin:0 0 6px}
-html body .app.app .worry button{display:flex;align-items:center;gap:12px;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.worry button:last-child{border-bottom:0!important}
-.worry button span{flex:1;min-width:0}.worry button b{display:block;font-size:18px;letter-spacing:-.03em;line-height:1.35}.worry button small{display:block;margin-top:3px;font-size:14px;color:var(--sub)}.worry button i{font-style:normal;font-size:22px;color:#8a8a87}
 /* 장소 카드: 꾸미지 않은 사진, 글자는 아래 */
 html body .app.app .pimg.shot{display:block;position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;border-radius:14px!important;background:var(--soft)!important}
 html body .app.app .pimg.shot>.ed-card,html body .app.app .pimg.shot>.ed-raw{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;background:none!important}
@@ -567,24 +568,81 @@ html body .app.app .shelf.pick .pkacts{display:flex;gap:8px;margin:18px 0 0;padd
 html body .app.app .mdays{display:flex;gap:4px;margin:0 0 18px;padding:4px;border-radius:14px;background:var(--soft);overflow-x:auto;scrollbar-width:none}
 html body .app.app .mdays button{flex:1 0 76px;display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:0 10px;border:0;border-radius:11px;background:none;color:#6f6f6d;font:inherit;cursor:pointer}.mdays b{font-size:15px;color:inherit}.mdays small{font-size:13px;font-weight:600;color:inherit}
 html body .app.app .mdays button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
-.soloday{margin:0 0 14px;padding:14px 16px 6px;border-radius:16px;background:var(--soft)}.soloday h3{margin:0 0 4px;font-size:16px;letter-spacing:-.03em}.soloday ul{list-style:none;margin:0;padding:0}.soloday li{padding:7px 0;border-top:1px solid #e2e2de}.soloday li:first-child{border-top:0}.soloday li small{font-size:12.5px;color:var(--sub)}.soloday li p{margin:1px 0 0;font-size:14px;font-weight:600;line-height:1.45;color:var(--ink)}
 .mdusk{display:flex;align-items:center;gap:10px;margin:6px 0 10px;font-size:13px;font-weight:700;color:var(--ink)}.mdusk:before,.mdusk:after{content:"";flex:1;height:1px;background:#bdbdb9}
 .mfree{margin:4px 0 8px 52px;padding:9px 13px;border-radius:12px;border:1px dashed #c9c9c5}.mfree b{display:block;font-size:13.5px}.mfree small{font-size:12.5px;color:var(--sub)}
 .autosave{margin:14px 0 0!important;text-align:center;font-size:12px!important}
 @media(max-width:760px){
  .rail2,.mdays,.chips,.meta{scrollbar-width:none!important}
- html body .app.app .hintro{margin:-14px -16px 34px;min-height:min(640px,calc(100svh - 74px));border-radius:0}.htx{padding:150px 20px 22px}
- html body .app.app .hintro h1{font-size:41px}html body .app.app .hintro .hhow{font-size:16px;margin-bottom:18px}
+ html body .app.app .hintro{margin:-14px -16px 34px;min-height:min(640px,calc(100svh - 74px));border-radius:0}.hintro{--hb:164px!important}.hsl{padding:150px 20px var(--hb)}.htx{padding:0 20px}html body .app.app .harr{display:none}
+ html body .app.app .hintro .hh{font-size:41px}html body .app.app .hintro .hhow{font-size:16px;margin-bottom:18px}
  html body .app.app.home-view .top:has(~.body>.hintro:first-child){position:absolute;left:0;right:0;top:0;z-index:4;background:none;border:0;color:#fff}
  html body .app.app.home-view .top:has(~.body>.hintro:first-child) .logo img{filter:invert(1)}
  html body .app.app.home-view .top:has(~.body>.hintro:first-child) :is(#candBtn,#who){background:none!important;color:#fff!important}
  html body .app.app.home-view .top:has(~.body>.hintro:first-child) .search{background:rgba(255,255,255,.94)}
  html body .app.app.home-view .top:has(~.body>.hintro:first-child) #who.me svg{color:#fff}html body .app.app.home-view .top:has(~.body>.hintro:first-child) #candBtn b{background:#fff!important;color:#161616!important}
- .hpic{height:74%}html body .app.app .hintro:after{background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 24%,rgba(27,27,26,0) 48%,rgba(27,27,26,.82) 66%,#1b1b1a 74%)}
- html body .app.app .rail2 .pcard{flex:0 0 calc(134px*var(--r,1.5));min-width:0;width:auto}html body .app.app .rail2 .pcard .shot,html body .app.app .wpin .shot{aspect-ratio:var(--r,1.5)}
+ .hpic{height:74%}html body .app.app .hsl:after{background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 24%,rgba(27,27,26,0) 48%,rgba(27,27,26,.82) 66%,#1b1b1a 74%)}
+ html body .app.app .rail2 .pcard{flex:0 0 calc(var(--rh,134px)*var(--r,1.5));min-width:0;width:auto}html body .app.app .rail2 .pcard .shot,html body .app.app .wpin .shot{aspect-ratio:var(--r,1.5)}
  .scenes>.scene{flex:0 0 78%}.scenes>.endcard{flex-basis:52%}
 }
-@media(min-width:761px){.ct b{font-size:17px}.ct small{font-size:13.5px}html body .app.app .soloday ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px}html body .app.app .soloday li{border-top:0}.worry{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px}html body .app.app .worry h2{grid-column:1/-1}html body .app.app .worry button{border-bottom:0;padding:14px 0}}
+@media(min-width:761px){.ct b{font-size:17px}.ct small{font-size:13.5px}}
 html body .app.app #mysaved .ct b{font-size:13.5px}html body .app.app #mysaved .ct small{font-size:11.5px}
-@media(min-width:761px){html body .app.app .hintro:after{background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.12) 50%,rgba(0,0,0,0)),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.4))}.hpic{object-position:50% 78%!important}}
-@media(max-width:760px){html body .app.app .hintro:not(:first-child){margin:20px 0 34px;border-radius:20px;min-height:520px}.hintro:not(:first-child) .htx{padding-top:200px}}
+@media(min-width:761px){html body .app.app .hsl:after{background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.12) 50%,rgba(0,0,0,0)),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.4))}.hpic{object-position:var(--q)}}
+@media(max-width:760px){html body .app.app .hintro:not(:first-child){margin:20px 0 34px;border-radius:20px;min-height:520px}}
+/* 걱정 카드 */
+html body .app.app .wrail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}
+html body .app.app .wcard{position:relative;flex:1 1 0;min-width:0;display:block;padding:0;border:0;border-radius:22px;overflow:hidden;background:#C8B08A;color:#15170F;font:inherit;text-align:left;cursor:pointer;scroll-snap-align:start}
+.wart{display:block;position:relative;aspect-ratio:9/6.500;overflow:hidden}.wart svg{display:block;width:100%;height:100%}.wart text{font-family:inherit}
+.wart q{position:absolute;quotes:none;top:8%;left:50%;transform:translateX(-50%);padding:11px 18px;border-radius:22px;background:#fff;color:#15170F;font-size:20px;font-weight:800;letter-spacing:-.04em;line-height:1.3;white-space:nowrap;box-shadow:0 6px 20px rgba(60,50,30,.14)}
+.wart q:before,.wart q:after{content:"";position:absolute;border-radius:50%;background:#fff}.wart q:before{width:11px;height:11px;left:var(--b,62%);bottom:-15px}.wart q:after{width:6px;height:6px;left:calc(var(--b,62%) - 5px);bottom:-26px}
+.w-stay{--b:26%}.w-late{--b:26%}
+.wtx{display:block;padding:14px 18px 18px}.wtx b{display:block;font-size:20px;letter-spacing:-.04em;line-height:1.35}.wtx small{display:block;margin-top:3px;font-size:14px;color:#4b4030}
+html body .app.app .w-late{background:#3C3F33;color:#fff}.w-late .wtx small{color:#d5d7cb}
+.wart svg{filter:saturate(.12);transition:filter .7s}.wcard.on .wart svg{filter:none}.glow{opacity:0;transition:opacity .8s .15s}.wcard.on .glow{opacity:1}.man{transform:translateX(-46px);transition:transform .9s cubic-bezier(.2,.7,.3,1)}.wcard.on .man{transform:none}
+@media(hover:hover) and (min-width:761px){.wcard .wart svg{filter:none}.wcard .glow{opacity:1}.wcard .man{transform:none}.wcard:hover .man{transform:translateX(26px)}}
+@media(max-width:760px){html body .app.app .wrail{margin:0 -16px;padding:0 16px;scroll-padding:0 16px}html body .app.app .wcard{flex:0 0 84%}}
+/* 하루 뽑기: 앞뒤 구역과 확실히 나뉘게 어두운 판 위에 카드를 놓는다 */
+html body .app.app .shelf.pick{box-sizing:border-box;padding:34px 36px 36px;border-radius:24px;background:#1b1b1a;color:#fff;overflow:hidden;min-height:470px}
+html body .app.app .shelf.pick .shead2{margin:0}html body .app.app .shelf.pick h2{color:#fff}html body .app.app .shelf.pick .shead2 .linkbtn{background:rgba(255,255,255,.14);color:#fff}
+html body .app.app .shelf.pick .dsub{margin:6px 0 0;font-size:15px;color:#c9c9c5}.dnote{margin:12px 0 0;font-size:13px;color:#a9a9a5;text-align:center}
+.cback{display:grid;place-items:center;border-radius:18px;background:#BCFD93;color:#15170F;box-shadow:inset 0 0 0 7px #BCFD93,inset 0 0 0 9px rgba(21,23,15,.85)}.cback svg{width:40%;max-width:84px}
+html body .app.app .deck{position:relative;display:block;width:100%;height:270px;margin:14px 0 6px;padding:0;border:0;background:none;cursor:pointer}
+.deck>span{position:absolute;left:50%;top:26px;width:150px;height:210px;margin-left:-75px;transform-origin:50% 130%;transform:rotate(calc(var(--i)*11deg));transition:transform .3s;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}.deck .cback{width:100%;height:100%}
+.deck:active>span:nth-child(3){transform:translateY(-16px)}
+.shuf .deck>span{animation:shuf .95s cubic-bezier(.5,0,.3,1) both;animation-delay:calc((var(--i) + 2)*25ms)}
+@keyframes shuf{0%{transform:rotate(calc(var(--i)*11deg))}22%{transform:rotate(0)}40%{transform:translateX(calc(var(--i)*46px)) rotate(calc(var(--i)*-5deg))}58%{transform:none}74%{transform:translateX(calc(var(--i)*-46px)) rotate(calc(var(--i)*5deg))}100%{transform:none}}
+html body .app.app .shelf.pick .pkhead{display:flex;align-items:baseline;gap:8px;margin:16px 0 14px;color:#fff}.shelf.pick .pkhead b{flex:1;font-size:22px}.shelf.pick .pkhead i{font-style:normal;font-size:22px;color:#c9c9c5}
+html body .app.app .shelf.pick .scene{position:relative;border-radius:18px;background:#fff;color:var(--ink);perspective:900px}
+.sface{display:block;box-sizing:border-box;height:100%;padding:8px 8px 16px}.sface>em,.sface>b,.sface>small{padding:0 8px}html body .app.app .sface .pimg{border-radius:12px!important}
+html body .app.app .shelf.pick .endcard{background:#2c2c2a!important;color:#fff}.shelf.pick .endcard small{color:#c9c9c5}
+html body .app.app .shelf.pick .pkacts{margin:18px 0 0}html body .app.app .shelf.pick .pkacts .btn{background:#fff;color:#15170F;border-color:#fff}html body .app.app .shelf.pick .pkacts .btn.line{background:none;color:#fff;border-color:rgba(255,255,255,.4)}.draw0 .pkacts{margin:0 auto!important}
+.deal .scene>.cback{position:absolute;inset:0;animation:flipb .5s ease-in both;backface-visibility:hidden}.deal .scene{animation:dealin .5s cubic-bezier(.2,.8,.3,1) both}.deal .sface{animation:flipf .5s ease-out both}
+.deal .scene,.deal .scene>.cback,.deal .sface{animation-delay:calc(var(--i,4)*170ms)}.deal .scene>.cback{animation-delay:calc(var(--i)*170ms + 330ms)}.deal .sface{animation-delay:calc(var(--i)*170ms + 580ms)}
+@keyframes dealin{from{transform:translateY(120px) rotate(8deg);opacity:0}}@keyframes flipb{50%,to{transform:rotateY(90deg)}to{visibility:hidden}}@keyframes flipf{from{transform:rotateY(-90deg)}}
+@media(max-width:760px){html body .app.app .shelf.pick{margin-left:-16px;margin-right:-16px;padding:32px 16px 34px;border-radius:0}html body .app.app .shelf.pick .rail2.scenes{margin:0 -16px;padding:0 16px;scroll-padding:0 16px}}
+@media(prefers-reduced-motion:reduce){.shuf .deck>span,.deal .scene,.deal .scene>.cback,.deal .sface{animation:none}.deal .scene>.cback{display:none}.man,.glow,.wart svg{transition:none}}
+/* 여행지 창: 화면보다 길면 목록만 밀리고, 닫기는 늘 보인다 */
+html body .app.app .shade>.modal:not(.bigmap){max-height:calc(100dvh - 40px - env(safe-area-inset-bottom));overflow:auto;box-sizing:border-box}
+html body .app.app .shade>.rgm{display:flex;flex-direction:column;overflow:hidden!important;padding-bottom:16px}.rgm .rglist{flex:1;min-height:0;overflow:auto;margin:8px 0 0}.rgm .acts{flex:none;margin-top:12px}html body .app.app .rgm .acts .btn{width:100%}
+/* 사진 톤: 고쳐도 되는 사진만 채도를 낮춰 한 책의 사진처럼 맞춘다 */
+.hpic{filter:saturate(.74) contrast(.96)}html body .app.app .ed-fit img{filter:saturate(.68) contrast(.94) brightness(1.03) sepia(.07)}
+html body .app.app em.care{display:block;margin-top:3px;font-size:13px;font-style:normal;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}html body .app.app .wpin.wide em.care{font-size:14px}
+.flow{margin:0 0 44px}.flow>small{display:block;font-size:13px;font-weight:700;color:var(--sub)}html body .app.app .flow>h2{margin:2px 0 0;font-size:26px;letter-spacing:-.04em;line-height:1.3}.flow>p{margin:4px 0 16px;font-size:15px;color:var(--text)}html body .app.app .flow>.linkbtn{display:block;width:100%;margin-top:14px;min-height:46px;border-radius:12px;background:var(--soft);font-weight:700;text-decoration:none;color:var(--ink)}
+html body .app.app .mdusk{display:block;margin:12px 0 14px;padding:12px 14px;border-radius:14px;background:#2b2c26;color:#fff}.mdusk:before,.mdusk:after{display:none!important}.mdusk b{display:block;font-size:14px}.mdusk small{font-size:12.5px;font-weight:500;color:#d5d7cb}.mfree .btn{margin-top:8px}
+.mocare{display:flex;align-items:center;gap:10px;margin:12px 0 4px;padding:11px 14px;border-radius:14px;background:var(--soft);font-size:15px;font-weight:700;line-height:1.4;color:var(--ink)}.mocare svg{flex:none;width:18px;height:26px}
+.lvtry{padding:4px 14px 12px;margin:0 0 16px;border-radius:16px;background:var(--soft);font-size:13px}.lvtry p{display:flex;align-items:center;justify-content:space-between;margin:0}.lvtry p b{font-size:14px}.lvtry div{display:flex;gap:4px}.lvtry small{display:block;margin-top:8px;font-size:12.5px;color:var(--sub)}html body .app.app .lvtry div button{flex:1 1 auto;min-height:40px;padding:0 6px;border:0;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}html body .app.app .lvtry div button.on{background:var(--ink);color:#fff}
+.lvnone{max-width:520px;margin:0 auto;text-align:center}.lvart{display:block;aspect-ratio:9/6.500;border-radius:22px;overflow:hidden}.lvart svg{width:100%;height:100%;display:block}html body .app.app .lvnone h2{margin:22px 0 8px;font-size:28px;line-height:1.3;letter-spacing:-.04em}.lvnone p{margin:0 0 18px;font-size:15px}.lvnone .btn{width:100%;min-height:52px}.lvnone small{display:block;margin-top:10px;font-size:13px;color:var(--sub)}
+html body .app.app #liveTab.idle:before{display:none!important}@media(min-width:761px){html body .app.app #liveTab.idle{background:none!important;color:var(--sub)!important;padding-left:14px!important;animation:none}html body .app.app #liveTab.idle.on{background:var(--ink)!important;color:#fff!important;outline:0}}
+/* 일정: 고르는 곳, 한눈에 보기, 가는 순서를 판으로 나눈다 */
+html body .app.app:has(.pgc),html body .app.app:has(.pgc)>.body{background:#EFEFEC}html body .app.app:has(.pgc)>.top{background:#fff}html body:has(.pgc){background:#EFEFEC}html body .app.app .tview .tvhead .btn.line{background:#fff}
+html body .app.app .pgc{margin:0 0 12px;padding:16px;border-radius:20px;background:#fff}
+.pgh{margin:0 0 10px;font-size:18px;letter-spacing:-.03em}
+html body .app.app .pgc.sel{padding:10px 12px 12px}html body .app.app .pgc.sel .mdays{margin:0}html body .app.app .pgc.sel .mtop{margin:0 0 8px}html body .app.app .pgc.sel .askdate{margin:0 0 10px}
+.pgc .msum{padding-bottom:14px}
+html body .app.app .tview .pgc>h3{margin:0 0 6px;font-size:18px}.tview .pgc .stop:first-child{border-top:0}.tview .tvhead{margin-bottom:16px}
+html body .app.app .shelf.pick .shead2{display:flex;align-items:center;min-height:36px}html body .app.app .shelf.pick p.dsub{margin:8px 0 0!important}
+html body .app.app .draw0 .deck{height:296px;margin:18px 0 0}html body .app.app .draw0 .pkacts{height:auto;margin:0 auto!important}html body .app.app .draw0 .pkacts .btn{min-height:52px;height:auto}html body .app.app .draw0 p.dnote{position:static;margin:14px 0 0!important}
+html body .app.app .shelf.pick .rail2.scenes{align-items:stretch}html body .app.app .shelf.pick .scenes>.scene{height:auto;align-self:stretch}
+html body .app.app .shelf.worry h2{margin:0 0 14px}
+@media(min-width:761px){html body .app.app .hft{max-width:412px}}
+html body .app.app .rail2{scrollbar-width:none}.rail2::-webkit-scrollbar{display:none}
+html body .app.app .rgm .rglist button{padding:11px 12px}html body .app.app .rgm .rglist{margin:8px -12px 0}html body .app.app .rgm .rglist button.on{border-radius:14px!important;border-color:transparent}
