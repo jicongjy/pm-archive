@@ -18,6 +18,19 @@ var ART={
  meal:function(){return base("#FFF3DC","#CDE8B4","#E9D3AE","#C8B08A")+house(650,"#FBF0DC","#5F9E3E","#FFE9A6")+shop(-90,MEAL,"국밥",ic(MEAL,250,424,96,"#A14B29"))+man(560,"#15170F")},
  stay:function(){return base("#FBE6D8","#E4FACF","#E9D3AE","#C8B08A")+house(-150,"#F6E6C6","#A14B29","#FFE9A6")+shop(420,CUP,"커피",ic(CUP,690,424,72,"#A14B29")+ic(CUP,752,424,72,"#A14B29")+ic(CUP,846,424,72,"#A14B29"))+man(300,"#15170F")},
  late:function(){var g="";[430,690].forEach(function(x){g+='<g class="glow"><polygon points="'+(x-52)+',212 '+(x+62)+',212 '+(x+190)+',606 '+(x-180)+',606" fill="#FFF1B8" opacity=".28"/><circle cx="'+(x+4)+'" cy="200" r="120" fill="#FFECA0" opacity=".34"/></g>'+ic(LAMP,x,352,500,"#23261C")});return base("#565A4B","#6A6F5C","#4A4D40","#3C3F33")+house(-60,"#6F7362","#3F4236","#FFE3A0")+g+man(300,"#FFFFFF")}};
+/* 여행 중: 시각(하늘과 빛)과 갈 곳(가게, 나무, 집)으로 정해지는 한 장면. now 분, sun 해 지는 분 */
+var PINE="M122 214 119 168 136 167 139 215ZM60 172 92 128 78 127 108 86 96 84 129 28 160 82 149 85 181 126 166 128 199 170 131 176Z";
+var SKY={am:["#FFF3DC","#CDE8B4","#E9D3AE","#C8B08A"],noon:["#FBE8B8","#B9DFA0","#E9D3AE","#C8B08A"],pm:["#FBDCC6","#C3D79A","#DFC198","#B99A70"],dusk:["#F2A77C","#8E9A63","#9A7F5C","#6E5A42"],night:["#565A4B","#6A6F5C","#4A4D40","#3C3F33"]};
+window.HH_NOW=function(cat,now,sun){var k=now>=sun?"night":sun-now<=60?"dusk":now<660?"am":now<840?"noon":"pm",c=SKY[k],nt=k==="night",h=base(c[0],c[1],c[2],c[3]),x=nt?0:{am:760,noon:640,pm:690,dusk:650}[k],y={am:250,noon:110,pm:200,dusk:330}[k];
+ var ball=nt?'<circle cx="760" cy="130" r="38" fill="#F6E9C4"/>':'<circle cx="'+x+'" cy="'+y+'" r="'+(k==="dusk"?74:46)+'" fill="'+(k==="dusk"?"#E2572B":"#F7B34C")+'"/>';h=h.replace("<ellipse",ball+"<ellipse");
+ var food=/음식점|간식|시장/.test(cat),cup=/카페|책방/.test(cat);
+ if(food||cup)h+=shop(-90,food?MEAL:CUP,food?"밥집":cat==="책방"?"책방":"커피",ic(food?MEAL:CUP,250,424,96,"#A14B29"))+house(660,nt?"#6F7362":"#FBF0DC",nt?"#3F4236":"#5F9E3E","#FFE3A0");
+ else if(/산책|유적|레저|축제/.test(cat))h+=[[70,560],[250,430],[720,470],[850,600]].map(function(t){return ic(PINE,t[0],574-t[1]*.42,t[1],nt?"#2C3024":k==="dusk"?"#4F5A34":"#5F9E3E")}).join("");
+ else h+=house(40,nt?"#6F7362":"#F6E6C6",nt?"#3F4236":"#A14B29","#FFE3A0")+house(640,nt?"#6F7362":"#FBF0DC",nt?"#3F4236":"#5F9E3E","#FFE3A0");
+ if(nt)h+=[735].map(function(x){return'<circle cx="'+(x+4)+'" cy="200" r="120" fill="#FFECA0" opacity=".34"/><polygon points="'+(x-52)+',212 '+(x+62)+',212 '+(x+190)+',606 '+(x-180)+',606" fill="#FFF1B8" opacity=".28"/>'+ic(LAMP,x,352,500,"#23261C")}).join("");
+ return{k:k,end:c[3],svg:'<svg viewBox="0 150 900 550" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+h+man(500,nt?"#fff":"#15170F")+'</svg>'}};
+/* 일정의 해 지는 줄: 해가 산 너머로 반쯤 내려가고, 아래 땅 색이 그대로 밤 일정의 바탕이 된다 */
+window.HH_DUSK=function(){return'<svg viewBox="0 0 780 232" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="dsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3DC"/><stop offset=".55" stop-color="#F6C39A"/><stop offset="1" stop-color="#E88B5C"/></linearGradient></defs><rect width="780" height="232" fill="url(#dsk)"/><circle cx="560" cy="150" r="62" fill="#E2572B"/><path d="M0 190C120 150 230 176 330 168S470 128 560 152s150 8 220-14V232H0Z" fill="#7C7F55"/><path d="M0 214C160 186 300 206 440 196s230-2 340-12V232H0Z" fill="#2F3229"/>'+ic(LAMP,700,140,132,"#23261C")+ic(WALK,628,166,72,"#15170F")+'</svg>'};
 window.HH_ART=function(k){return'<svg viewBox="0 0 900 650" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+ART[k]()+'</svg>'};
 window.HH_MARK='<svg viewBox="5 3.500 18 21.500" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="'+MARK+'"/></svg>';
 window.HH_WALK='<svg viewBox="40 14 154 220" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="'+WALK+'"/></svg>';
