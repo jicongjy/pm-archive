@@ -509,7 +509,8 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="design.css?v=871e1814">
 </head>
-<body>
+<!-- 직접 쓴 여행 이름, 메모, 후기, 별명이 녹화에 남지 않게 화면 전체를 가린다. 자료뿐인 곳만 unmask -->
+<body data-clarity-mask="true">
 <div class="page">
   <div class="app" id="app">
     <div class="top">
@@ -1728,11 +1729,11 @@ function pickCard(id,i){var x=it(id),how=lenText(x.days.length)+", "+(x.ride?"�
 function heroCourses(){
  if(HAND.length!==handSize()&&!DRAW)dealHand();
  var head=function(t,p){return'<div class="shead2"><h2>'+t+'</h2><button class="linkbtn" data-go="courses">코스 모두 보기</button></div><p class="dsub">'+p+'</p>'};
- if(!DRAW||DRAW==="spin")return'<section class="shelf pick draw0 '+DRAW+'">'+head("오늘의 하루 뽑기","어디인지는 뒤집으면 나와요")+'<div class="hand" style="--n:'+HAND.length+'">'+HAND.map(pickCard).join("")+'</div><div class="pkacts"><button class="btn" data-draw="1">아무거나 뽑기</button><button class="btn line" data-deal="1">다른 카드 깔기</button></div></section>';
+ if(!DRAW||DRAW==="spin")return'<section data-clarity-unmask="true" class="shelf pick draw0 '+DRAW+'">'+head("오늘의 하루 뽑기","어디인지는 뒤집으면 나와요")+'<div class="hand" style="--n:'+HAND.length+'">'+HAND.map(pickCard).join("")+'</div><div class="pkacts"><button class="btn" data-draw="1">아무거나 뽑기</button><button class="btn line" data-deal="1">다른 카드 깔기</button></div></section>';
  var c=it(PICK),day=c.days[0],many=c.days.length>1,off=startOff(),tm=courseTimes(day),last=it(day[day.length-1].id),end=Math.round(tm[tm.length-1]+((STAY[last.cat]||60)/60)),prev=null;
  var cards=day.map(function(s,i){var p=it(s.id),h=p.unk?null:hoursOn(p,off),ev=[p.name.replace(/\s*\[[^\]]*\]/g,""),prev?far(prev,p):"",!p.unk&&!h?"이날은 쉬어요":""].filter(Boolean);prev=p;
   return'<button class="scene" style="--i:'+i+'" data-open="'+p.id+'"><span class="sface"><span class="pimg shot">'+editorialThumb(p)+'</span><em>'+{am:"오전",lunch:"점심",pm:"오후",dinner:"저녁"}[s.slot]+'</em><b>'+esc(s.hook)+'</b><small>'+esc(ev.join(", "))+'</small></span>'+(DRAW==="deal"?cardBack():'')+'</button>'}).join("");
- return'<section class="shelf pick '+DRAW+'"><div class="pkbox">'+head(c.region+"의 하루가 나왔어요",(many?c.days.length+"일 코스의 첫날":"당일")+(c.ride?", 중간에 버스나 차를 타요":", 처음부터 끝까지 걸어서"))+'<button class="pkhead" data-open="'+c.id+'"><b>'+esc(c.name)+'</b><i>›</i></button>'
+ return'<section data-clarity-unmask="true" class="shelf pick '+DRAW+'"><div class="pkbox">'+head(c.region+"의 하루가 나왔어요",(many?c.days.length+"일 코스의 첫날":"당일")+(c.ride?", 중간에 버스나 차를 타요":", 처음부터 끝까지 걸어서"))+'<button class="pkhead" data-open="'+c.id+'"><b>'+esc(c.name)+'</b><i>›</i></button>'
   +'<div class="pkrow"><span class="pcd mine still">'+HH_CARD(c.id,"고른 카드")+'</span><div class="rail2 scenes">'+cards+'<span class="scene endcard"><b>'+(end>=18?"저녁 ":end>12?"오후 ":"낮 ")+(end>12?end-12:end)+'시쯤<br>끝나요</b><small>'+(many?"다음 날은 코스에서 이어 보세요":"그다음은 마음 가는 대로")+'</small></span></div></div>'
   +'<div class="pkacts"><button class="btn" data-plan="'+c.id+'">이 하루로 일정 만들기</button><button class="btn line" data-deal="1">다시 뽑기</button></div></div></section>'}
 function drawShow(){var o=document.querySelector("#view .shelf.pick");if(!o)return;var t=document.createElement("div");t.innerHTML=heroCourses();o.replaceWith(t.firstChild)}

@@ -36,7 +36,8 @@ label{display:block;font-size:14px;font-weight:700}input{display:block;width:100
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}@media(min-width:761px){main{padding-top:44px}h1{font-size:42px}}
 </style>
 </head>
-<body>
+<!-- 직접 쓴 여행 이름, 메모, 후기, 별명이 녹화에 남지 않게 화면 전체를 가린다. 자료뿐인 곳만 unmask -->
+<body data-clarity-mask="true">
 <header><a href="index.html"><img src="assets/logo.svg" alt="혼행" width="61" height="25"></a></header>
 <main id="m"></main>
 <script src="config.js?v=14a6fa65"></script>
