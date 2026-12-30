@@ -822,7 +822,7 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
 @media(max-width:900px){.lvgrid{grid-template-areas:"mo" "map" "alt" "day"}.lmap{max-height:200px}}
 .app.phone .lvgrid{grid-template-areas:"mo" "map" "alt" "day"}.app.phone .lmap{max-height:200px}
 </style>
-<link rel="stylesheet" href="design.css?v=354e55f6">
+<link rel="stylesheet" href="design.css?v=cc1dbf3b">
 </head>
 <body>
 <div class="page">
@@ -1555,13 +1555,23 @@ function form(type,old,want,preset){
  sync();$("#app").appendChild(m);var first=m.querySelector(type==="memo"?'[data-f="text"]':'input:checked');if(first)first.focus()}
 /* 새 안을 만들 때 무엇을 가져갈지 묻는다 */
 function newAlt(){
- var tr=curTrip(),from=altName(tr.cur),to=altName(tr.alts.length);
+ var tr=curTrip(),to=altName(tr.alts.length),all=function(a){return[].concat.apply([],a.days)};
+ var places=function(a){return all(a).filter(function(e){return e.id}).length},notes=function(a){return all(a).filter(function(e){return e.x}).length};
  var m=document.createElement("div");m.className="shade dyn on";
- m.innerHTML='<div class="modal" role="dialog"><h3>'+to+'을 어떻게 만들까요?</h3><p class="small">지금 있는 안은 그대로 남아요.</p><div class="opts">'+tr.alts.map(function(_,i){return'<button data-c="copy" data-src="'+i+'"><b>'+altName(i)+' 그대로 복사</b></button>'}).join("")+'<button data-c="basic"><b>이동, 숙소, 메모만 복사</b></button><button data-c="none"><b>빈 일정</b></button></div><div class="acts"><button class="btn line" data-c="no">취소</button></div></div>';
- m.addEventListener("click",function(ev){ev.stopPropagation();var b=ev.target.closest("[data-c]");if(!b&&ev.target!==m)return;m.remove();if(!b||b.dataset.c==="no")return;var c=b.dataset.c,si=b.dataset.src!==undefined?+b.dataset.src:tr.cur,src=tr.alts[si].days;from=altName(si);
+ var chip=function(n,v,title,sub,on){return'<label><input type="radio" name="'+n+'" value="'+v+'"'+(on?' checked':'')+'><span><b>'+title+'</b><small>'+sub+'</small></span></label>'};
+ m.innerHTML='<div class="modal cpm" role="dialog"><h3>'+to+' 만들기</h3><b class="q1">1. 어느 안에서 가져올까요?</b><div class="cpg">'+tr.alts.map(function(a,i){return chip("src",i,altName(i),"장소 "+places(a)+"곳"+(notes(a)?", 이동과 메모 "+notes(a)+"개":""),i===tr.cur)}).join("")+'</div>'
+  +'<b class="q1">2. 무엇을 가져올까요?</b><div class="cpg one">'+chip("what","copy","전부","장소, 이동, 숙소, 메모",true)+chip("what","basic","이동, 숙소, 메모만","장소는 새로 골라요")+chip("what","none","아무것도 안 가져오기","빈 일정으로 시작해요")+'</div>'
+  +'<p class="small sub cps" aria-live="polite"></p><div class="acts"><button class="btn line" data-c="no">취소</button><button class="btn" data-c="go">'+to+' 만들기</button></div></div>';
+ var val=function(n){return m.querySelector('[name="'+n+'"]:checked').value};
+ var sync=function(){var i=+val("src"),a=tr.alts[i],basic=m.querySelector('[value="basic"]');basic.disabled=!notes(a);basic.parentNode.querySelector("small").textContent=notes(a)?"장소는 새로 골라요":altName(i)+"에는 아직 없어요";
+  if(basic.disabled&&basic.checked)m.querySelector('[value="copy"]').checked=true;var w=val("what");
+  m.querySelector(".cps").textContent=w==="none"?"빈 "+to+"을 만들어요.":altName(i)+"의 "+(w==="copy"?"일정 전부":"이동, 숙소, 메모")+"를 복사해 "+to+"을 만들어요. "+altName(i)+"은 그대로예요."};
+ m.addEventListener("change",sync);
+ m.addEventListener("click",function(ev){ev.stopPropagation();var b=ev.target.closest("[data-c]");if(!b&&ev.target!==m)return;if(!b||b.dataset.c==="no"){m.remove();return}
+  var c=val("what"),from=altName(+val("src")),src=tr.alts[+val("src")].days;m.remove();
   tr.alts.push({days:c==="copy"?cloneDays(src):c==="basic"?cloneDays(src.map(function(d){return d.filter(function(e){return e.x})})):src.map(function(){return[]})});
-  tr.cur=tr.alts.length-1;S.sel=null;S.sheet=null;render();toast(to+"을 만들었어요. 여기서 바꿔도 "+from+"은 그대로예요")});
- $("#app").appendChild(m);m.querySelector("[data-c]").focus()}
+  tr.cur=tr.alts.length-1;S.sel=null;S.sheet=null;render();toast(c==="none"?"빈 "+to+"을 만들었어요":from+"에서 복사해 "+to+"을 만들었어요")});
+ $("#app").appendChild(m);sync();m.querySelector('[data-c="go"]').focus()}
 function brief(p,e){
  var off=offOf(curTrip(),S.day),n=ORDER.indexOf(p.id),h='<div class="brief">';
  var L=sorted(S.day).filter(function(v){return v.id}),at=e?L.map(function(v){return v.k}).indexOf(e.k):-1;
