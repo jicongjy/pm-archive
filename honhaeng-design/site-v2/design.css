@@ -654,8 +654,8 @@ html body .app.app .lvlist .lc.next{background:#F3F3F1}.lvlist .lc>time{flex:non
 .lst{flex:none;width:24px;height:24px;border-radius:50%;box-sizing:border-box;border:1.5px solid #cfcfca;font-style:normal;font-size:14px;font-weight:800;line-height:22px;text-align:center}.lc.done .lst{background:#8a8a87;border-color:#8a8a87;color:#fff}.lc.next .lst{border-color:#15170F;background:var(--now)}
 html body .app.app .lvlist .lc>input{width:96px;margin:0;flex:none}html body .app.app .lvlist .lx{flex:none;width:auto;height:auto;min-height:40px;padding:0 8px;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
 html body .app.app .lvwrap{border:0;background:#fff;box-shadow:0 2px 18px rgba(40,40,20,.12)}
-html body .app.app .lvgrid{grid-template-areas:"hd map" "mo map" "alt map" "day map";grid-template-rows:auto auto auto 1fr}.lvgrid>.lvhead{grid-area:hd;min-width:0}.lvhead .lvbar{margin:0}.lvhead .lvwrap{margin:14px 0 0}@media(min-width:761px){.lvs{height:300px}}
-@media(max-width:900px){html body .app.app .lvgrid{grid-template-areas:"hd" "mo" "map" "alt" "day";grid-template-rows:none}}html body .app.app.phone .lvgrid{grid-template-areas:"hd" "mo" "map" "alt" "day";grid-template-rows:none}
+html body .app.app .lvgrid{grid-template-areas:"hd map" "mo map" "todo map" "alt map" "day map";grid-template-rows:auto auto auto auto 1fr}.lvgrid>.lvhead{grid-area:hd;min-width:0}.lvhead .lvbar{margin:0}.lvhead .lvwrap{margin:14px 0 0}@media(min-width:761px){.lvs{height:300px}}
+@media(max-width:900px){html body .app.app .lvgrid{grid-template-areas:"hd" "mo" "todo" "map" "alt" "day";grid-template-rows:none}}html body .app.app.phone .lvgrid{grid-template-areas:"hd" "mo" "todo" "map" "alt" "day";grid-template-rows:none}
 /* 색 규칙(tools/check.js가 검사한다)
    1. 화면은 검정, 회색, 흰색이다. 다녀온 곳은 회색, 삭제도 검정이다.
    2. 연두(--now)는 "지금 할 한 가지"만. 한 화면에 한 가지 일에만 쓴다: 홈의 하루 뽑기 카드, 여행 중의 다음 갈 곳(단추, 지도, 진행, 순서표).
@@ -672,3 +672,40 @@ html body .app.app .w-late{background:#1C1C1A;color:#fff}
 @media(max-width:760px){.kinds{justify-content:space-between;gap:0;margin:0 -8px 24px}.kinds button{padding:0 10px}}
 .found{display:flex;align-items:baseline;gap:8px;margin:0 0 14px}.found h2{margin:0;font-size:20px;letter-spacing:-.04em}.found span{flex:1;font-size:14px;color:var(--sub)}
 @media(max-width:760px){html body .app.app .wcard{flex-basis:78%}.wcard svg{height:84px}}
+.lvtodo .scbox b{font-size:17px}
+.lrvtop{position:relative}.lrvtop.stamped:after{content:"다녀옴";position:absolute;right:52px;top:-10px;z-index:2;width:72px;height:72px;border:3px double var(--ink);border-radius:50%;background:rgba(255,255,255,.86);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;transform:rotate(-14deg);pointer-events:none;animation:lvstamp .55s cubic-bezier(.2,1.6,.4,1) both}@media(prefers-reduced-motion:reduce){.lrvtop.stamped:after{animation:none}}
+/* 면허시험 들어가기 */
+.licgo{display:flex;align-items:center;gap:14px;margin-top:16px;padding:12px 16px 12px 12px;border-radius:14px;background:var(--soft);color:var(--ink);text-decoration:none}
+.licgo img{flex:none;width:96px;height:auto;border-radius:6px;transform:rotate(-3deg);box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.licgo span{flex:1;display:grid;gap:2px}.licgo b{font-size:15px;letter-spacing:-.02em}.licgo small{font-size:13px;color:var(--sub)}.licgo i{font-style:normal;font-size:20px;color:var(--sub)}
+
+/* 오늘의 할 일 */
+.lvgrid>.lvtodo{grid-area:todo;position:relative;padding:16px 18px 12px;border-radius:16px;background:var(--soft)}
+.lvtodo small{display:block;font-size:13px;color:#5f5f5f}.lvtodo b{display:block;margin:4px 0 10px;font-size:18px;line-height:1.4;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.lvtodo .tdact{display:flex;align-items:center;gap:16px}
+.scbox{position:relative;display:grid;place-items:center;width:100%;max-width:360px;aspect-ratio:640/200;margin:10px 0 2px;border-radius:12px;background:#fff;overflow:hidden}.lvtodo .scbox b{margin:0;padding:0 16px;text-align:center}
+.scbox canvas{position:absolute;inset:0;width:100%;height:100%;background:#B9B9B5;touch-action:none;cursor:grab;transition:opacity .25s}.scbox canvas.off{opacity:0}.lvtodo p{margin:0;font-size:13px;color:#5f5f5f}.lvtodo .linkbtn{min-height:44px;font-size:13px}
+.lvtodo.done{padding-right:92px}.tdst{position:absolute;right:16px;top:50%;width:60px;height:60px;margin-top:-30px;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:50%;font-style:normal;font-size:16px;font-weight:800;color:var(--ink);transform:rotate(-14deg);opacity:.85}
+/* 다음에 혼자 올 사람에게 */
+html body .app.app .ntin{background:#fff;border:1px solid var(--line);border-radius:12px}
+.ql{display:block;margin:4px 0 6px;font-size:14px;font-weight:700;color:var(--ink)}
+.ntp{margin:10px 0 4px!important;padding:12px 16px 14px;border-radius:3px;background:#F8F6EF;box-shadow:0 1px 2px rgba(0,0,0,.1),0 5px 12px rgba(0,0,0,.06);transform:rotate(-.5deg);font-size:15px;font-weight:600;line-height:1.55;color:var(--ink)}
+.ntp small{display:block;margin-bottom:2px;font-size:12px;font-weight:400;color:#6a6a64}
+/* 여행 영수증 */
+.rcedit{display:flex}.rchead{display:block}.rcedit{justify-content:center;gap:8px;margin:12px 0 14px;flex-wrap:wrap}.simg .rcedit button[hidden],.rcline[hidden]{display:none}.rcline{width:100%;margin:0 0 14px;padding:12px 14px;border:1px solid #CFCFCB;border-radius:12px;font:inherit;font-size:16px}
+@media(max-width:640px){.rcedit{display:grid;grid-template-columns:1fr 1fr}}
+.rcopt{display:flex;gap:12px}.simg .rcopt button{min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:16px;white-space:nowrap;font-weight:600;color:#767676;cursor:pointer}.simg .rcopt button[aria-pressed="true"]{color:var(--ink);font-weight:800}.simg .rcopt+.rcopt button{min-height:36px;font-size:15px}
+.simg .rcedit button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--soft);font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.rcprev{display:grid;place-items:center;height:clamp(150px,calc(100dvh - 466px),540px);margin-top:6px}.rcprev canvas{display:block;max-width:100%;max-height:clamp(150px,calc(100dvh - 466px),540px);width:auto;height:auto;border-radius:16px;animation:rcin .35s ease both}
+@media(min-width:761px){.shade .modal.simg{width:min(92vw,720px);max-width:none;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto 1fr;column-gap:32px}.simg .rcprev{grid-column:1;grid-row:1/5;margin:0;width:min(42.75vh,340px);height:min(76vh,604px)}.simg .rcprev canvas{max-height:min(76vh,604px)}.simg .rchead,.simg .rcedit,.simg .rcline,.simg .acts{grid-column:2}.simg .rcedit{justify-content:flex-start}.simg .acts{align-self:end}}
+@keyframes rcin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.rcprev canvas{animation:none}}
+/* 대신 갈 곳: 식당 줄에 딸린 줄. 본래 갈 곳보다 약하게 보인다 */
+.mspare{list-style:none;margin:0 0 6px;padding:0 0 0 52px}.mspare button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;border:0;border-radius:14px;background:var(--soft);font:inherit;text-align:left;color:var(--ink);cursor:pointer}.mspare span{flex:1;min-width:0}.mspare small{display:block;font-size:12.5px;color:#5f5f5f;line-height:1.45}.mspare b{display:block;font-size:15px;letter-spacing:-.03em}.mspare u{flex:none;font-size:13px;font-weight:700;text-underline-offset:3px}.mspare p{margin:0;padding:8px 14px;font-size:13px;color:#5f5f5f}
+html body .app.app .mlist .mspare.night,html body .app.app .mlist .mover.night{padding-left:68px}html body .app.app .mlist .mspare.night button{background:rgba(255,255,255,.1)}html body .app.app .mlist .mspare.night u{color:#fff}html body .app.app .mlist .mspare.night p{color:#c9ccbd}
+.mover{list-style:none;margin:0 0 6px;padding:0 0 0 52px}html body .app.app .mover .btn{background:#fff;color:var(--ink)}
+.spl .btn[disabled]{opacity:1;background:var(--soft);border-color:transparent}
+.mospare{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.mospare .aname{flex:1;min-width:0;padding:0;border:0;background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}.mospare small{display:block;font-size:13px;color:#5f5f5f;line-height:1.45}.mospare b{display:block;font-size:17px;letter-spacing:-.03em}.mospare .btn{flex:none}.mospare p{margin:0;font-size:13px;color:#5f5f5f}
+/* 오늘은 어디까지 */
+.until{margin:12px 0 0}.until p{margin:0 0 8px;font-size:14px;font-weight:700}.until>div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--soft)}.until button{min-height:52px;padding:6px 4px;border:0;border-radius:11px;background:none;font:inherit;color:var(--sub);cursor:pointer}.until b{display:block;font-size:14px;letter-spacing:-.03em}.until small{display:block;font-size:12px;color:#6a6a6a}.until button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.pane .until{margin:0 0 12px}
+.untl p{font-size:14px!important}
