@@ -822,7 +822,7 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
 @media(max-width:900px){.lvgrid{grid-template-areas:"mo" "map" "alt" "day"}.lmap{max-height:200px}}
 .app.phone .lvgrid{grid-template-areas:"mo" "map" "alt" "day"}.app.phone .lmap{max-height:200px}
 </style>
-<link rel="stylesheet" href="design.css?v=30d58666">
+<link rel="stylesheet" href="design.css?v=98c8c61c">
 </head>
 <body>
 <div class="page">
@@ -1139,7 +1139,7 @@ function swapTo(id){
 function tripMenu(btn,i){
  var old=$(".pop");if(old)old.remove();
  var m=document.createElement("div");m.className="pop";m.setAttribute("role","menu");
- m.innerHTML='<button role="menuitem" data-rename="'+i+'">이름, 날짜 수정</button>'+(S.trips.length>1?'<button role="menuitem" data-tripdel="'+i+'">삭제</button>':'');
+ m.innerHTML='<button role="menuitem" data-rename="'+i+'">이름, 날짜 수정</button>'+(i===S.trip&&curTrip().alts.length>1?'<button role="menuitem" data-altdel="'+curTrip().cur+'">'+altName(curTrip().cur)+' 삭제</button>':'')+(S.trips.length>1?'<button role="menuitem" data-tripdel="'+i+'">여행 삭제</button>':'');
  $("#app").appendChild(m);var r=btn.getBoundingClientRect();
  m.style.top=Math.min(r.bottom+6,innerHeight-m.offsetHeight-8)+"px";m.style.left=Math.max(8,Math.min(r.right-m.offsetWidth,innerWidth-m.offsetWidth-8))+"px";
 }
@@ -1383,12 +1383,14 @@ function myPage(){
  if(S.tripView!=null&&S.trips[S.tripView])return tripDetail(S.tripView);
  var places=S.saved.map(it).filter(function(x){return x.type==="place"}),mine=[];
  Object.keys(S.reviews).forEach(function(id){S.reviews[id].forEach(function(r){if(!r.who||r.who==="나")mine.push({x:it(id),r:r})})});
- var h='<div class="myhead"><i>'+PERSON+'</i><div><h2>내 여행</h2><span class="sub small">여행 '+S.trips.length+'개, 담은 곳 '+places.length+'곳, 후기 '+mine.length+'개</span></div></div><p class="small sub">담은 곳과 일정은 이 기기에만 저장돼요.</p>';
- h+='<section class="shelf"><h2>내 여행</h2><div class="trips">'+S.trips.map(function(t,i){return[t,i]}).sort(function(a,b){return(dayOf(b[0])>=0)-(dayOf(a[0])>=0)||String(a[0].date).localeCompare(String(b[0].date))}).map(function(v){var t=v[0],i=v[1];
+ var h='<div class="myhead"><i>'+PERSON+'</i><div><h2>마이페이지</h2><span class="sub small">여행 '+S.trips.length+'개, 담은 곳 '+places.length+'곳, 후기 '+mine.length+'개</span></div></div><p class="small sub">담은 곳과 일정은 이 기기에만 저장돼요.</p>';
+ var tab=S.myTab||"saved";h+='<div class="mytabs" role="tablist">'+[["saved","담은 곳",places.length],["trip","내 여행",S.trips.length],["review","내 후기",mine.length]].map(function(v){return'<button role="tab" aria-selected="'+(v[0]===tab)+'" class="'+(v[0]===tab?"on":"")+'" data-mytab="'+v[0]+'">'+v[1]+' <b>'+v[2]+'</b></button>'}).join("")+'</div>';
+ if(tab==="saved")h+='<section class="shelf" id="mysaved"><h2 hidden>담은 곳</h2>'+(places.length?'<div class="mygrid">'+places.map(function(x){return pcard(x,"data-open")}).join("")+'</div>':'<p class="small sub">♡를 누른 곳이 여기에 모여요.</p>')+'</section>';
+ if(tab==="trip")h+='<section class="shelf"><h2 hidden>내 여행</h2><div class="trips">'+S.trips.map(function(t,i){return[t,i]}).sort(function(a,b){return(dayOf(b[0])>=0)-(dayOf(a[0])>=0)||String(a[0].date).localeCompare(String(b[0].date))}).map(function(v){var t=v[0],i=v[1];
   var days=t.alts[t.cur].days,n=[].concat.apply([],days).filter(function(e){return e.id}),names=n.map(function(e){return e.name}).filter(function(v,k,a){return a.indexOf(v)===k});
-  return'<article class="trip click"><button class="tbody" data-tripview="'+i+'">'+tripBadge(t)+'<b>'+esc(t.name)+'</b><span class="small sub">'+dateText(t.date)+', '+lenText(days.length)+(t.alts.length>1?', '+t.alts.length+'가지 안':'')+'</span><span class="small">'+(names.length?names.map(esc).join(", "):"아직 장소가 없어요")+'</span></button>'+dots(i)+'</article>'}).join("")+'<button class="trip newt" data-newtrip="1">＋ 새 여행</button></div></section>';
- h+='<section class="shelf" id="mysaved"><h2>담은 곳</h2>'+(places.length?'<div class="mygrid">'+places.map(function(x){return pcard(x,"data-open")}).join("")+'</div>':'<p class="small sub">♡를 누른 곳이 여기에 모여요.</p>')+'</section>';
- h+='<section class="shelf"><h2>내 후기</h2>'+(mine.length?mine.map(function(m){return'<div class="rvi"><button class="linkbtn" data-open="'+m.x.id+'"><b>'+esc(m.x.name)+'</b></button><span class="small sub"> '+esc(m.r.day)+' 방문</span>'+(m.r.txt?'<p>'+esc(m.r.txt)+'</p>':'')+'<div class="rtags">'+m.r.ans.map(function(a){return'<span>'+esc(a[1])+'</span>'}).join("")+'</div></div>'}).join(""):'<p class="small sub">아직 쓴 후기가 없어요.</p>')+'</section>';
+  var ph=n.map(function(e){return it(e.id)}).filter(function(x,k,a){return x.photo&&a.indexOf(x)===k}).slice(0,5);
+  return'<article class="trip click'+(ph.length?' ph':'')+'">'+(ph.length?'<div class="tstrip" data-tripview="'+i+'" aria-hidden="true">'+ph.map(function(x,k){return'<i style="flex:'+(ph.length-k+1)+';'+bg(x)+'"></i>'}).join("")+'</div>':'')+'<button class="tbody" data-tripview="'+i+'">'+tripBadge(t)+'<b>'+esc(t.name)+'</b><span class="small sub">'+dateText(t.date)+', '+lenText(days.length)+(t.alts.length>1?', '+t.alts.length+'가지 안':'')+'</span><span class="small">'+(names.length?names.map(esc).join(", "):"아직 장소가 없어요")+'</span></button>'+dots(i)+'</article>'}).join("")+'<button class="trip newt" data-newtrip="1">＋ 새 여행</button></div></section>';
+ if(tab==="review")h+='<section class="shelf"><h2 hidden>내 후기</h2>'+(mine.length?mine.map(function(m){return'<div class="rvi"><button class="linkbtn" data-open="'+m.x.id+'"><b>'+esc(m.x.name)+'</b></button><span class="small sub"> '+esc(m.r.day)+' 방문</span>'+(m.r.txt?'<p>'+esc(m.r.txt)+'</p>':'')+'<div class="rtags">'+m.r.ans.map(function(a){return'<span>'+esc(a[1])+'</span>'}).join("")+'</div></div>'}).join(""):'<p class="small sub">아직 쓴 후기가 없어요.</p>')+'</section>';
  h+='<p class="myfoot"><button class="linkbtn" data-reset="1">저장한 내용 모두 지우기</button></p>';
  return h}
 /* 탐색 */
@@ -1550,8 +1552,8 @@ function form(type,old,want,preset){
 function newAlt(){
  var tr=curTrip(),from=altName(tr.cur),to=altName(tr.alts.length);
  var m=document.createElement("div");m.className="shade dyn on";
- m.innerHTML='<div class="modal" role="dialog"><h3>'+to+'을 어떻게 만들까요?</h3><p class="small">'+from+'은 그대로 남아요.</p><div class="opts"><button data-c="copy"><b>'+from+' 그대로 복사</b></button><button data-c="basic"><b>이동, 숙소, 메모만 복사</b></button><button data-c="none"><b>빈 일정</b></button></div><div class="acts"><button class="btn line" data-c="no">취소</button></div></div>';
- m.addEventListener("click",function(ev){ev.stopPropagation();var b=ev.target.closest("[data-c]");if(!b&&ev.target!==m)return;m.remove();if(!b||b.dataset.c==="no")return;var c=b.dataset.c,src=tr.alts[tr.cur].days;
+ m.innerHTML='<div class="modal" role="dialog"><h3>'+to+'을 어떻게 만들까요?</h3><p class="small">지금 있는 안은 그대로 남아요.</p><div class="opts">'+tr.alts.map(function(_,i){return'<button data-c="copy" data-src="'+i+'"><b>'+altName(i)+' 그대로 복사</b></button>'}).join("")+'<button data-c="basic"><b>이동, 숙소, 메모만 복사</b></button><button data-c="none"><b>빈 일정</b></button></div><div class="acts"><button class="btn line" data-c="no">취소</button></div></div>';
+ m.addEventListener("click",function(ev){ev.stopPropagation();var b=ev.target.closest("[data-c]");if(!b&&ev.target!==m)return;m.remove();if(!b||b.dataset.c==="no")return;var c=b.dataset.c,si=b.dataset.src!==undefined?+b.dataset.src:tr.cur,src=tr.alts[si].days;from=altName(si);
   tr.alts.push({days:c==="copy"?cloneDays(src):c==="basic"?cloneDays(src.map(function(d){return d.filter(function(e){return e.x})})):src.map(function(){return[]})});
   tr.cur=tr.alts.length-1;S.sel=null;S.sheet=null;render();toast(to+"을 만들었어요. 여기서 바꿔도 "+from+"은 그대로예요")});
  $("#app").appendChild(m);m.querySelector("[data-c]").focus()}
@@ -1655,24 +1657,23 @@ function sheetCmp(){
  var endOf=function(d){return d.reduce(function(v,e){return Math.max(v,e.t+e.d)},0)};
  var h='<button class="vx" data-sx="1" aria-label="닫기">✕</button><h2>'+(n>1?'어느 일정으로 갈까요?':'일정 비교')+'</h2>';
  if(n<2)return h+'<p class="small sub">지금은 안이 하나예요.</p><button class="btn" data-altcopy="1">＋ 다른 안 만들기</button>';
+ /* 글 대신 그림으로: 숫자 카드, 걷는 시간 막대, 시간대별 사진 칸 */
  var w=al.map(altWalk),min=Math.min.apply(null,w),max=Math.max.apply(null,w);
- h+='<p class="csum">'+esc(diffText(t))+(max>min?'. 걷는 시간은 '+altName(w.indexOf(min))+'이 '+(max-min)+'분 짧아요':'')+'.</p><div class="cmp2" style="--n:'+n+'">';
- h+=al.map(function(a,i){var b=bad(a);return'<div class="chd'+(i===t.cur?" cur":"")+'"><b>'+altName(i)+'</b><span>'+altIds(a).length+'곳, 걷는 시간 '+w[i]+'분</span>'+(b?'<em>▲ 문 닫은 시간에 가는 곳 '+b+'곳</em>':'')+'</div>'}).join("");
+ var ids=al.map(altIds),all=function(id){return ids.every(function(l){return l.indexOf(id)>=0})};
+ h+='<div class="vcmp" style="--n:'+n+'"><div class="vhead">'+al.map(function(a,k){var b=bad(a),z=Math.max.apply(null,a.days.map(endOf));
+  return'<div class="vsum'+(k===t.cur?" cur":"")+'"><b>'+altName(k)+'</b><strong>'+ids[k].length+'<small>곳</small></strong><span class="vbar"><i style="width:'+(max?Math.max(8,Math.round(w[k]/max*100)):8)+'%"></i></span><span>걷기 '+w[k]+'분</span><span>'+(z?hm(z)+' 끝':'비어 있음')+'</span>'+(b?'<em>▲ 닫힌 시간 '+b+'곳</em>':'')+'</div>'}).join("")+'</div><p class="vkey"><i></i>진한 테두리는 모든 안에 있지는 않은 곳</p>';
+ var SL=[["오전",0,660],["점심",660,840],["오후",840,1020],["저녁",1020,1440]];
  al[0].days.forEach(function(_,k){
-  h+='<h3>'+(k+1)+'일차<small>끝나는 시각 '+al.map(function(a,i){var z=endOf(a.days[k]||[]);return altName(i)+' '+(z?hm(z):"없음")}).join(", ")+'</small></h3>';
-  var SL=[["오전",0,660],["점심",660,840],["오후",840,1020],["저녁",1020,1440]],any=false;
-  SL.forEach(function(s){
-   var row=al.map(function(a){return byTime(a.days[k]||[]).filter(function(e){return e.t>=s[1]&&e.t<s[2]})});
+  if(al[0].days.length>1)h+='<h3>'+(k+1)+'일차</h3>';
+  var any=false;
+  SL.forEach(function(sl){
+   var row=al.map(function(a){return byTime(a.days[k]||[]).filter(function(e){return e.t>=sl[1]&&e.t<sl[2]})});
    if(!row.some(function(l){return l.length}))return;any=true;
-   var sig=function(l){return l.map(function(e){return e.name}).join("|")};
-   var same=row.every(function(l){return sig(l)===sig(row[0])});
-   h+='<h4>'+s[0]+(same?'<small>모든 안에 똑같이 있어요</small>':'')+'</h4>';
-   if(same){h+=row[0].map(function(e){return'<p class="csame"><time>'+hm(e.t)+'</time>'+esc(e.name)+'</p>'}).join("");return}
-   h+=row.map(function(l){return'<div class="ccol">'+(l.length?l.map(function(e){var x=e.id&&it(e.id),m=x?ORDER.indexOf(x.id):0;
-    return'<'+(x?'button data-open="'+x.id+'"':'div')+' class="ccard">'+(x?'<i style="'+bg(x)+'"></i>':'')+'<div><time>'+hm(e.t)+'</time><b>'+esc(e.name)+'</b><span>'+esc(x?x.hook:e.memo||"")+'</span></div></'+(x?'button':'div')+'>'}).join(""):'<div class="ccard none">이 시간대에는 일정이 없어요</div>')+'</div>'}).join("")});
-  if(!any)h+='<p class="csame">아직 넣은 곳이 없어요</p>'});
- h+=al.map(function(_,i){return'<div class="cpick"><button class="btn'+(i===t.cur?"":" line")+'" data-pick="'+i+'">'+altName(i)+'으로 정하기</button><button class="linkbtn" data-altdel="'+i+'">'+altName(i)+' 삭제</button></div>'}).join("");
- return h+'</div>'+(n<3?'<button class="linkbtn" data-altcopy="1">＋ 다른 안 만들기</button>':'')}
+   h+='<div class="vrow"><h4>'+sl[0]+'</h4><div class="vcols">'+row.map(function(l){return'<div>'+(l.length?l.map(function(e){var x=e.id&&it(e.id),tag=x?'button data-open="'+x.id+'"':'div';
+     return'<'+tag+' class="vtile'+(x&&!all(x.id)?" only":"")+'">'+(x?'<i style="'+bg(x)+'"></i>':'<i class="ic0">'+icon(iconOf(e))+'</i>')+'<b>'+esc(e.name)+'</b><time>'+hm(e.t)+'</time></'+(x?'button':'div')+'>'}).join(""):'<div class="vtile none">비어 있음</div>')+'</div>'}).join("")+'</div></div>'});
+  if(!any)h+='<p class="small sub">아직 넣은 곳이 없어요</p>'});
+ h+='<div class="vpick">'+al.map(function(_,k){return'<div><button class="btn'+(k===t.cur?"":" line")+'" data-pick="'+k+'">'+altName(k)+'으로 정하기</button><button class="linkbtn" data-altdel="'+k+'">삭제</button></div>'}).join("")+'</div></div>';
+ return h+(n<3?'<button class="linkbtn" data-altcopy="1">＋ 다른 안 만들기</button>':'')}
 /* 홈에서 카드를 누르면 뜨는 상세 창: 왼쪽은 장면, 오른쪽은 정보 */
 function courseView(x){
  var h='<button class="vx" data-sx="1" aria-label="닫기">✕</button><div class="mwrap"><div class="ccover"><div class="pdcov">'+editorialThumb(x,"ed-small")+'</div></div>';
@@ -1770,7 +1771,7 @@ document.addEventListener("click",function(e){
  if(d.trip!==undefined){goTrip(+d.trip);render();return}
  if(d.alt!==undefined){curTrip().cur=+d.alt;S.sel=null;render();return}
  if(d.altcopy){needLogin(function(){newAlt()});return}
- if(d.altdel!==undefined){var ta=curTrip(),ai=+d.altdel;ask(altName(ai)+"을 삭제할까요?","담은 곳은 그대로 남아요.","삭제",function(){ta.alts.splice(ai,1);ta.cur=0;S.sel=null;render()});return}
+ if(d.altdel!==undefined){var ta=curTrip(),ai=+d.altdel;ask(altName(ai)+"을 삭제할까요?","남은 안은 A안부터 다시 이름이 붙어요. 담은 곳은 그대로예요.","삭제",function(){var pop=$(".pop");if(pop)pop.remove();ta.alts.splice(ai,1);ta.cur=0;S.sel=null;render()});return}
  if(d.newtrip){tripForm(null);return}
  if(d.rename!==undefined){tripForm(+d.rename);return}
  if(d.tripopen!==undefined){goTrip(+d.tripopen);S.view="canvas";render();window.scrollTo(0,0);return}
@@ -1787,7 +1788,7 @@ document.addEventListener("click",function(e){
  if(d.review){S.from=null;S.rvOpen=true;S.rvForm={};S.sheet=d.review;render();var f=$("#sheet .rvform");if(f)f.closest(".blk").scrollIntoView({block:"start"});return}
  if(d.open){var cur=S.sheet&&it(S.sheet);S.from=cur&&cur.type==="course"&&it(d.open).type==="place"?S.sheet:null;S.rvOpen=false;S.rvForm={};S.sheet=d.open;render();$("#sheet").scrollTop=0;var mm=$("#sheet .mwrap");if(mm)mm.scrollTop=0;return}
  if(d.go){S.tripView=null;S.view=d.go;S.pin=null;S.sheet=null;render();window.scrollTo(0,0);return}
- if(d.sheet){needLogin(function(){S.view="my";S.tripView=null;S.sheet=null;render();var el=$("#mysaved");if(el)el.scrollIntoView({block:"start"})});return}
+ if(d.sheet){needLogin(function(){S.myTab="saved";S.view="my";S.tripView=null;S.sheet=null;render();window.scrollTo(0,0)});return}
  if(d.sx){S.sheet=null;S.rvOpen=false;render();return}
  if(d.pin!==undefined){S.pin=d.pin||null;S.rvOpen=false;render();window.scrollTo(0,0);return}
  if(d.rvclose){S.rvOpen=false;S.rvForm={};render();return}
@@ -2026,23 +2027,24 @@ canvas=function(){
  var l=sorted(S.day),ids=l.filter(function(e){return e.id}).map(function(e){return e.id}),w=0,far_=0;
  for(var i=1;i<ids.length;i++){var a=it(ids[i-1]),b=it(ids[i]);if(km(a,b)<=1.5)w+=walk(a,b);else far_++}
  var h=tripBar()+'<div class="mp">'+(S.plan.length>1?'<div class="mdays">'+S.plan.map(function(d,k){return'<button class="'+(k===S.day?"on":"")+'" data-dayno="'+k+'"><b>'+(k+1)+'일차</b><small>'+d.filter(function(e){return e.id}).length+'</small></button>'}).join("")+'</div>':'');
- if(l.length)h+='<p class="msum">'+hm(l[0].t)+'~'+hm(Math.max.apply(null,l.map(function(e){return e.t+e.d})))+', '+ids.length+'곳'+(w?', 걷기 '+w+'분':'')+(far_?', 차편 확인 '+far_+'구간':'')+'</p>';
+ if(l.length)h+='<p class="autosave">✓ 바꾸면 바로 이 휴대폰에 저장돼요</p><p class="msum">'+hm(l[0].t)+'~'+hm(Math.max.apply(null,l.map(function(e){return e.t+e.d})))+', '+ids.length+'곳'+(w?', 걷기 '+w+'분':'')+(far_?', 차편 확인 '+far_+'구간':'')+'</p>';
+ var pts=ids.length>1?dayMap():"";if(pts)h+='<div class="mmap">'+pts+'</div>';
  h+='<ol class="mlist">';var prev=null;
  l.forEach(function(e,i){
   var p=e.id&&it(e.id),warn=warnOf(e);
-  if(p&&prev){var k=km(prev,p);h+='<li class="mleg">'+(k<=1.5?'걸어서 '+walk(prev,p)+'분':'직선 '+k.toFixed(1)+'km, 차편 확인')+'</li>'}
+  if(p&&prev){var k=km(prev,p);h+='<li class="mleg">'+(k<=1.5?'걸어서 '+walk(prev,p)+'분':'직선 '+k.toFixed(1)+'km, 버스나 차 약 30분으로 잡음')+'</li>'}
   if(p)prev=p;
   h+='<li class="mc'+(warn?" bad":"")+'" data-k="'+e.k+'"><button class="mbody" '+(p?'data-open="'+p.id+'"':'data-ed="'+e.k+'"')+'><time>'+hm(e.t)+'</time>'+(p?'<span class="ph" style="'+bg(p)+'"></span>':'<span class="ph ic0">'+icon(iconOf(e))+'</span>')+'<span class="tx"><b>'+esc(e.name)+'</b><small'+(warn?' class="w"':'')+'>'+(warn?warn:dur(e.d)+(p?', '+p.cat:e.memo?', '+esc(e.memo):''))+'</small></span></button><button class="medit" data-ed="'+e.k+'" aria-label="'+esc(e.name)+' 시간, 순서 수정">수정</button><span class="mh" data-mh="'+e.k+'" aria-label="순서 바꾸기">'+svgl('<path d="M5 9h14M5 15h14"/>')+'</span></li>'});
  h+='</ol>';
  if(!l.length)h+='<div class="mempty"><b>'+(S.day+1)+'일차 일정이 아직 없어요</b><p>장소를 넣거나 코스를 골라 보세요.</p><button class="btn line" data-go="courses">코스 보기</button></div>';
  
- var pts=ids.length>1?dayMap():"";if(pts)h+='<details class="mmap"><summary>지도 보기</summary>'+pts+'</details>';
+ 
  h+='<button class="btn wide madd" data-mopen="1">＋ 장소 넣기</button>';
  return h+'</div>'};
 function drawer(html){var d=$("#drawer");if(!d){d=document.createElement("div");d.id="drawer";$("#app").appendChild(d)}var s=d.querySelector(".dr"),top=s?s.scrollTop:0;d.innerHTML='<div class="dr" role="dialog" aria-modal="true">'+html+'</div>';d.querySelector(".dr").scrollTop=top;document.documentElement.classList.add("lock")}
 function closeDrawer(){var d=$("#drawer");if(d){d.remove();if(!S.sheet)document.documentElement.classList.remove("lock")}}
 function drHead(t){return'<div class="drh"><b>'+t+'</b><button data-mclose="1">'+(t==="장소 넣기"?"완료":"닫기")+'</button></div>'}
-function drRow(x,extra){var closed=!x.unk&&curTrip().date&&!hoursOn(x,offOf(curTrip(),S.day));return'<li><span class="ph see" data-open="'+x.id+'" style="'+bg(x)+'"><em>보기</em></span><span class="tx" data-open="'+x.id+'"><b>'+esc(x.name)+'</b><small>'+x.cat+(extra?', '+extra:'')+(closed?', 이날 휴무':'')+'</small></span><button class="madd1" data-mput="'+x.id+'" aria-label="'+esc(x.name)+' 넣기">＋</button></li>'}
+function drRow(x,extra){var closed=!x.unk&&curTrip().date&&!hoursOn(x,offOf(curTrip(),S.day));return'<li><span class="ph see" data-open="'+x.id+'" style="'+bg(x)+'"></span><span class="tx" data-open="'+x.id+'"><b>'+esc(x.name)+'</b><small>'+x.cat+(extra?', '+extra:'')+(closed?', 이날 휴무':'')+'</small></span><button class="madd1" data-mput="'+x.id+'" aria-label="'+esc(x.name)+' 넣기">＋</button></li>'}
 function addDrawer(){
  var rg=tripRegion(curTrip(),S.day),l=sorted(S.day).filter(function(e){return e.id}),last=l.length?it(l[l.length-1].id):null,near=last&&last.region===rg;
  var free=function(x){return!l.some(function(e){return e.id===x.id})},sv=S.saved.map(it).filter(function(x){return x.type==="place"&&free(x)});
@@ -2055,7 +2057,7 @@ document.addEventListener("click",function(ev){var t=ev.target.closest("[data-dr
 function edDrawer(k){
  var e=ent(k);if(!e){closeDrawer();return}var p=e.id&&it(e.id),l=sorted(S.day),i=l.indexOf(e),warn=warnOf(e);
  var step=function(label,val,a,b){return'<div class="stp"><em>'+label+'</em><button data-me="'+a+':'+k+'" aria-label="'+label+(a.charAt(0)==="t"?" 10분 당기기":" 30분 줄이기")+'">−</button><b>'+val+'</b><button data-me="'+b+':'+k+'" aria-label="'+label+(a.charAt(0)==="t"?" 10분 미루기":" 30분 늘리기")+'">＋</button></div>'};
- drawer(drHead(esc(e.name))+(warn?'<p class="w">'+warn+'</p>':'')+step("시작",hm(e.t),"t-","t+")+step("머무는 시간",dur(e.d),"d-","d+")
+ drawer(drHead(esc(e.name))+(warn?'<p class="w">'+warn+'</p>':'')+step("시작",hm(e.t),"t-","t+")+step("머무는 시간",dur(e.d),"d-","d+")+(S.shift&&S.shift.k===k&&S.shift.delta&&l.length-i>1?'<div class="shiftq"><b>뒤에 있는 '+(l.length-1-i)+'곳도 '+Math.abs(S.shift.delta)+'분 '+(S.shift.delta>0?"미룰까요?":"당길까요?")+'</b><button class="btn line" data-me="keep:'+k+'">그대로</button><button class="btn" data-me="shift:'+k+'">같이 옮기기</button></div>':'')
   +'<div class="drb two"><button class="btn line" data-me="up:'+k+'"'+(i<=0?" disabled":"")+'>위로</button><button class="btn line" data-me="dn:'+k+'"'+(i>=l.length-1?" disabled":"")+'>아래로</button></div>'
   +'<div class="drb two">'+(p?'<a class="btn line" href="'+mapUrl(p)+'" target="_blank" rel="noopener">길찾기</a>':'<button class="btn line" data-me="form:'+k+'">수정</button>')+'</div><div class="drb"><button class="linkbtn" data-me="del:'+k+'">일정에서 빼기</button></div>')}
 document.addEventListener("click",function(ev){
@@ -2063,7 +2065,7 @@ document.addEventListener("click",function(ev){
  if(!t){if(ev.target.id==="drawer")closeDrawer();return}var d=t.dataset;
  if(d.theme){S.xr=S.region;S.cat="t:"+d.theme;S.page=1;S.view="feed";S.pin=null;render();scrollTo(0,0);return}
  if(d.ad){toast("예시 광고라 연결되는 곳이 없어요");return}
- if(d.ed){if(!ev.target.closest("[data-open]"))edDrawer(d.ed);return}
+ if(d.ed){if(!ev.target.closest("[data-open]")){S.shift=null;edDrawer(d.ed)}return}
  if(d.mopen){S.mcat=null;addDrawer();return}
  if(d.mclose){closeDrawer();return}
  if(d.mcat!==undefined){S.mcat=d.mcat;addDrawer();return}
@@ -2075,10 +2077,13 @@ document.addEventListener("click",function(ev){
   if(c==="del"){closeDrawer();drop(e2.k);return}
   if(c==="form"){closeDrawer();form(e2.x,e2,e2.t);return}
   if(c==="up"||c==="dn"){var i=sorted(S.day).indexOf(e2);move(e2.k,i+(c==="up"?-1:1));edDrawer(e2.k);return}
+  if(c==="keep"){S.shift=null;edDrawer(e2.k);return}
+  if(c==="shift"){var sh=S.shift,l2=sorted(S.day),from=l2.indexOf(e2),prev=e2;if(sh)l2.slice(from+1).forEach(function(o){o.t=Math.max(prev.t+prev.d,Math.min(TO-o.d,o.t+sh.delta));prev=o});S.shift=null;render();edDrawer(e2.k);toast("뒤 일정도 옮겼어요");return}
+  var end0=e2.t+e2.d;
   var t2=e2.t,d2=e2.d;if(c==="t-")t2-=10;if(c==="t+")t2+=10;if(c==="d-")d2-=30;if(c==="d+")d2+=30;
   if(d2<MIN||t2<FROM||t2+d2>TO)return;
   var hit=S.plan[S.day].filter(function(o){return o!==e2&&t2<o.t+o.d&&t2+d2>o.t})[0];
-  if(hit){var rest=sorted(S.day),j=rest.indexOf(e2);if(c==="t-"){toast("앞 일정과 겹쳐요");return}var end=t2+d2;rest.slice(j+1).forEach(function(o){end=Math.max(end,o.t)+o.d});if(end>TO){toast("뒤 일정이 자정을 넘어요. 시간을 먼저 줄여 주세요");return}e2.t=t2;e2.d=d2;var cur=e2;rest.slice(j+1).forEach(function(o){if(o.t<cur.t+cur.d)o.t=Math.min(TO-o.d,cur.t+cur.d);cur=o})}else{e2.t=t2;e2.d=d2}
+  if(hit){var rest=sorted(S.day),j=rest.indexOf(e2);if(c==="t-"){toast("앞 일정과 겹쳐요");return}var end=t2+d2;rest.slice(j+1).forEach(function(o){end=Math.max(end,o.t)+o.d});if(end>TO){toast("뒤 일정이 자정을 넘어요. 시간을 먼저 줄여 주세요");return}e2.t=t2;e2.d=d2;var cur=e2;rest.slice(j+1).forEach(function(o){if(o.t<cur.t+cur.d)o.t=Math.min(TO-o.d,cur.t+cur.d);cur=o});S.shift=null;toast("겹치는 뒤 일정은 뒤로 밀었어요")}else{e2.t=t2;e2.d=d2;S.shift={k:e2.k,delta:(S.shift&&S.shift.k===e2.k?S.shift.delta:0)+(t2+d2-end0)}}
   render();edDrawer(e2.k)}});
 /* 손가락으로 순서 끌기 */
 var md=null;
@@ -2098,6 +2103,7 @@ document.addEventListener("scroll",function(e){var m=e.target;if(!m.classList||!
 
 /* 홈의 전체 보기는 보던 지역 그대로, 메뉴로 들어가면 모든 지역부터 */
 addEventListener("click",function(ev){if(ev.target.closest('.shelf [data-go="courses"]'))S.xr=S.region;else if(ev.target.closest('#menu [data-go="feed"],.top [data-go="feed"]')){S.xr="전체";if(S.cat.indexOf("t:")===0)S.cat=""}},true);
+document.addEventListener("click",function(ev){var t=ev.target.closest("[data-mytab]");if(!t)return;S.myTab=t.dataset.mytab;render();scrollTo(0,0)});
 mosaic=anywhere(mosaic);coursesPage=anywhere(coursesPage);
 load();
 render();
