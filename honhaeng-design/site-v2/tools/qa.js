@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),pat
 const TYPE={html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',webmanifest:'application/json'};
 const server=http.createServer((q,r)=>{const f=path.join(ROOT,path.normalize(decodeURIComponent(q.url.split('?')[0])));if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':(TYPE[f.split('.').pop()]||'application/octet-stream')+';charset=utf-8'});fs.createReadStream(f).pipe(r)});
 // 여러 줄에 같은 버튼이 있는 것이 맞는 화면
-const OK=[/^같은 버튼 \d+개 전체 보기/,/^같은 버튼 2개 [−＋]/,/^같은 버튼 \d+개 지도 크게 보기/];
+const OK=[/^같은 버튼 \d+개 전체 보기/,/^같은 버튼 2개 [−＋]/,/^같은 버튼 \d+개 지도 크게 보기/,/^같은 버튼 3개 이 코스 넣기/];
 fs.mkdirSync(OUT,{recursive:true});
 const day=o=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const click=(p,s)=>p.locator(s).first().click({timeout:5000});
@@ -31,7 +31,7 @@ const J={
  food:async p=>{const i=await p.evaluate(()=>window.HH_PLACES.find(x=>x.name==='새이학가든').id);await p.evaluate(i=>{location.hash='p/'+i},i)},
  sight:async p=>{const i=await p.evaluate(()=>window.HH_PLACES.find(x=>x.name.startsWith('공주 공산성')).id);await p.evaluate(i=>{location.hash='p/'+i},i)},
  raw:async p=>{const i=await p.evaluate(()=>window.HH_PLACES.find(x=>x.name==='루치아의 뜰').id);await p.evaluate(i=>{location.hash='p/'+i},i)},
- train:async p=>{await click(p,'.bnr')},
+ train:async p=>{await click(p,'.rgs [data-rgset="공주"]');await click(p,'.bnr')},
  review:async p=>{await J.food(p);await p.waitForTimeout(300);await click(p,'[data-rvopen]')},
  bigmap:async p=>{await J.course(p);await p.waitForTimeout(600);await click(p,'#sheet .hmapx')},
  plan:async p=>{await seed(p,{off:5});await go(p,'canvas')},planEmpty:async p=>{await p.evaluate(()=>{window.__S.seenCoach=true});await go(p,'canvas')},
@@ -44,7 +44,7 @@ const J={
  tripMenu:async p=>{await J.plan(p);await click(p,'[data-tmenu]')},
  planNight:async p=>{await seed(p,{});await p.evaluate(()=>{const S=window.__S,t=S.trips[S.trip],d=t.alts[t.cur].days[0];d[d.length-1].t=1080;d[d.length-2].t=1000});await go(p,'canvas')},liveDusk:async p=>{await J.liveTry(p);await click(p,'[data-tryk="dusk"]')},liveEdit:async p=>{await J.liveTry(p);await click(p,'[data-ledit]')},liveNone:async p=>{await go(p,'live')},liveTry:async p=>{await go(p,'live');await click(p,'[data-trylive]')},liveNight:async p=>{await J.liveTry(p);await click(p,'[data-tryk="night"]')},draw:async p=>{await click(p,'.deck');await p.waitForTimeout(3000)},regionPick:async p=>{await click(p,'[data-rgopen]')},live:async p=>{await seed(p,{live:true});await go(p,'feed');await p.evaluate(()=>document.querySelector('#liveTab').click())},
  liveEnd:async p=>{await J.live(p);await click(p,'[data-wrap]')},arrive:async p=>{await J.liveEnd(p);await click(p,'[data-arrive]')},
- planUntil:async p=>{await J.planNight(p);await click(p,'[data-until="sun"]')},planSpare:async p=>{await seed(p,{});await go(p,'canvas');if(await p.locator('[data-spare]').count())await click(p,'[data-spare]')},liveTodo:async p=>{await J.live(p);await click(p,'[data-todo="open"]');await click(p,'[data-todo="done"]')},homeLate:async p=>{await p.evaluate(()=>{location.hash='w/late'})},
+ planEmpty:async p=>{await p.evaluate(()=>{window.__S.seenCoach=true});await go(p,'canvas')},planAway:async p=>{await seed(p,{});await p.evaluate(()=>{window.__S.saved.push(window.HH_PLACES.find(x=>x.name.startsWith('하동 화개장터')).id)});await go(p,'canvas');if(await p.locator('.fother [data-add]').count())await click(p,'.fother [data-add]')},planSel:async p=>{await seed(p,{});await go(p,'canvas');if(await p.locator('.ev1').count())await p.locator('.ev1').nth(1).click()},homeRegion:async p=>{await click(p,'.rgs [data-rgset="공주"]')},trainAll:async p=>{await click(p,'.bnr')},planUntil:async p=>{await J.planNight(p);await click(p,'[data-until="sun"]')},planSpare:async p=>{await seed(p,{});await go(p,'canvas');if(await p.locator('[data-spare]').count())await click(p,'[data-spare]')},liveTodo:async p=>{await J.live(p);await click(p,'[data-todo="open"]');await click(p,'[data-todo="done"]')},homeLate:async p=>{await p.evaluate(()=>{location.hash='w/late'})},
  license:async p=>{await p.goto('http://localhost:'+PORT+'/license.html?v=2-테스트')},licenseQ:async p=>{await J.license(p);await click(p,'.btn')},licenseEnd:async p=>{await J.licenseQ(p);for(let i=0;i<10;i++)await click(p,'[data-k="1"]')},
  record:async p=>{await J.liveEnd(p);await click(p,'[data-record]')},
  my:async p=>{await seed(p,{off:5});await p.evaluate(()=>document.querySelector('#who').click())},
@@ -58,7 +58,7 @@ const measure=()=>{const out=[],vis=e=>{const r=e.getBoundingClientRect(),c=getC
  const seen={};scope.querySelectorAll('button,a,h1,h2,h3,b,small,span,p').forEach(e=>{if(!vis(e)||e.closest('.leaflet-container,svg,.demo'))return;const c=getComputedStyle(e),r=e.getBoundingClientRect();
   const own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());if(!own)return;const t=e.textContent.trim();
   if(e.scrollWidth>e.clientWidth+2&&c.overflow!=='visible'&&c.textOverflow!=='ellipsis')out.push('글자 잘림 '+t.slice(0,24));
-  const rail=e.closest('.rail2,.hrail,.regions,.bml,.tscroll,.cmp2,.meta');if(!rail&&(r.right>W+2||r.left<-2))out.push('화면 밖 '+t.slice(0,24));
+  const rail=e.closest('.rail2,.rgs,.hrail,.regions,.bml,.tscroll,.cmp2,.meta');if(!rail&&(r.right>W+2||r.left<-2))out.push('화면 밖 '+t.slice(0,24));
   const rgb=s=>(s.match(/[\d.]+/g)||[]).map(Number);let b=e,bgc=null,img=false;while(b&&!bgc){const k=getComputedStyle(b),v=rgb(k.backgroundColor);if(k.backgroundImage!=='none'||b.matches('.pimg,.trip.ph,.bnr,.adb')){img=true;break}if(v.length<4||v[3]>.5)bgc=v;b=b.parentElement}
   if(bgc&&!img){const L=v=>{const f=x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(v[0])+.7152*f(v[1])+.0722*f(v[2])};const a=L(rgb(c.color)),d=L(bgc),k=(Math.max(a,d)+.05)/(Math.min(a,d)+.05);if(k<3&&!e.disabled&&!e.closest('[disabled],[aria-hidden]'))out.push('흐린 글자 '+k.toFixed(1)+' '+t.slice(0,24))}
   if(e.matches('button,a')){const k=t;if(!e.closest('.rail2,.xp,.wgrid,.stops,.lvlist,.pkstops,.pane,.mlist,.drl,.vcmp,.rglist,.mygrid,.lvalt,.swapbox,.menu,#menu')){seen[k]=(seen[k]||0)+1}

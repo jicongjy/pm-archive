@@ -29,6 +29,22 @@ window.HH_NOW=function(cat,now,sun){var k=now>=sun?"night":sun-now<=60?"dusk":no
 window.HH_DUSK=function(){return'<svg viewBox="0 0 780 232" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="dsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3DC"/><stop offset=".55" stop-color="#F6C39A"/><stop offset="1" stop-color="#E88B5C"/></linearGradient></defs><rect width="780" height="232" fill="url(#dsk)"/><circle cx="560" cy="150" r="62" fill="#E2572B"/><path d="M0 190C120 150 230 176 330 168S470 128 560 152s150 8 220-14V232H0Z" fill="#7C7F55"/><path d="M0 214C160 186 300 206 440 196s230-2 340-12V232H0Z" fill="#2F3229"/>'+ic(LAMP,700,140,132,"#23261C")+ic(WALK,628,166,72,"#15170F")+'</svg>'};
 window.HH_ART=function(){return HH_NOW("음식점",720,1080).svg};
 window.HH_SIGN=function(k){var b={meal:"26 24 200 184",stay:"30 34 188 182",late:"78 22 102 226"}[k];return'<svg viewBox="'+b+'" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="'+{meal:MEAL,stay:CUP,late:LAMP}[k]+'"/></svg>'};
+/* 기차 할인 배너: 오른쪽으로 달리는 기차. 창가에 한 사람만 앉아 있다 */
+window.HH_TRAIN=function(ph){var i,h=r(0,-300,1200,540,"#FBE8B8")+'<circle cx="1010" cy="70" r="34" fill="#F7B34C"/><path d="M380 190C520 96 660 150 780 120S1040 70 1200 128V240H380Z" fill="#B9DFA0"/><path d="M0 214C260 176 460 196 700 186S1040 172 1200 190V240H0Z" fill="#5F9E3E"/>'+r(0,214,1200,26,"#7F3717");
+ for(i=0;i<41;i++)h+=r(i*30,218,14,6,"#C8B08A",2);
+ h+='<g class="trn">';[[478,226],[712,226]].forEach(function(c,n){h+=r(c[0],122,c[1],78,"#FFF7EA",10)+r(c[0],172,c[1],12,"#E2572B");for(i=0;i<5;i++)h+=r(c[0]+14+i*41,136,32,26,"#23261C",5)});
+ h+='<path d="M946 122h112c52 0 88 34 98 62 4 10-2 16-12 16H946Z" fill="#FFF7EA"/><path d="M946 172h204c4 5 6 9 6 12H946Z" fill="#E2572B"/><path d="M1062 136h12c26 4 42 18 50 28h-62Z" fill="#23261C"/>'+r(962,136,38,26,"#BCFD93",5)+'<circle cx="981" cy="146" r="6.500" fill="#23261C"/><path d="M969 162c0-8 5-11 12-11s12 3 12 11Z" fill="#23261C"/>'+r(1010,136,38,26,"#23261C",5);
+ [510,560,640,690,744,794,874,920,980,1030,1100].forEach(function(x){h+='<circle cx="'+x+'" cy="203" r="10" fill="#23261C"/>'});
+ return '<svg viewBox="'+(ph?'712 -160 460 400':'0 0 1200 240')+'" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">'+h+'</g></svg>'};
+/* 시험용 광고: 하루에 들고 다닐 것들이 배낭 하나로 들어간다 */
+window.HH_BAG=function(ph){var h=r(0,-400,1200,700,"#FFD25E")+'<circle cx="890" cy="160" r="190" fill="#FFE08E"/><ellipse cx="890" cy="272" rx="150" ry="13" fill="#D9A62E"/>';
+ h+='<path d="M838 96c0-40 22-58 52-58s52 18 52 58" fill="none" stroke="#7F3717" stroke-width="13"/><path d="M792 132c0-38 30-54 98-54s98 16 98 54v116c0 16-10 24-26 24H818c-16 0-26-8-26-24Z" fill="#E2572B"/><path d="M792 142c0-44 32-64 98-64s98 20 98 64v10H792Z" fill="#A14B29"/>'+r(878,140,24,30,"#FFF3E2",6)+'<path d="M816 190h148v58c0 8-4 12-12 12H828c-8 0-12-4-12-12Z" fill="#C9461F"/>'+r(836,202,108,6,"#FFD25E",3);
+ h+='<g transform="rotate(-12 690 130)">'+r(664,92,52,72,"#5F9E3E",5)+r(672,92,5,72,"#3F7328")+r(686,108,22,5,"#FFF7EA",2)+'</g>';
+ h+='<g transform="rotate(10 720 232)">'+r(702,196,30,66,"#8CC4D6",9)+r(709,184,16,13,"#23261C",3)+r(702,220,30,16,"#FFF7EA")+'</g>';
+ h+='<g transform="rotate(14 1070 120)">'+r(1048,84,42,74,"#23261C",9)+r(1062,95,14,7,"#BCFD93",3)+'</g>';
+ h+='<path d="M1040 236l98-36 8 20-98 36Z" fill="#3E5C9A"/><path d="M1142 209l20-8" stroke="#23261C" stroke-width="7" stroke-linecap="round"/>';
+ h+='<g fill="none" stroke="#7F3717" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"><path d="M728 118c20-12 40-12 58 0M748 226c14-6 24-8 34-8M1040 112c-16-10-30-8-44 4M1032 238c-14-6-24-8-34-6"/></g>';
+ return '<svg viewBox="'+(ph?'645 -270 510 570':'0 0 1200 300')+'" preserveAspectRatio="'+(ph?'xMidYMax':'xMaxYMid')+' slice" aria-hidden="true">'+h+'</svg>'};
 window.HH_MARK='<svg viewBox="5 3.500 18 21.500" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="'+MARK+'"/></svg>';
 window.HH_WALK='<svg viewBox="40 14 154 220" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="'+WALK+'"/></svg>';
 })();
