@@ -1361,7 +1361,7 @@ function needLogin(fn){fn()}
 document.addEventListener("click",function(e){
  if(e.target.id==="sheetwrap"){S.sheet=null;S.rvOpen=false;render();return}
  if(e.target.closest("input,textarea,select,.grip"))return;
- var t=e.target.closest("[data-region],[data-cat],[data-reset],[data-tmenu],[data-tripview],[data-review],[data-tpick],[data-chk],[data-memo],[data-arrive],[data-wrap],[data-swap],[data-ldel],[data-undo],[data-addvisit],[data-qv],[data-qline],[data-qdone],[data-record],[data-share],[data-now],[data-pick],[data-branch],[data-coach],[data-swapopen],[data-trip],[data-alt],[data-altcopy],[data-altdel],[data-newtrip],[data-tripopen],[data-rename],[data-tripdel],[data-swap],[data-plan],[data-rvclose],[data-add],[data-clear],[data-save],[data-open],[data-go],[data-sx],[data-rvopen],[data-rvpost],[data-dayno],[data-mix],[data-more],[data-cmp],[data-sel]");
+ var t=e.target.closest("[data-region],[data-cat],[data-reset],[data-tmenu],[data-tripview],[data-review],[data-tpick],[data-chk],[data-memo],[data-arrive],[data-wrap],[data-swap],[data-ldel],[data-undo],[data-addvisit],[data-qv],[data-qline],[data-qdone],[data-record],[data-share],[data-now],[data-pick],[data-branch],[data-coach],[data-swapopen],[data-trip],[data-alt],[data-altcopy],[data-altdel],[data-newtrip],[data-tripopen],[data-rename],[data-tripdel],[data-swap],[data-plan],[data-rvclose],[data-add],[data-clear],[data-save],[data-open],[data-go],[data-sheet],[data-sx],[data-rvopen],[data-rvpost],[data-dayno],[data-mix],[data-more],[data-cmp],[data-sel]");
  var pop=$(".pop");if(pop)pop.remove();
  if(!t)return;var d=t.dataset;
  if(d.tmenu!==undefined){tripMenu(t,+d.tmenu);return}
@@ -1406,6 +1406,7 @@ document.addEventListener("click",function(e){
  if(d.save){var id=d.save;if(saved(id)){var at=S.saved.indexOf(id);S.saved.splice(at,1);render();undoBar("담은 곳에서 뺐어요",function(){if(!saved(id))S.saved.splice(at,0,id)});return}needLogin(function(){S.saved.push(id);toast("담았어요");track("save_place",{place_id:id});render()});return}
  if(d.review){S.from=null;S.rvOpen=true;S.rvForm={};S.sheet=d.review;render();var f=$("#sheet .rvform");if(f)f.closest(".blk").scrollIntoView({block:"start"});return}
  if(d.open){var cur=S.sheet&&it(S.sheet);S.from=cur&&cur.type==="course"&&it(d.open).type==="place"?S.sheet:null;S.rvOpen=false;S.rvForm={};S.sheet=d.open;render();$("#sheet").scrollTop=0;var mm=$("#sheet .mwrap");if(mm)mm.scrollTop=0;return}
+ if(d.sheet){S.myTab="saved";S.view="my";S.tripView=null;S.sheet=null;render();window.scrollTo(0,0);return}
  if(d.go){S.tripView=null;S.view=d.go;S.sheet=null;render();window.scrollTo(0,0);return}
  if(d.sx){S.sheet=null;S.rvOpen=false;render();return}
  if(d.rvclose){S.rvOpen=false;S.rvForm={};render();return}
