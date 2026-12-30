@@ -49,36 +49,25 @@ async function share({make,name,text,url='',done=()=>{}}){
  const d=document.createElement('dialog'),q=s=>d.querySelector(s);d.className='hhp';d.setAttribute('aria-label','이미지 저장과 보내기');d.innerHTML='<div><p>이미지를 만들고 있어요</p></div>';document.body.append(d);d.showModal();d.onclose=()=>d.remove();d.onclick=e=>{if(e.target===d)d.close()};
  let c;try{c=await make()}catch{q('div').innerHTML='<p>이미지를 만들지 못했어요. 닫고 다시 눌러 주세요.</p><button data-x>닫기</button>';q('[data-x]').onclick=()=>d.close();return}
  const blob=await new Promise(r=>c.toBlob(r,'image/png')),file=new File([blob],name+'.png',{type:'image/png'});if(PREVIEW)url='';const full=url?text+'\n'+url:text,can=!PREVIEW&&navigator.canShare?.({files:[file]});
- q('div').innerHTML=`<img alt="저장할 이미지 미리보기" src="${c.toDataURL('image/png')}">${can?'<button data-s>친구에게 보내기</button>':''}<button class="${can?'s':''}" data-d>이미지 저장</button><button class="s" data-c>${url?'문구와 링크 복사':'문구 복사'}</button><p data-m>저장이 안 되면 이미지를 길게 눌러 주세요.</p><button class="x" data-x>닫기</button>`;
+ q('div').innerHTML=`<img alt="저장할 이미지 미리보기" src="${c.toDataURL('image/png')}">${can?'<button data-s>친구에게 보내기</button>':''}<button class="${can?'s':''}" data-d>이미지 저장</button><button class="s" data-c>${url?'문구와 링크 복사':'문구 복사'}</button><p data-m></p><button class="x" data-x>닫기</button>`;
  if(can)q('[data-s]').onclick=()=>{done('send');navigator.share({files:[file],text:full}).catch(()=>{})};
  q('[data-d]').onclick=()=>{done('save');save(c,name).catch(()=>{q('[data-m]').textContent='저장하지 않았어요. 이미지를 길게 눌러 저장할 수도 있어요.'})};
  q('[data-c]').onclick=e=>{done('copy');toClip(e.currentTarget,full)};q('[data-x]').onclick=()=>d.close()}
-/* 면허시험 문제: [장면, 질문, [[답, 점수]...], 면허 조건] */
-const QZ=[
-['국밥집, 낮 12시 30분','“몇 분이세요?”',[['손가락 하나를 자신 있게 편다',2],['“아… 한 명이요” 하고 작게 말한다',1],['전화 온 척하며 나온다',0]],'국밥집 입구에서 심호흡할 것'],
-['카페, 남은 자리는 4인석뿐','앉을까, 말까',[['앉는다. 빈자리는 빈자리다',2],['앉긴 앉는데 계속 문 쪽을 본다',1],['산책하러 나온 셈 친다',0]],'4인석 앞에서 서행할 것'],
-['고깃집, “2인분부터 돼요”','나는 한 명인데',[['“그럼 2인분 주세요”',2],['1인분 되는 집을 찾아 나선다',1],['편의점 삼각김밥도 고기는 고기다',0]],'불판 앞에서는 동승자 필요'],
-['전망대, 내 앞에 커플 다섯 쌍','사진은 어떻게 할까',[['다섯 번째 커플에게 부탁한다',2],['풍경만 찍고 내 그림자를 넣는다',1],['눈에만 담고 내려온다',0]],'전망대에서 사진 부탁 연습 중'],
-['밤 8시, 처음 온 소도시','불 켜진 가게가 딱 하나',[['들어가서 앉는다',2],['메뉴판만 읽고 지나간다',1],['숙소에서 컵라면 물을 올린다',0]],'해 지면 컵라면 의존 주의'],
-['호텔 조식, 단체 손님 한가운데','빈자리는 딱 하나',[['앉아서 달걀을 세 개 먹는다',2],['접시를 들고 두 바퀴 돈 뒤 앉는다',1],['커피만 들고 방으로 간다',0]],'조식당 두 바퀴 이상 돌지 말 것'],
-['여행 첫날, 비가 온다','야외 일정이 전부 취소됐다',[['잘됐다. 어차피 계획은 없었다',2],['카페에서 계획을 새로 짠다',1],['집에 가는 표를 검색한다',0]],'비 오는 날 귀가 본능 주의'],
-['식당 사장님의 질문','“친구는 언제 와요?”',[['“안 와요. 반찬 더 주세요”',2],['“오늘은 저 혼자예요”',1],['“좀 늦나 봐요” 하고 2인분을 먹는다',0]],'사장님 질문 구간에서 서행할 것'],
-['영화관 정중앙, 양옆이 다 커플','팔걸이는 누구 것일까',[['두 개 다 내 것이다',2],['하나만 조심스럽게 쓴다',1],['무릎 위에 손을 모은다',0]],'팔걸이는 하나까지만 사용 가능'],
-['집에 돌아온 다음 날','“누구랑 갔다 왔어?”',[['“나랑”',2],['“혼자. 근데 진짜 좋았어”',1],['“어, 그냥 아는 사람”',0]],'안부 질문 앞에서 우회 가능']];
-const GR=[['연습면허','옆자리에 가방을 앉히면 마음이 놓이는 사람'],['2종 보통','가 본 길이라면 혼자서도 잘 가는 사람'],['1종 보통','웬만한 곳은 혼자 들어가 앉는 사람'],['1종 대형','2인분도, 4인석도 혼자 모는 사람']];
+/* 면허시험 문제와 등급은 quiz.js에 있다 */
+const GR=window.HH_GR||[];
 const gradeOf=s=>s>=17?3:s>=12?2:s>=6?1:0;
 async function licCard({g,cond,nick,pic,no}){await fontsFor('혼행면허증'+nick+cond+GR[g].join(''));const W=1000,H=630,[c,x]=cv(W,H);
  x.beginPath();x.roundRect(0,0,W,H,38);x.clip();x.fillStyle='#F1F0EC';x.fillRect(0,0,W,H);
  x.lineWidth=1.1;for(let k=0;k<46;k++){x.strokeStyle=k%2?'rgba(0,0,0,.085)':'rgba(0,0,0,.05)';x.beginPath();for(let i=0;i<=W;i+=8){const y=H/2+Math.sin(i/92+k*.17)*(40+k*5.4)+Math.cos(i/37+k*.4)*16;i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke()}
- x.fillStyle='#161616';x.fillRect(0,0,W,92);put(x,'혼행면허증',40,62,{s:44,w:850,c:'#fff',ls:.02});put(x,'나 홀로 이동 및 식사 허가',W-40,58,{s:25,w:500,c:'#C9C9C5',a:'right'});
+ x.fillStyle='#161616';x.fillRect(0,0,W,92);put(x,'혼행면허증',40,62,{s:44,w:850,c:'#fff',ls:.02});
  const px=40,py=126,pw=262,ph=344;x.save();x.beginPath();x.rect(px,py,pw,ph);x.clip();
  if(pic){const[t,k]=cv(pw,ph);cover(k,pic,0,0,pw,ph,.3);develop(k,0,0,pw,ph,{g:12});x.drawImage(t,px,py)}
  else{x.fillStyle='#CFCFCA';x.fillRect(px,py,pw,ph);x.fillStyle='#161616';x.beginPath();x.ellipse(px+pw/2,py+ph+40,128,150,0,0,7);x.fill();x.beginPath();x.arc(px+pw/2,py+142,66,0,7);x.fillStyle='#F1F0EC';x.fill();x.lineWidth=20;x.strokeStyle='#161616';x.stroke();x.fillStyle='#161616';x.beginPath();x.roundRect(px+pw/2-52,py+30,104,22,11);x.fill()}
  x.restore();
  put(x,GR[g][0],334,214,{s:94,w:900,ls:-.07});
- const R=[['번호',no],['별명',nick],['발급',ymd()],['조건',cond]];R.forEach(([a,b],i)=>{const y=278+i*51;put(x,a,336,y,{s:27,w:500,c:'#6a6a66'});if(i<3)put(x,b,420,y,{s:32,w:750,max:330});else lines(x,b,540,32,750).slice(0,2).forEach((l,j)=>put(x,l,420,y+j*40,{s:32,w:750}))});
+ const R=[['번호',no],['별명',nick],['발급',ymd()],['연습',cond]];R.forEach(([a,b],i)=>{const y=278+i*51;put(x,a,336,y,{s:27,w:500,c:'#6a6a66'});if(i<3)put(x,b,420,y,{s:32,w:750,max:330});else lines(x,b,540,32,750).slice(0,2).forEach((l,j)=>put(x,l,420,y+j*40,{s:32,w:750}))});
  x.strokeStyle='#161616';x.lineWidth=2;x.beginPath();x.moveTo(40,506);x.lineTo(960,506);x.stroke();
- put(x,GR[g][1],40,556,{s:33,w:750,max:720});put(x,'재미로 만든 카드예요. 신분증으로 쓸 수 없어요.',40,597,{s:22,w:400,c:'#6a6a66'});
+ put(x,GR[g][1],40,580,{s:42,w:800,max:640,ls:-.04});
  seal(x,872,212,78,'합격','혼행시험장');grain(x,W,H,7);
  const l=x.createLinearGradient(0,0,W,H);l.addColorStop(.3,'rgba(255,255,255,0)');l.addColorStop(.42,'rgba(255,255,255,.42)');l.addColorStop(.47,'rgba(255,255,255,.1)');l.addColorStop(.54,'rgba(255,255,255,0)');x.fillStyle=l;x.fillRect(0,0,W,H);return c}
 /* 여행 영수증: 실제 감열 프린터처럼 가로 384점 흑백으로 찍어요.
@@ -152,4 +141,4 @@ async function stamp(d,c,{h:H,pics=[],pal=0,pals}){await readyFor(d,c);const W=1
  const b=H-(story?175:95),q=fit(x,c.head,W-X-90-250,story?58:50,2);put(x,c.foot,X,b,{s:32,w:600,c:'#555',max:w-200});q.l.forEach((l,i)=>put(x,l,X,b-54-(q.l.length-1-i)*q.s*1.16,{s:q.s,w:800,ls:-.03}));brand(x,X+w,b,62,'#161616',true);if(!ph.own&&ph.list[0])credit(x,W,H,'#767676');return k}
 const FORMS={cuts,letters,listing,stamp};
 const pickMany=(n,cb)=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=n>1;i.onchange=async()=>{const out=[];for(const f of[...i.files].slice(0,n)){const u=URL.createObjectURL(f),m=await loadImg(u);if(m){const k=Math.min(1,1920/Math.max(m.width,m.height)),[c,x]=cv(m.width*k|0,m.height*k|0);x.drawImage(m,0,0,c.width,c.height);out.push(c)}URL.revokeObjectURL(u)}cb(out)};i.click()};
-return{QZ,GR,gradeOf,licCard,receipt,tripPoster,FORMS,pickMany,scratch,save,share,poster,pick,esc,two,calm}})();
+return{gradeOf,licCard,receipt,tripPoster,FORMS,pickMany,scratch,save,share,poster,pick,esc,two,calm}})();

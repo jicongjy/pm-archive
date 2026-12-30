@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>혼행면허시험, 나는 몇 종일까요?</title>
-<meta name="description" content="국밥집 12시 30분, 4인석만 남은 카페. 10문제를 풀면 혼행면허증이 나와요.">
+<meta name="description" content="열 문제를 풀면 혼행면허증이 나와요.">
 <meta property="og:title" content="혼행면허시험, 너는 몇 종이야?">
-<meta property="og:description" content="10문제를 풀면 면허증이 나와요.">
+<meta property="og:description" content="열 문제를 풀면 면허증이 나와요.">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
 <!-- 정식 주소가 정해지면 아래 앞부분을 그 주소로 바꾼다 -->
 <meta property="og:image" content="https://honhaeng-preview-git-feature-sol-de6ac1-dangmujy-5127s-projects.vercel.app/honhaeng-design/site-v2/assets/license-share.jpg">
@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--ink:#161616;--sub:#5f5f5f;--line:#E9E9E6;--soft:#F3F3F1}
+:root{--ink:#161616;--sub:#5f5f5f;--line:#E9E9E6;--soft:#F3F3F1;--now:#BCFD93}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.55;word-break:keep-all}
 header{display:flex;align-items:center;padding:14px 20px}header a{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.03em}header img{display:block}
 main{max-width:560px;margin:0 auto;padding:20px 20px 72px}
@@ -26,11 +26,12 @@ h1{margin:0;font-size:32px;line-height:1.25;letter-spacing:-.045em;text-wrap:bal
 .card{margin:32px 0 28px;transform:rotate(-1.6deg);aspect-ratio:1000/630}.card canvas{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.2))}
 button,.go{font:inherit;cursor:pointer}.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:10px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #CFCFCB}
 .link{display:block;min-height:44px;margin:14px auto 0;border:0;background:none;color:var(--sub);text-decoration:underline;text-underline-offset:4px;font-size:15px}
-.bar{height:4px;border-radius:2px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);transition:width .25s}
-.no{margin:10px 0 0;font-size:14px;color:var(--sub)}.scene{margin:36px 0 4px;color:var(--sub)}h2{margin:0 0 8px;font-size:28px;line-height:1.3;letter-spacing:-.04em;text-wrap:balance}
-.ans{display:block;width:100%;min-height:64px;margin-top:10px;padding:16px 20px;border:0;border-radius:16px;background:var(--soft);color:var(--ink);text-align:left;font-weight:600;line-height:1.45}.ans:active{background:var(--ink);color:#fff}@media(hover:hover){.ans:hover{background:var(--ink);color:#fff}}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--now);transition:width .25s}
+.no{margin:10px 0 0;font-size:14px;color:var(--sub)}.qart{margin:14px 0 20px;border-radius:20px;overflow:hidden;aspect-ratio:320/200}.qart svg{display:block;width:100%;height:100%}h2{margin:0 0 16px;font-size:25px;line-height:1.35;letter-spacing:-.04em;text-wrap:balance}
+.ans{display:block;width:100%;min-height:58px;margin-top:8px;padding:14px 20px;border:0;border-radius:16px;background:var(--soft);color:var(--ink);text-align:left;font-weight:600;line-height:1.45}.ans.on,.ans:active{background:var(--now)}@media(hover:hover){.ans:hover{background:var(--now)}}
 label{display:block;font-size:14px;font-weight:700}input{display:block;width:100%;margin:6px 0 16px;padding:14px 16px;border:1px solid #CFCFCB;border-radius:12px;font:600 17px inherit;font-family:inherit;color:var(--ink);background:#fff}
-.fine{margin:14px 0 0;font-size:14px;color:var(--sub)}.next{margin-top:36px;padding:20px;border-radius:20px;background:var(--soft)}.next b{display:block;font-size:19px;letter-spacing:-.03em;line-height:1.4}.next p{margin:4px 0 8px;font-size:15px;color:var(--sub)}
+.deco{margin-top:10px;border-radius:16px;background:var(--soft)}.deco summary{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 20px;font-weight:600;cursor:pointer;list-style:none}.deco summary::-webkit-details-marker{display:none}.deco summary:after{content:"";width:9px;height:9px;margin-top:-5px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}.deco[open] summary:after{margin-top:5px;transform:rotate(225deg)}.deco>div{padding:2px 20px 20px}.deco .btn{min-height:48px;margin:0;font-size:15px}
+.more{display:flex;justify-content:center;gap:24px;margin-top:22px}.more .link{display:flex;align-items:center;margin:0;color:var(--ink)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}@media(min-width:761px){main{padding-top:44px}h1{font-size:42px}}
 </style>
 </head>
@@ -38,30 +39,33 @@ label{display:block;font-size:14px;font-weight:700}input{display:block;width:100
 <header><a href="index.html"><img src="assets/logo.svg" alt="혼행" width="61" height="25"></a></header>
 <main id="m"></main>
 <script src="config.js?v=083efd11"></script>
-<script src="play.js?v=aa9e07b0"></script>
+<script src="cards.js?v=7cd8002a"></script>
+<script src="quiz.js?v=a99a6ac8"></script>
+<script src="play.js?v=6a98ec20"></script>
 <script>
 (function(){
-var H=window.HHPlay,m=document.getElementById("m"),i=0,a=[],pic=null,nick="",seq=0,QZ=H.QZ,GR=H.GR,esc=H.esc;
-/* 가장 약한 문제를 첫 화면의 걱정 고르기와 잇는다 */
-var WORRY=["meal","stay","meal","","late","meal","stay","meal","stay",""],NEXT={meal:["혼자 밥 먹기가 아직 어색하다면","국밥, 국수처럼 한 그릇씩 나오는 집을 모아 뒀어요.","한 그릇 나오는 집 보기"],stay:["혼자 오래 앉아 있기가 아직 어색하다면","앉아서 쉬어 가기 좋은 곳을 모아 뒀어요.","앉아 쉴 곳 보기"],late:["해가 지면 갈 곳이 고민이라면","밤 8시 이후에도 여는 곳을 모아 뒀어요.","해 진 뒤 갈 곳 보기"],"":["이제 떠날 곳만 고르면 돼요","걸어서 다니는 소도시 코스를 모아 뒀어요.","추천 코스 보기"]};
+var H=window.HHPlay,m=document.getElementById("m"),i=0,a=[],pic=null,nick="",seq=0,QZ=window.HH_QZ,GR=window.HH_GR,esc=H.esc;
+/* 가장 약한 문제에 맞는 목록으로 잇는다 */
+var WORRY=["meal","stay","meal","","late","meal","stay","","",""],NEXT={meal:"한 그릇씩 나오는 식당 보기",stay:"쉬어 갈 카페와 책방 보기",late:"밤 8시 넘어서도 여는 곳 보기","":"추천 코스 보기"};
 function track(n,v){if(window.HH_GA4_ID&&window.gtag)gtag("event",n,v||{})}
 var v=new URLSearchParams(location.search).get("v"),from=v&&/^[0-3]-./.test(v)?{g:+v[0],n:v.slice(2,10)}:null;
-function draw(o){var n=++seq;H.licCard(o).then(function(c){var h=m.querySelector(".card");if(n!==seq||!h)return;c.setAttribute("role","img");c.setAttribute("aria-label",GR[o.g][0]+" 혼행면허증, 조건 "+o.cond);h.replaceChildren(c)})}
+function draw(o){var n=++seq;H.licCard(o).then(function(c){var h=m.querySelector(".card");if(n!==seq||!h)return;c.setAttribute("role","img");c.setAttribute("aria-label",GR[o.g][0]+" 혼행면허증, 연습할 것 "+o.cond);h.replaceChildren(c)})}
+function be(t){return t+(/면허$/.test(t)?'예요':'이에요')}
 function intro(){
- m.innerHTML=(from?'<h1>'+esc(from.n)+' 님은<br>'+GR[from.g][0]+(from.g?'이에요':'예요')+'</h1>':'<h1>나는 혼행<br>몇 종일까요?</h1>')+'<p class="lead">'+(from?'10문제를 풀고 누가 더 높은지 비교해 보세요.':'혼자 밥 먹고 혼자 다니는 실력을 10문제로 알아봐요.')+'</p><div class="card"></div><button class="btn">'+(from?'나도 시험 보기':'시험 보기')+'</button><p class="fine">1분이면 끝나요. 답은 어디에도 저장하지 않아요.</p>';
+ m.innerHTML='<h1>'+(from?esc(from.n)+' 님은<br>'+be(GR[from.g][0]):'나는 혼행<br>몇 종일까요?')+'</h1><p class="lead">'+(from?'열 문제를 풀면 내 면허증이 나와요':'열 문제를 풀면 면허증이 나와요')+'</p><div class="card"></div><button class="btn">시험 보기</button>';
  draw({g:from?from.g:2,cond:QZ[2][3],nick:from?from.n:"나",no:"견본"});m.querySelector(".btn").onclick=function(){i=0;a=[];track("license_start",{invited:from?1:0});ask()}}
-function ask(){var q=QZ[i];
- m.innerHTML='<div class="bar"><i style="width:'+(i*10)+'%"></i></div><p class="no">'+(i+1)+' / 10</p><p class="scene">'+q[0]+'</p><h2 tabindex="-1">'+q[1]+'</h2>'+q[2].map(function(o,k){return'<button class="ans" data-k="'+k+'">'+o[0]+'</button>'}).join("")+'<button class="link">'+(i?'앞 문제로':'그만두기')+'</button>';
+function ask(){var q=QZ[i],busy=false;
+ m.innerHTML='<div class="bar"><i style="width:'+(i+1)*10+'%"></i></div><p class="no">'+(i+1)+' / 10</p><div class="qart">'+HH_QART(q[0])+'</div><h2 tabindex="-1">'+q[1]+'</h2>'+q[2].map(function(o,k){return'<button class="ans'+(a[i]===o[1]?' on':'')+'" data-k="'+k+'">'+o[0]+'</button>'}).join("")+'<button class="link">'+(i?'앞 문제로':'그만두기')+'</button>';
  scrollTo(0,0);m.querySelector("h2").focus({preventScroll:true});
- m.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){a[i]=q[2][+b.dataset.k][1];if(++i<QZ.length)ask();else done()}});m.querySelector(".link").onclick=function(){if(i){i--;ask()}else intro()}}
+ m.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){if(busy)return;busy=true;m.querySelectorAll(".ans").forEach(function(e){e.classList.toggle("on",e===b)});a[i]=q[2][+b.dataset.k][1];setTimeout(function(){if(++i<QZ.length)ask();else done()},220)}});m.querySelector(".link").onclick=function(){if(busy)return;if(i){i--;ask()}else intro()}}
 function done(){
  var s=a.reduce(function(x,y){return x+y},0),g=H.gradeOf(s),w=a.indexOf(0);if(w<0)w=a.indexOf(1);
- var cond=w<0?"없음. 남에게 권해도 됨":QZ[w][3],no="혼행 "+H.two(s)+"-"+H.two(w+1)+"호",k=w<0?"":WORRY[w],nx=NEXT[k];track("license_complete",{grade:g});
+ var cond=w<0?"없음":QZ[w][3],no=H.two(s)+"-"+H.two(w+1),k=w<0?"":WORRY[w];track("license_complete",{grade:g});
  var o=function(){return{g:g,cond:cond,nick:nick||"나",pic:pic,no:no}};
- m.innerHTML='<h1 tabindex="-1">'+GR[g][0]+',<br>합격이에요</h1>'+(from?'<p class="lead"><b>'+esc(from.n)+'</b> 님'+(g>from.g?'보다 높아요.':g<from.g?'보다 낮아요. 다시 보면 달라질지도 몰라요.':'과 같은 등급이에요.')+'</p>':'')+'<div class="card"></div><label for="nick">별명<input id="nick" maxlength="8" placeholder="8자까지" autocomplete="off" value="'+esc(nick)+'"></label><button class="btn" data-s>면허증 저장하고 보내기</button><button class="btn line" data-p>내 사진 넣기</button><p class="fine">사진은 이 기기 안에서만 써요. 친구에게 보내는 링크에는 등급과 별명만 들어가요.</p><div class="next"><b>'+nx[0]+'</b><p>'+nx[1]+'</p><a class="btn" href="index.html'+(k?'#w/'+k:'')+'">'+nx[2]+'</a></div><button class="link" data-r>시험 다시 보기</button>';
+ m.innerHTML='<h1 tabindex="-1">'+be(GR[g][0])+'</h1>'+(from?'<p class="lead">'+esc(from.n)+' 님은 '+be(GR[from.g][0])+'</p>':'')+'<div class="card"></div><button class="btn" data-s>면허증 보내기</button><details class="deco"><summary>별명과 사진 넣기</summary><div><label for="nick">별명<input id="nick" maxlength="8" placeholder="8자까지" autocomplete="off" value="'+esc(nick)+'"></label><button class="btn line" data-p>사진 고르기</button></div></details><div class="more"><a class="link" href="index.html'+(k?'#w/'+k:'')+'">'+NEXT[k]+'</a><button class="link" data-r>다시 풀기</button></div>';
  scrollTo(0,0);m.querySelector("h1").focus({preventScroll:true});draw(o());
- m.querySelector("#nick").oninput=function(e){nick=e.target.value.trim();draw(o())};m.querySelector("[data-p]").onclick=function(){H.pick(function(c){if(c){pic=c;draw(o())}})};m.querySelector("[data-r]").onclick=function(){i=0;a=[];ask()};m.querySelector(".next a").onclick=function(){track("license_to_places",{worry:k||"course"})};
- m.querySelector("[data-s]").onclick=function(){H.share({name:"혼행면허증",url:location.origin+location.pathname+"?v="+g+"-"+encodeURIComponent(nick||"친구"),text:"나 혼행면허시험에서 "+GR[g][0]+" 땄어. 조건은 “"+cond+"”. 너는 몇 종이야?",done:function(t){track("license_share",{type:t})},make:function(){return H.licCard(o()).then(function(c){return H.poster(c,{head:w<0?"조건 없음. 남에게 권해도 됨":cond,sub:"혼행면허시험 "+GR[g][0]+" 합격. 너는 몇 종이야?",wide:960})})}})}}
+ m.querySelector("#nick").oninput=function(e){nick=e.target.value.trim();draw(o())};m.querySelector("[data-p]").onclick=function(){H.pick(function(c){if(c){pic=c;draw(o())}})};m.querySelector("[data-r]").onclick=function(){i=0;a=[];ask()};m.querySelector(".more a").onclick=function(){track("license_to_places",{worry:k||"course"})};
+ m.querySelector("[data-s]").onclick=function(){H.share({name:"혼행면허증",url:location.origin+location.pathname+"?v="+g+"-"+encodeURIComponent(nick||"친구"),text:"나 혼행면허 "+GR[g][0]+" 나왔어. 너는 몇 종이야?",done:function(t){track("license_share",{type:t})},make:function(){return H.licCard(o()).then(function(c){return H.poster(c,{head:GR[g][1],sub:"혼행면허 "+GR[g][0]+". 너는 몇 종이야?",wide:960})})}})}}
 intro()})();
 </script>
 </body>
