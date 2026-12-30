@@ -30,7 +30,7 @@ const J={
   const before=(await trips(p)).reduce((n,t)=>n+t.n.reduce((a,b)=>a+b,0),0);must(before===1,'일정에 넣기 안 됨 '+before);
   if(await p.locator('#sheetwrap.on').count()){await p.keyboard.press('Escape');await w(p);if(await p.locator('#sheetwrap.on').count())await hit(p,'#sheet [data-sx]')}
   await p.evaluate(()=>{window.__S.seenCoach=true});await hit(p,'#menu [data-go="canvas"]');await see(p,'.hmap');
-  if(p.phone){await hit(p,'[data-ed]');await hit(p,'#drawer [data-me*="time+"], #drawer [aria-label*="늦"], #drawer .stp button:last-child');await p.locator('#drawer').getByText('일정에서 빼기').click();await w(p)}
+  if(p.phone){await hit(p,'[data-ed]');await hit(p,'#drawer [data-me*="time+"], #drawer [aria-label*="늦"], #drawer .stp button:last-child');await p.locator('#drawer').getByText('일정에서 삭제').click();await w(p)}
   else{await hit(p,'.ev1');await hit(p,'.ev1 [data-del], .ev1 .x, .ev1 button')}
   const cnt=async()=>(await trips(p)).reduce((n,t)=>n+t.n.reduce((a,b)=>a+b,0),0);must(await cnt()===0,'빼기 안 됨');
   await p.getByText('되돌리기').first().click();await w(p);must(await cnt()===1,'되돌리기 안 됨')},
@@ -56,6 +56,8 @@ const J={
   await ck('이동 시간이 없음',()=>E(()=>/걸어서 \d+분|걷기/.test(document.querySelector('.app').innerText)||innerWidth>760));
   if(p.phone){await ck('시간을 바꿔도 뒤 일정을 안 물어봄',async()=>{await hit(p,'[data-ed]');await p.locator('#drawer .stp button').nth(1).click();await w(p);const ok=/뒤에 있는 \d+곳도 \d+분 미룰까요/.test(await p.innerText('#drawer'));await p.goBack();await w(p);return ok});
    await ck('끌어서 순서가 안 바뀜',async()=>{const L=()=>E(()=>{const S=window.__S,t=S.trips[S.trip];return[...t.alts[t.cur].days[S.day]].sort((x,y)=>x.t-y.t).map(e=>e.name).join()}),a=await L(),g=await p.locator('[data-mh]').first().boundingBox(),c=await p.context().newCDPSession(p),P=(type,y)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:g.x+g.width/2,y}]});const y=g.y+g.height/2;await P('touchStart',y);for(let i=1;i<=12;i++){await P('touchMove',y+i*9);await p.waitForTimeout(16)}await P('touchEnd');await w(p);return a!==await L()})}
+  await ck('하나뿐인 여행이 안 지워짐',async()=>{await E(()=>{const S=window.__S;S.trips=[S.trips[S.trip]];S.trip=0;S.seenCoach=true;const t=document.querySelector('#tour');if(t)t.remove()});await hit(p,'#menu [data-go="canvas"]');await hit(p,'[data-tmenu]');await hit(p,'[data-tripdel]');const n=()=>E(()=>window.__S.trips.reduce((n,t)=>n+t.alts.reduce((m,a)=>m+a.days.reduce((k,d)=>k+d.length,0),0),0));if(await n())return false;await p.getByText('되돌리기').first().click();await w(p);return await n()>0});
+  if(p.phone)await ck('장소 화면이 옆으로 밀림',async()=>{for(const W of [320,360,390]){await p.setViewportSize({width:W,height:800});await hit(p,'.mlist .mbody[data-open]');const ok=await E(()=>{const e=document.querySelector('#sheet .mwrap');return e.scrollWidth<=e.clientWidth&&getComputedStyle(e).overflowX==='hidden'});await hit(p,'#sheet [data-sx]');if(!ok)return false}return true});
   must(!bad.length,bad.join(', '))},
 };
 (async()=>{await new Promise(r=>server.listen(0,r));const PORT=server.address().port,PX=process.env.HTTPS_PROXY,b=await chromium.launch(PX?{proxy:{server:PX,bypass:'localhost'}}:{});let bad=0;const jobs=[];
