@@ -507,7 +507,7 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
 .app.phone .lvgrid{grid-template-areas:"mo" "map" "alt" "day"}
 </style>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="design.css?v=507d6045">
+<link rel="stylesheet" href="design.css?v=918a5e52">
 </head>
 <body>
 <div class="page">
@@ -851,7 +851,7 @@ function liveCard(){
  if(!e)return'<button class="liveend" data-go="live"><span>'+esc(t.name)+', 오늘 일정이 끝났어요</span><i>›</i></button>';
  return'<section class="livecard strip"><span class="live">여행 중</span><div><small>'+esc(t.name)+', '+(k+1)+'일차</small><b>'+(e?'다음은 '+kt(e.t)+', '+esc(x.name)+(prev?'<em>'+far(prev,x)+'</em>':''):'오늘 일정이 끝났어요')+'</b></div>'+(e?'<a class="btn line sm" target="_blank" rel="noopener" href="'+mapUrl(x)+'">길찾기</a>':'')+'<button class="btn sm" data-go="live">오늘 일정 열기</button></section>'}
 function liveScreen(){
- var i=liveTrip();if(i<0)return'<div class="lv lvnone"><span class="lvart">'+HH_ART("meal")+'</span><h2>여행 날이 되면<br>여기서 함께 걸어요</h2><p>다음 갈 곳, 나설 시간, 해 지는 때를 그때그때 알려 드려요.</p><button class="btn" data-trylive="1">오늘 여행 중인 것처럼 해 보기</button><small>공주를 도는 시험용 여행이 하나 생겨요. 언제든 지울 수 있어요.</small></div>';
+ var i=liveTrip();if(i<0)return'<div class="lv lvnone"><span class="lvart">'+HH_ART("meal")+'</span><h2>여행 날에<br>쓰는 화면이에요</h2><p>다음 갈 곳, 나설 시간, 해 지는 때를 알려 드려요.</p><button class="btn" data-trylive="1">오늘 여행 중인 것처럼 해 보기</button><small>공주를 도는 시험용 여행이 하나 생겨요. 언제든 지울 수 있어요.</small></div>';
  var t=S.trips[i],k=dayOf(t),raw=t.alts[t.cur].days[k],all=byTime(raw),stops=all.filter(isStop),done=stops.filter(function(v){return v.visit}).length,next=nextOf(stops);
  var sel=stops.filter(function(v){return v.id&&v.k===S.now})[0]||next,x=sel&&it(sel.id);
  var key=function(v){return i+':'+k+':'+raw.indexOf(v)},prev=null;
@@ -1070,17 +1070,18 @@ document.addEventListener("click",function(ev){
 function inRegion(f){var l=ITEMS.filter(function(x){return x.type==="place"&&(S.region==="전체"||x.region===S.region)&&(!f||f(x))}).sort(function(a,b){return shotRank(a)-shotRank(b)||(placeTitle(a)?0:1)-(placeTitle(b)?0:1)||(a.lic==="1"?0:1)-(b.lic==="1"?0:1)});return S.region==="전체"?mix(l):l}
 /* 종류는 서로 겹치지 않게 여섯으로 나눈다(903곳이 모두 어느 하나에만 들어간다). 1인분, 밤에 여는 곳 같은 조건은 종류가 아니라서 여기 섞지 않고, 고르면 제목으로 보여 준다 */
 var KINDS=[["밥",["음식점","간식"]],["카페",["카페","책방"]],["걷기",["산책"]],["볼거리",["유적","전시"]],["체험",["레저","축제"]],["쇼핑",["시장","소품"]]];
-var FOUND={meal:"한 그릇씩 나오는 식당",stay:"카페와 책방",walk:"걷기 좋은 곳",late:"밤 8시 넘어서도 여는 곳",market:"시장과 소품 가게",indoor:"비 와도 괜찮은 실내"};
+/* 목록 이름은 여기서만 정한다. 홈, 탐색, 걱정 카드가 같은 이름을 쓴다. 느낌이 아니라 무엇이 있는지로 적는다 */
+var FOUND={meal:"한 그릇씩 나오는 식당",stay:"카페와 책방",walk:"걷기 좋은 곳",late:"밤 8시 넘어서도 여는 곳",market:"시장과 소품 가게",indoor:"비 올 때 갈 전시와 책방"};
 function kindOf(c){return KINDS.filter(function(k){return k[0]===c||k[1].indexOf(c)>=0})[0]}
 function kindTabs(){var cur=kindOf(S.cat);return'<div class="kinds" role="group" aria-label="종류">'+[["전체"]].concat(KINDS.filter(function(k){return inRegion(function(x){return k[1].indexOf(x.cat)>=0}).length})).map(function(k,i){var on=i?cur===k:!S.cat;return'<button data-cat="'+(i?k[0]:'')+'"'+(on?' class="on" aria-pressed="true"':'')+'>'+k[0]+'</button>'}).join("")+'</div>'}
 
 /* 탐색의 순서는 분류가 아니라 혼자 보내는 하루의 시간이다. 시간마다 드는 걱정을 먼저 풀어 준다 */
-var DAYFLOW=[["walk","오전","말없이 걷기","일행 걸음에 맞출 일 없이, 멈추고 싶은 데서 멈춰요","걷기 좋은 곳"],["meal","점심","한 그릇이면 되는 곳","나눠 먹는 메뉴를 고르느라 고민하지 않아도 돼요","한 그릇 밥집"],["stay","오후","오래 앉아 있기","몇 시까지 여는지 적어 두었으니 시계는 덜 봐도 돼요","쉬어 갈 곳"],["late","해 진 뒤","아직 불 켜진 곳","일찍 숙소로 들어가지 않아도 되는 저녁","저녁에 여는 곳"]];
+var DAYFLOW=[["walk","오전"],["meal","점심"],["stay","오후"],["late","해 진 뒤"]];
 function mosaic(){
  var th=S.cat.indexOf("t:")===0?themeOf(S.cat.slice(2)):null,ph=isPhone(),kd=th?null:kindOf(S.cat),all=inRegion(function(x){return(th?th.f(x):!kd||kd[1].indexOf(x.cat)>=0)&&matchQ(x)}),l=all.slice(0,24*S.page);
  var kinds=kindTabs(),found=S.cat&&th?'<div class="found"><h2>'+FOUND[th.k]+'</h2><span>'+all.length+'곳</span><button class="linkbtn" data-cat="">모두 보기</button></div>':"";
  if(ph&&!S.cat&&!S.q&&S.page===1){var used={},day=DAYFLOW.map(function(f){var t=themeOf(f[0]),v=all.filter(function(x){return x.photo&&t.f(x)&&!used[x.id]}).slice(0,5);if(v.length<3)return"";v.forEach(function(x){used[x.id]=1});
-   return'<section class="flow"><small>'+f[1]+'</small><h2>'+f[2]+'</h2><p>'+f[3]+'</p>'+pins(v)+'<button class="linkbtn" data-theme="'+t.k+'">'+f[4]+' 더 보기</button></section>'}).join(""),rest=all.filter(function(x){return!used[x.id]});
+   return'<section class="flow"><small>'+f[1]+'</small><h2>'+FOUND[f[0]]+'</h2>'+pins(v)+'<button class="linkbtn" data-theme="'+t.k+'">'+FOUND[f[0]]+' 더 보기</button></section>'}).join(""),rest=all.filter(function(x){return!used[x.id]});
   return regionPick()+kinds+day+'<section class="flow"><h2>더 둘러보기</h2>'+pins(rest.slice(0,24))+'</section>'+(rest.length>24?'<button class="btn morebtn" data-more="1">장소 더 보기</button>':'')}
  var h=regionPick()+kinds+found
   +(ph?pins(l):'<div class="xp">'+l.map(function(x){return placeCard(x,"pcard","data-open")}).join("")+'</div>')+(all.length>l.length?'<button class="btn morebtn" data-more="1">장소 더 보기</button>':'');
@@ -1570,16 +1571,16 @@ function courseCheck(c){
 var ONEBOWL=/국밥|국수|칼국수|덮밥|비빔밥|해장국|짬뽕|우동|라면|김밥|곰탕|설렁탕|육개장|냉면|돈까스|돈가스/;
 function closeAt(x){var h=x.unk?null:hoursOn(x,0);return h&&h[1]-h[0]<23?h[1]:0}
 var THEMES=[
- {k:"meal",chip:"혼자 밥",title:"한 그릇이면 충분한 점심",f:function(x){return x.cat==="음식점"&&ONEBOWL.test(x.info.menu||"")}},
- {k:"stay",chip:"오래 앉기",title:"오래 앉아 있고 싶을 때",f:function(x){return x.cat==="카페"||x.cat==="책방"}},
- {k:"walk",chip:"걷기",title:"말없이 걷고 싶은 날",f:function(x){return x.cat==="산책"}},
- {k:"late",chip:"해 진 뒤",title:"어두워져도 불 켜진 곳",note:"밤 8시 넘어서도 문 열어요",f:function(x){return closeAt(x)>20&&/음식점|카페|책방|간식|시장|소품|전시/.test(x.cat)}},
- {k:"market",chip:"시장, 소품",title:"구경하며 시간 보내기",f:function(x){return x.cat==="시장"||x.cat==="소품"}},
- {k:"indoor",chip:"실내",title:"비가 오는 날에는",f:function(x){return x.cat==="전시"||x.cat==="책방"}}];
+ {k:"meal",chip:"혼자 밥",f:function(x){return x.cat==="음식점"&&ONEBOWL.test(x.info.menu||"")}},
+ {k:"stay",chip:"오래 앉기",f:function(x){return x.cat==="카페"||x.cat==="책방"}},
+ {k:"walk",chip:"걷기",f:function(x){return x.cat==="산책"}},
+ {k:"late",chip:"해 진 뒤",f:function(x){return closeAt(x)>20&&/음식점|카페|책방|간식|시장|소품|전시/.test(x.cat)}},
+ {k:"market",chip:"시장, 소품",f:function(x){return x.cat==="시장"||x.cat==="소품"}},
+ {k:"indoor",chip:"실내",f:function(x){return x.cat==="전시"||x.cat==="책방"}}];
 function themeOf(k){return THEMES.filter(function(t){return t.k===k})[0]}
 function themeShelf(t){
  var l=inRegion(function(x){return x.photo&&t.f(x)});if(l.length<3)return"";
- return'<section class="shelf"><div class="shead2"><h2>'+t.title+'</h2><button class="linkbtn" data-theme="'+t.k+'">전체 보기</button></div>'+(t.note?'<p class="small sub">'+t.note+'</p>':t.k==="meal"?'<p class="small sub">국밥, 국수처럼 한 그릇씩 나오는 메뉴예요</p>':'')
+ return'<section class="shelf"><div class="shead2"><h2>'+FOUND[t.k]+'</h2><button class="linkbtn" data-theme="'+t.k+'">전체 보기</button></div>'+(t.k==="meal"?'<p class="small sub">국밥, 국수, 비빔밥 같은 메뉴예요</p>':'')
   +'<div class="rail2">'+l.slice(0,10).map(function(x){return pcard(x,"data-open",{proof:proof(t,x)})}).join("")+'</div></section>'}
 /* 카드 위 근거: 내가 남긴 느낌이 있으면 그것, 없으면 지금 자료로 말할 수 있는 것만 */
 function proof(t,x){var mine=(S.reviews[x.id]||[]).reduce(function(v,r){return v||(r.ans||[]).filter(function(a){return a[0]==="난이도"}).map(function(a){return a[1]})[0]},null),h=closeAt(x);
@@ -1591,7 +1592,7 @@ function cardBack(){return'<span class="cback">'+HH_MARK+'</span>'}
 function heroCourses(){
  var l=regionCourses();if(!l.length)return"";if(DRAWN!==S.region){DRAWN=S.region;DRAW=""}
  var head=function(t,p){return'<div class="shead2"><h2>'+t+'</h2><button class="linkbtn" data-go="courses">전체 보기</button></div><p class="dsub">'+p+'</p>'};
- if(!DRAW||DRAW==="shuf")return'<section class="shelf pick draw0'+(DRAW?' shuf':'')+'">'+head("오늘의 하루 뽑기","고르기 어려운 날엔 카드에 맡겨 보세요")+'<button class="deck" data-draw="1" aria-label="카드 한 장 뽑기">'+[0,1,2,3,4].map(function(i){return'<span style="--i:'+(i-2)+'">'+cardBack()+'</span>'}).join("")+'</button><div class="pkacts"><button class="btn" data-draw="1">'+(DRAW?"섞는 중이에요":"한 장 뽑기")+'</button></div><p class="dnote">'+(S.region==="전체"?"다섯 지역":S.region)+'의 하루 '+l.length+'개 가운데 하나가 나와요</p></section>';
+ if(!DRAW||DRAW==="shuf")return'<section class="shelf pick draw0'+(DRAW?' shuf':'')+'">'+head("오늘의 하루 뽑기","추천 코스 하나를 무작위로 골라 드려요")+'<button class="deck" data-draw="1" aria-label="카드 한 장 뽑기">'+[0,1,2,3,4].map(function(i){return'<span style="--i:'+(i-2)+'">'+cardBack()+'</span>'}).join("")+'</button><div class="pkacts"><button class="btn" data-draw="1">'+(DRAW?"섞는 중이에요":"한 장 뽑기")+'</button></div><p class="dnote">'+(S.region==="전체"?"다섯 지역":S.region)+'의 하루 '+l.length+'개 가운데 하나가 나와요</p></section>';
  var c=l[S.mix%l.length],day=c.days[0],many=c.days.length>1,off=startOff(),tm=courseTimes(day),last=it(day[day.length-1].id),end=Math.round(tm[tm.length-1]+((STAY[last.cat]||60)/60)),prev=null;
  var cards=day.map(function(s,i){var p=it(s.id),h=p.unk?null:hoursOn(p,off),ev=[p.name.replace(/\s*\[[^\]]*\]/g,""),prev?far(prev,p):"",!p.unk&&!h?"이날은 쉬어요":""].filter(Boolean);prev=p;
   return'<button class="scene" style="--i:'+i+'" data-open="'+p.id+'"><span class="sface"><span class="pimg shot">'+editorialThumb(p)+'</span><em>'+{am:"오전",lunch:"점심",pm:"오후",dinner:"저녁"}[s.slot]+'</em><b>'+esc(s.hook)+'</b><small>'+esc(ev.join(", "))+'</small></span>'+(DRAW==="deal"?cardBack():'')+'</button>'}).join("");
@@ -1617,7 +1618,7 @@ function railBanner(){
 /* 광고 자리 시안: 실제 업체가 아닌 가상의 상품 */
 function sampleAd(){return'<button class="adb" data-ad="1" aria-label="광고, 느린보 당일 배낭"><span class="adbt"><em>광고</em><b>당일치기 짐은<br>이 하나면 끝</b><small>느린보 18L 배낭 39,000원</small></span><span class="adbp"><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="adbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e6df"/><stop offset=".68" stop-color="#d9d4ca"/><stop offset=".69" stop-color="#c9c3b7"/><stop offset="1" stop-color="#d6d1c6"/></linearGradient><linearGradient id="adbag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#23241f"/><stop offset=".35" stop-color="#474a3f"/><stop offset=".75" stop-color="#3a3d34"/><stop offset="1" stop-color="#1f201c"/></linearGradient><radialGradient id="adsh"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><rect width="360" height="220" fill="url(#adbg)"/><ellipse cx="194" cy="192" rx="112" ry="15" fill="url(#adsh)"/><path d="M158 52c0-30 48-30 48 0" fill="none" stroke="#20211d" stroke-width="9" stroke-linecap="round"/><path d="M122 92c-18 14-22 62-12 92" fill="none" stroke="#1c1d19" stroke-width="13" stroke-linecap="round"/><path d="M126 100c0-38 24-58 56-58s56 20 56 58l4 80c0 9-6 13-15 13h-90c-9 0-15-4-15-13Z" fill="url(#adbag)"/><path d="M134 78c14-22 82-22 96 0" fill="none" stroke="#12130f" stroke-width="2.5"/><path d="M138 128c0-8 6-12 14-12h60c8 0 14 4 14 12l2 48c0 6-4 9-10 9h-72c-6 0-10-3-10-9Z" fill="#34372e" stroke="#171814" stroke-width="1.5"/><path d="M146 130h72" stroke="#8d8f83" stroke-width="2" stroke-linecap="round"/><path d="M208 130v13" stroke="#b9bbae" stroke-width="4" stroke-linecap="round"/><rect x="168" y="94" width="28" height="11" rx="2" fill="#c9c3b7"/></svg></span></button>'}
 /* 걱정은 분류 이름이 아니라 속마음으로 적고, 답은 자료로 말할 수 있는 것만 적는다 */
-var WORRY=[["meal","1인분도<br>되나?","한 그릇씩 나오는 식당"],["stay","오래 앉아 있을<br>데 있나?","카페와 책방"],["late","해 지면<br>어디 가지?","밤 8시 넘어서도 여는 곳"]];
+var WORRY=[["meal","1인분도<br>되나?",FOUND.meal],["stay","오래 앉아 있을<br>데 있나?",FOUND.stay],["late","해 지면<br>어디 가지?",FOUND.late]];
 /* 첫 화면: 사진과 큰 문구만 옆으로 넘어가고, 약속 문구와 여행지 단추는 제자리에 있다. 읽는 중에 바뀌지 않게 저절로 넘기지 않는다.
    문구는 감상이 아니라 그곳에 가면 무엇이 있는지를 적는다. 다른 여행지에 붙여도 말이 되면 다시 쓴다.
    글자를 올려도 되는 사진(공공누리 1유형)만 쓴다. [파일, 찍은 곳, 휴대폰에서 보일 위치, PC에서 보일 위치, 문구] */
