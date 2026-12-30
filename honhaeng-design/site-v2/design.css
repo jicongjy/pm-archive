@@ -70,7 +70,6 @@ html,body{background:#fff}
 /* ───── 12-28 휴대폰 점검 반영 ───── */
 .home-view .pcard .pimg,.pcard .pimg{position:relative;overflow:hidden}
 .pimg>.ed-card,.pimg>.ed-raw,.home-view .pimg>.ed-card{position:absolute;inset:0;width:100%;height:100%}
-.pimg:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(0,0,0,.74));pointer-events:none}
 .pimg .tt{position:absolute;left:10px;right:10px;bottom:9px;z-index:1;color:#fff;font-weight:700;font-size:15px;line-height:1.3;letter-spacing:-.035em;text-align:left;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .pimg .kind,.pimg .mark{z-index:2}
 .pcard{align-content:start}.pcard small{display:block;margin:8px 0 1px}.pcard .s{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:0}
@@ -154,7 +153,7 @@ html.lock,html.lock body{overflow:hidden}
 
 /* 탐색: 디자인 표지 + 설명 */
 .wpin{margin-bottom:14px}.wpin .pimg{display:block;position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:16px;width:100%}.wpin .mark{position:absolute;right:8px;top:8px;color:#fff;background:none;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-@media(max-width:760px){.wpin .pimg .tt{font-size:13px}.pdcov{aspect-ratio:4/3;overflow:hidden}.pdcov>*{width:100%;height:100%;display:block}}
+@media(max-width:760px){.pdcov{aspect-ratio:4/3;overflow:hidden}.pdcov>*{width:100%;height:100%;display:block}}
 
 /* 일정 짜기: 촘촘하게 */
 @media(max-width:760px){
@@ -236,7 +235,7 @@ html body .app.app .pkstops button{padding:6px 0}
 /* 사진 안에 지역과 이름, 제목을 함께 */
 html body .app.app .pimg .tt.two{display:block;-webkit-line-clamp:unset;overflow:visible}
 .tt.two small{display:block;font-size:11px;font-weight:500;opacity:.88;margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
-.tt.two>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:keep-all}
+.tt.two>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;word-break:keep-all}
 .wgrid{gap:8px!important}html body .app.app .wpin{margin:0 0 8px}html body .app.app .wpin .pimg{border-radius:12px!important}
 
 html body .app.app .pkstops li{border:0!important;margin:0}
@@ -273,9 +272,6 @@ html body .app.app .adb{display:flex;align-items:stretch;width:100%;min-height:1
 .adbp #adbag stop:nth-child(1){stop-color:#8f8a7c}.adbp #adbag stop:nth-child(2){stop-color:#d8d2c2}.adbp #adbag stop:nth-child(3){stop-color:#bdb6a5}.adbp #adbag stop:nth-child(4){stop-color:#7e796d}
 .adbp svg path[fill="#34372e"]{fill:#a9a291}.adbp svg path[stroke="#20211d"],.adbp svg path[stroke="#1c1d19"]{stroke:#8f8a7c}
 /* 사진 딤: 전체를 옅게 누르고 글자 쪽은 더 진하게 */
-html body .app.app .pimg:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(0,0,0,.22) 0,rgba(0,0,0,.28) 45%,rgba(0,0,0,.76) 100%)}
-html body .app.app .pimg .tt{z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.45)}
-html body .app.app .pimg .tt.two small{opacity:1;color:rgba(255,255,255,.92)}
 
 /* 띠배너, 지역 안내 */
 html body .app.app .strip{display:flex;align-items:center;justify-content:space-between;width:100%;margin:0 0 28px;padding:12px 16px;border:0;border-radius:14px;background:var(--soft);text-align:left;font:inherit;color:inherit;cursor:pointer}
@@ -329,7 +325,7 @@ html body .app.app .trip.ph .dots3{position:absolute;top:8px;right:8px;z-index:2
 html body .app.app #mysaved .mygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 html body .app.app #mysaved .pcard{width:auto;min-width:0;margin:0}
 html body .app.app #mysaved .pimg{aspect-ratio:1/1;height:auto;min-height:0;border-radius:10px!important}
-html body .app.app #mysaved .pimg .tt{left:6px;right:6px;bottom:5px;padding:0;font-size:11px;line-height:1.3}
+html body .app.app #mysaved .pimg .tt{padding:22px 8px 8px;font-size:13px;line-height:1.28}html body .app.app #mysaved .pimg>.ed-raw~.tt{padding-top:6px}
 html body .app.app #mysaved .pimg .tt small{display:none}
 html body .app.app #mysaved .pimg .tt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 html body .app.app #mysaved .pimg .hbtn{width:30px;height:30px;top:0;right:0}html body .app.app #mysaved .pimg .hbtn svg{width:16px;height:16px}
@@ -380,7 +376,6 @@ html body .app.app .worry button.on{background:var(--ink);color:#fff}
 html body .app.app .hintro~.shelf{margin-bottom:28px}
 html body .app.app .hintro~.shelf .shead2{margin:0 0 8px;min-height:0;align-items:center}html body .app.app .hintro~.shelf h2{margin:0;line-height:1.3}
 html body .app.app .hintro~.shelf .shead2+p{margin:-6px 0 8px;line-height:1.4}
-.pimg .proof{position:absolute;left:8px;top:8px;z-index:2;font-style:normal;font-size:11px;font-weight:700;color:#111;background:rgba(255,255,255,.92);border-radius:999px;padding:3px 8px;max-width:calc(100% - 52px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body .app.app .liveend,.liveend{display:flex;justify-content:space-between;width:100%;border:0;border-radius:12px;background:var(--soft);min-height:44px;align-items:center;padding:0 14px;margin:0 0 8px;font:inherit;font-size:13px;color:var(--text);cursor:pointer}.liveend i{font-style:normal;color:var(--sub)}
 
 /* 화면 기준 통일 (2026-12-30) */
@@ -419,7 +414,7 @@ html body .app.app .livecard em{display:block}
 html body .app.app .shelf,html body .app.app .hintro~.shelf{margin:0 0 var(--g-sec)}
 html body .app.app .shelf .shead2,html body .app.app .hintro~.shelf .shead2{margin:0 0 var(--g-head);min-height:0;align-items:baseline}
 html body .app.app .shelf h2,html body .app.app .hintro~.shelf h2{margin:0;line-height:1.3}
-html body .app.app .shead2 .linkbtn{min-height:0;padding:0 0 0 12px;line-height:1.3;position:relative}
+html body .app.app .shead2{align-items:center!important}html body .app.app .shead2 .linkbtn{flex:none;min-height:0;margin:-5px 0;padding:7px 13px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:13px;font-weight:700;line-height:1.3;text-decoration:none;position:relative}
 html body .app.app .shead2 .linkbtn:after{content:"";position:absolute;inset:-12px -8px}
 html body .app.app .shelf .shead2+p.small{margin:-6px 0 var(--g-head);line-height:1.4}
 html body .app.app .shelf .rail2{padding-bottom:0}
@@ -464,9 +459,7 @@ html body .app.app .ed-raw{background:#1b1b1a;display:block}
 html body .app.app .ed-raw img{width:100%;height:auto;max-height:100%;object-fit:contain;display:block}
 html body .app.app .ed-raw+*{text-shadow:none}
 html body .app.app .pimg:has(>.ed-raw){background:#1b1b1a!important}
-html body .app.app .pimg:has(>.ed-raw):before,html body .app.app .pimg:has(>.ed-raw):after{content:none}
 html body .app.app .pdcov .ed-raw,html body .app.app .photo.cov .ed-raw{background:none}
-.pimg .proof,html body .app.app .tt .proof{position:static;display:inline-block;margin:0 0 5px;max-width:100%;text-shadow:none;font-size:11px;font-weight:700;font-style:normal;color:#111;background:rgba(255,255,255,.94);border-radius:999px;padding:2px 8px}
 
 /* 실제 지도 */
 .hmap{position:relative;margin:0 0 12px;height:190px;border-radius:14px;overflow:hidden;background:var(--soft);isolation:isolate}
@@ -492,17 +485,23 @@ html body .app.app .rglist small{font-size:14px;color:var(--text);text-align:lef
 html body .app.app .rglist .on b:after{content:"보는 중";margin-left:8px;font-size:11px;font-weight:700;background:var(--soft);border-radius:999px;padding:2px 8px;color:var(--ink)}
 .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 
-/* 장소 카드: 그림은 위, 글은 아래 검은 칸. 사진 위에 글이 겹치지 않아 어떤 사진에서도 읽힌다 */
-html body .app.app .pcard .pimg,html body .app.app .wpin .pimg{aspect-ratio:10/11.4;background:#1b1b1a!important;border-radius:14px!important}
+/* 카드: 제목은 크게, 글자 칸은 글자 높이만큼만. 고치면 안 되는 사진(ed-raw)은 글자와 겹치지 않게 위에 통째로 둔다 */
+html body .app.app .pcard .pimg,html body .app.app .wpin .pimg{display:flex;flex-direction:column;aspect-ratio:1/1;background:#1b1b1a!important;border-radius:14px!important}
 html body .app.app .pcard .pimg>.ed-card,html body .app.app .wpin .pimg>.ed-card{position:absolute;inset:0 0 auto;width:100%;height:auto;aspect-ratio:4/3}
-html body .app.app .pimg>.ed-raw{aspect-ratio:auto!important;max-height:66%;overflow:hidden}
-html body .app.app .pimg>.ed-raw img{max-height:100%;height:auto}
-html body .app.app .pcard .pimg:not(:has(>.ed-raw)):after,html body .app.app .wpin .pimg:not(:has(>.ed-raw)):after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(27,27,26,0) 32%,#1b1b1a 65%)}
-html body .app.app .pimg:before{content:none}
+html body .app.app .pcard .pimg>.ed-raw,html body .app.app .wpin .pimg>.ed-raw{position:relative;inset:auto;flex:1 1 0;min-height:0;height:0;aspect-ratio:auto;overflow:hidden}
+html body .app.app .pimg>.ed-raw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 0}
+html body .app.app .pimg:before,html body .app.app .pimg:after{content:none}
+html body .app.app .pimg .tt{position:relative;left:auto;right:auto;bottom:auto;margin-top:auto;padding:44px 11px 11px;font-size:17px;line-height:1.28;letter-spacing:-.04em;z-index:2;text-shadow:none;background:linear-gradient(180deg,rgba(27,27,26,0),rgba(27,27,26,.86) 40px,#1b1b1a 75%)}
+html body .app.app .pimg>.ed-raw~.tt{margin-top:0;padding-top:8px;background:#1b1b1a}
+html body .app.app .pimg .tt small{font-size:12px;letter-spacing:-.02em;color:rgba(255,255,255,.92);opacity:1}
 html body .app.app .shelf.pick .pcard .pimg{aspect-ratio:2/1;border-radius:0!important}
-html body .app.app .shelf.pick .pcard .pimg>.ed-card{height:100%;aspect-ratio:auto}
-html body .app.app .shelf.pick .pcard .pimg:after{background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.72))!important}
-@media(min-width:761px){html body .app.app .pcard .pimg{aspect-ratio:1/1.08}html body .app.app .shelf.pick .pcard .pimg{aspect-ratio:4/3;border-radius:20px!important}}
+html body .app.app .shelf.pick .pcard .pimg>.ed-card:not(.ed-raw){height:100%;aspect-ratio:auto}
+html body .app.app .shelf.pick .pimg .tt{font-size:22px;line-height:1.25;padding:60px 16px 14px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.78))}
+html body .app.app .shelf.pick .pimg>.ed-raw~.tt{padding-top:10px;background:#1b1b1a}
+@media(min-width:761px){
+ html body .app.app .pcard .pimg{aspect-ratio:5/4}html body .app.app .pimg .tt{font-size:20px;padding:52px 14px 13px}html body .app.app .pimg .tt small{font-size:13px}
+ html body .app.app .shelf.pick .pcard .pimg{border-radius:20px!important}html body .app.app .shelf.pick .pimg .tt{font-size:30px;padding:90px 24px 22px}
+}
 html body .app.app .pdcov:has(.ed-raw){aspect-ratio:auto;height:auto;background:none}
 html body .app.app .pdimg:has(.ed-raw),html body .app.app .photo.cov:has(.ed-raw){background:none;aspect-ratio:auto;height:auto}
 html body .app.app .shade:has(>.bigmap){padding:0;align-items:center;justify-content:center}
@@ -541,8 +540,8 @@ html body .app.app .lb button:after{content:"";position:absolute}
 }
 .stp em{text-align:left!important}
 @media(min-width:761px){
- html body .app.app .pcard .pimg{aspect-ratio:1/.96}html body .app.app .pimg>.ed-raw{max-height:76%}
- html body .app.app .shelf.pick .pcard,html body .app.app .shelf.pick .pcard .pimg{height:100%}html body .app.app .shelf.pick .pcard .pimg{aspect-ratio:auto;min-height:420px}
+ html body .app.app .shelf.pick .pcard,html body .app.app .shelf.pick .pcard .pimg{height:100%}html body .app.app .shelf.pick .pcard .pimg{aspect-ratio:auto;min-height:0}
+ html body .app.app .shelf.pick .pkstops .tx{grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline}html body .app.app .shelf.pick .pkstops .do{grid-column:1/-1;grid-row:2}html body .app.app .shelf.pick .pkstops small{grid-column:2;grid-row:1}
  html body .app.app .vside .ed-card{margin-bottom:0}html body .app.app .vside>:last-child{margin-top:auto}
 }
 html body .app.app .askdate{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:8px 0 14px;padding:14px 16px;border:0;border-radius:14px;background:var(--soft);text-align:left;font:inherit;color:var(--ink);cursor:pointer}
