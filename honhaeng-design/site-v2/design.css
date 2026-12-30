@@ -383,3 +383,7 @@ html body .app.app .rvform .meta.pickf span{border-radius:10px;font-size:13px;pa
 .rvform textarea{width:100%;min-height:0}
 .rvfoot{display:flex;align-items:center;gap:8px;margin-top:10px}.rvfoot label{flex:1;font-size:12px;color:var(--sub)}.rvfoot select{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px 6px}
 html body .app.app .pickf.lv span{font-size:13px;white-space:nowrap;padding:5px 2px}
+
+/* 일정: 줄을 누르면 장소 보기, 고치기는 수정 버튼 */
+html body .app.app .mc .medit{flex:none;align-self:center;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:12px;font-weight:600;color:inherit;padding:0 12px;min-height:32px;cursor:pointer}
+html body .app.app .drgo,.drgo{margin-top:10px;width:100%;min-height:44px}

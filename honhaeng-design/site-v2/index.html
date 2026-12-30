@@ -822,7 +822,7 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
 @media(max-width:900px){.lvgrid{grid-template-areas:"mo" "map" "alt" "day"}.lmap{max-height:200px}}
 .app.phone .lvgrid{grid-template-areas:"mo" "map" "alt" "day"}.app.phone .lmap{max-height:200px}
 </style>
-<link rel="stylesheet" href="design.css?v=74c46df8">
+<link rel="stylesheet" href="design.css?v=30d58666">
 </head>
 <body>
 <div class="page">
@@ -2032,7 +2032,7 @@ canvas=function(){
   var p=e.id&&it(e.id),warn=warnOf(e);
   if(p&&prev){var k=km(prev,p);h+='<li class="mleg">'+(k<=1.5?'걸어서 '+walk(prev,p)+'분':'직선 '+k.toFixed(1)+'km, 차편 확인')+'</li>'}
   if(p)prev=p;
-  h+='<li class="mc'+(warn?" bad":"")+'" data-k="'+e.k+'"><button class="mbody" data-ed="'+e.k+'"><time>'+hm(e.t)+'</time>'+(p?'<span class="ph see" data-open="'+p.id+'" role="button" aria-label="'+esc(e.name)+' 자세히 보기" style="'+bg(p)+'"><em>보기</em></span>':'<span class="ph ic0">'+icon(iconOf(e))+'</span>')+'<span class="tx"><b>'+esc(e.name)+'</b><small'+(warn?' class="w"':'')+'>'+(warn?warn:dur(e.d)+(p?', '+p.cat:e.memo?', '+esc(e.memo):''))+'</small></span></button><span class="mh" data-mh="'+e.k+'" aria-label="순서 바꾸기">'+svgl('<path d="M5 9h14M5 15h14"/>')+'</span></li>'});
+  h+='<li class="mc'+(warn?" bad":"")+'" data-k="'+e.k+'"><button class="mbody" '+(p?'data-open="'+p.id+'"':'data-ed="'+e.k+'"')+'><time>'+hm(e.t)+'</time>'+(p?'<span class="ph" style="'+bg(p)+'"></span>':'<span class="ph ic0">'+icon(iconOf(e))+'</span>')+'<span class="tx"><b>'+esc(e.name)+'</b><small'+(warn?' class="w"':'')+'>'+(warn?warn:dur(e.d)+(p?', '+p.cat:e.memo?', '+esc(e.memo):''))+'</small></span></button><button class="medit" data-ed="'+e.k+'" aria-label="'+esc(e.name)+' 시간, 순서 수정">수정</button><span class="mh" data-mh="'+e.k+'" aria-label="순서 바꾸기">'+svgl('<path d="M5 9h14M5 15h14"/>')+'</span></li>'});
  h+='</ol>';
  if(!l.length)h+='<div class="mempty"><b>'+(S.day+1)+'일차 일정이 아직 없어요</b><p>장소를 넣거나 코스를 골라 보세요.</p><button class="btn line" data-go="courses">코스 보기</button></div>';
  
@@ -2050,11 +2050,12 @@ function addDrawer(){
  var list=tab==="saved"?sv:ITEMS.filter(function(x){return x.type==="place"&&x.region===rg&&x.photo&&!x.unk&&["음식점","카페","산책","유적","전시","책방","시장"].indexOf(x.cat)>=0&&free(x)&&(!tab||x.cat===tab)});
  if(near)list=list.slice().sort(function(a,b){return km(last,a)-km(last,b)});
  var cs=(sv.length?[["saved","담은 곳"]]:[]).concat([["","전체"],["음식점","음식점"],["카페","카페"],["산책","산책"],["유적","유적"],["전시","전시"]]);
- drawer(drHead("장소 넣기")+chips("mcat",cs,tab)+'<ul class="drl">'+list.slice(0,20).map(function(x){return drRow(x,near?far(last,x):"")}).join("")+'</ul>'+(list.length?'':'<p class="small sub">넣을 수 있는 장소가 없어요.</p>'))}
+ drawer(drHead("장소 넣기")+chips("mcat",cs,tab)+'<ul class="drl">'+list.slice(0,20).map(function(x){return drRow(x,near?far(last,x):"")}).join("")+'</ul>'+(list.length?'':'<p class="small sub">넣을 수 있는 장소가 없어요.</p>')+'<button class="btn line wide drgo" data-drgo="'+rg+'">장소 더 담으러 가기</button>')}
+document.addEventListener("click",function(ev){var t=ev.target.closest("[data-drgo]");if(!t)return;var rg=t.dataset.drgo;closeDrawer();setTimeout(function(){S.xr=rg;S.cat="";S.page=1;S.pin=null;S.view="feed";render();scrollTo(0,0);toast("하트를 누르면 담은 곳에 모여요")},60)})
 function edDrawer(k){
  var e=ent(k);if(!e){closeDrawer();return}var p=e.id&&it(e.id),l=sorted(S.day),i=l.indexOf(e),warn=warnOf(e);
  var step=function(label,val,a,b){return'<div class="stp"><em>'+label+'</em><button data-me="'+a+':'+k+'" aria-label="'+label+(a.charAt(0)==="t"?" 10분 당기기":" 30분 줄이기")+'">−</button><b>'+val+'</b><button data-me="'+b+':'+k+'" aria-label="'+label+(a.charAt(0)==="t"?" 10분 미루기":" 30분 늘리기")+'">＋</button></div>'};
- drawer(drHead(esc(e.name))+(p?'<button class="edsee" data-open="'+p.id+'"><span class="ph" style="'+bg(p)+'"></span><span class="tx"><b>장소 자세히 보기</b><small>'+esc(p.region+', '+((p.info&&p.info.menu)||p.cat))+'</small></span><i>›</i></button>':'')+(warn?'<p class="w">'+warn+'</p>':'')+step("시작",hm(e.t),"t-","t+")+step("머무는 시간",dur(e.d),"d-","d+")
+ drawer(drHead(esc(e.name))+(warn?'<p class="w">'+warn+'</p>':'')+step("시작",hm(e.t),"t-","t+")+step("머무는 시간",dur(e.d),"d-","d+")
   +'<div class="drb two"><button class="btn line" data-me="up:'+k+'"'+(i<=0?" disabled":"")+'>위로</button><button class="btn line" data-me="dn:'+k+'"'+(i>=l.length-1?" disabled":"")+'>아래로</button></div>'
   +'<div class="drb two">'+(p?'<a class="btn line" href="'+mapUrl(p)+'" target="_blank" rel="noopener">길찾기</a>':'<button class="btn line" data-me="form:'+k+'">수정</button>')+'</div><div class="drb"><button class="linkbtn" data-me="del:'+k+'">일정에서 빼기</button></div>')}
 document.addEventListener("click",function(ev){
