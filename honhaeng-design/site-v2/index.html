@@ -31,7 +31,7 @@ textarea{font:inherit;color:var(--text)}
 .app{background:var(--bg);border:1px solid var(--line);border-radius:22px;overflow:hidden;min-height:780px;position:relative;margin:0 auto}
 .app.phone{max-width:390px}
 .top{display:flex;align-items:center;gap:18px;padding:14px 26px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.logo{font-weight:800;font-size:19px;letter-spacing:-.03em;color:var(--ink);background:none;border:0;padding:0}
+.logo{background:none;border:0;padding:0}
 .menu{display:flex;gap:4px}
 .menu button{border:0;background:none;padding:7px 14px;border-radius:999px;color:var(--sub);font-weight:600;font-size:14px}
 .menu button.on{background:var(--soft);color:var(--ink)}
@@ -513,7 +513,7 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
 <div class="page">
   <div class="app" id="app">
     <div class="top">
-      <button class="logo" data-go="explore"><img src="assets/02-rough-a-cut.svg" alt="">혼행</button>
+      <button class="logo" data-go="explore" aria-label="혼행 첫 화면"><img src="assets/logo.svg" alt="혼행" width="61" height="25"></button>
       <div class="menu" id="menu"><button data-go="explore">홈</button><button data-go="feed">탐색</button><button data-go="canvas">일정 짜기</button><button data-go="live" id="liveTab" hidden>여행 중</button></div>
       <label class="search"><span aria-hidden="true">검색</span><input id="q" placeholder="장소, 메뉴, 코스 검색" aria-label="검색"></label>
       <span class="sp"></span>
@@ -977,7 +977,7 @@ function tripImage(t,rec){
    txt(hm(e.t),72,y+60,32,"#161616",true);g.fillStyle="#161616";g.beginPath();g.arc(235,y+49,11,0,7);g.fill();
    txt((rec&&e.visit?"✓ ":"")+e.name,278,y+60,38,"#161616",true);txt(x?x.region+" "+x.cat:(e.memo||""),278,y+102,28,"#767676");y+=128});
   y+=114});
- txt("혼행",72,H-60,32,"#161616",true);g.textAlign="right";txt(rec?"잘 다녀왔어요":"도착하면 연락할게요",W-72,H-60,30,"#767676");g.textAlign="left";
+ var lg=$(".logo img");if(lg&&lg.naturalWidth)g.drawImage(lg,72,H-98,122,50);else txt("혼행",72,H-60,32,"#161616",true);g.textAlign="right";txt(rec?"잘 다녀왔어요":"도착하면 연락할게요",W-72,H-60,30,"#767676");g.textAlign="left";
  return c}
 function shareTrip(i,rec){
  var t=S.trips[i],c=tripImage(t,rec),url=c.toDataURL("image/png"),file=t.name.replace(/\s+/g,"_")+"_일정.png";
