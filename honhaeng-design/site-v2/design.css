@@ -477,3 +477,36 @@ html body .app.app .hintro~.shelf .shead2{margin:0 0 8px;min-height:0;align-item
 html body .app.app .hintro~.shelf .shead2+p{margin:-6px 0 8px;line-height:1.4}
 .pimg .proof{position:absolute;left:8px;top:8px;z-index:2;font-style:normal;font-size:11px;font-weight:700;color:#111;background:rgba(255,255,255,.92);border-radius:999px;padding:3px 8px;max-width:calc(100% - 52px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body .app.app .liveend,.liveend{display:flex;justify-content:space-between;width:100%;border:0;border-radius:12px;background:var(--soft);min-height:44px;align-items:center;padding:0 14px;margin:0 0 8px;font:inherit;font-size:13px;color:var(--text);cursor:pointer}.liveend i{font-style:normal;color:var(--sub)}
+
+/* 화면 기준 통일 (2026-12-30) */
+html body .app.app .mdays button.on,html body .app.app .mdays button.on *{color:var(--ink)}
+html body .app.app .meta .chip{border:0;background:var(--soft)}
+html body .app.app .meta .chip.on{background:var(--ink);color:#fff}
+html body .app.app .hometabs .meta .chip{background:none}
+html body .app.app .pickf span{border-color:transparent;background:var(--soft)}
+html body .app.app .pickf input:checked+span{background:var(--ink);color:#fff}
+html body .app.app .rvform .pickf span{background:#fff}
+html body .app.app .rvform .pickf input:checked+span{background:var(--ink)}
+html body .app.app .empty,html body .app.app .mempty{border:0}
+html body .app.app .vtile.none{border-color:transparent;background:var(--soft)}
+html body .app.app .rglist{gap:0}
+html body .app.app .rglist button{border:0;border-bottom:1px solid var(--line);border-radius:0!important}
+html body .app.app .myhead>i{display:none}
+html body .app.app .pdact .vbtn{width:auto;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 16px;border:0;border-radius:999px;background:var(--soft);font-size:14px;font-weight:700;text-decoration:none;color:var(--ink)}
+.pdact .vbtn svg{width:17px;height:17px}
+.pdact .btn{margin-left:auto}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.facts span{font-size:12px;font-weight:700;background:var(--soft);border-radius:999px;padding:5px 11px}
+.steps{margin:0;padding-left:20px}.steps li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pkbox .tt.two small{display:none}
+.cacts{position:sticky;bottom:0;z-index:3;background:#fff;padding:10px 0}.cacts .btn{width:100%}
+.mc .ph{position:relative}.mno{position:absolute;left:-5px;top:-5px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:10px;font-weight:700;line-height:18px;font-style:normal;text-align:center}
+html body .app.app .vtile.same{grid-template-columns:72px minmax(0,1fr);align-items:center;column-gap:10px}
+.vtile.same i{grid-row:1/3}
+html body .app.app .blk ol.steps{display:block;list-style:decimal}
+.pback~h2{padding-top:56px}
+html body .app.app .livecard{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:8px;padding:16px}
+html body .app.app .livecard>.live{grid-column:1/-1;justify-self:start}
+html body .app.app .livecard>div{grid-column:1/-1}
+html body .app.app .livecard .btn{margin:0;text-align:center;justify-content:center}
+html body .app.app .livecard .btn:only-of-type{grid-column:1/-1}
+html body .app.app .livecard em{display:block}
