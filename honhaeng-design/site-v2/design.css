@@ -449,3 +449,8 @@ html body .app.app .mdays button,html body .app.app .mplans button[data-alt],htm
 html body .app.app .mdays button.on,html body .app.app .mplans button[data-alt].on,html body .app.app .plans button[data-alt].on{background:none;color:var(--text)}
 html body .app.app .mdays button b{font-size:17px}html body .app.app .mdays button small{font-size:11px;font-weight:700;color:inherit;vertical-align:super;margin-left:2px}
 html body .app.app .mplans button[data-alt]{font-size:15px}
+
+/* 되돌리기 알림 막대 */
+#snack{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(132px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:4px 6px 4px 16px;background:#161616;color:#fff;border-radius:14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#snack span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#snack button{background:none;border:0;color:#fff;font:inherit;font-weight:700;min-height:44px;padding:0 10px;cursor:pointer}

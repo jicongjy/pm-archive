@@ -822,7 +822,7 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
 @media(max-width:900px){.lvgrid{grid-template-areas:"mo" "map" "alt" "day"}.lmap{max-height:200px}}
 .app.phone .lvgrid{grid-template-areas:"mo" "map" "alt" "day"}.app.phone .lmap{max-height:200px}
 </style>
-<link rel="stylesheet" href="design.css?v=f08a938c">
+<link rel="stylesheet" href="design.css?v=354e55f6">
 </head>
 <body>
 <div class="page">
@@ -1465,7 +1465,12 @@ function put(src,want,sure){
  var e=newEntry(src),at=freeAt(want,e.d,e.k);if(at===null){toast("들어갈 시간이 없어요");render();return}
  S.plan=S.plan.map(function(day){return day.filter(function(x){return x.k!==e.k})});
  e.t=at;S.plan[S.day].push(e);keep(e.id);S.sel=e.k;render()}
-function drop(k){S.plan[S.day]=S.plan[S.day].filter(function(e){return e.k!==k});render()}
+function drop(k){var days=S.plan,d=S.day,e=days[d].filter(function(x){return x.k===k})[0];if(!e)return;days[d]=days[d].filter(function(x){return x!==e});render();undoBar("일정에서 뺐어요",function(){days[d].push(e)})}
+/* 지운 직후에는 확인 창 대신 되돌리기를 띄운다. 다음 것을 지우면 앞의 것은 확정 */
+function undoBar(msg,back){var old=document.getElementById("snack");if(old)old.remove();clearTimeout(undoBar.h);var t=$("#toast");if(t)t.style.display="none";
+ var m=document.createElement("div");m.id="snack";m.setAttribute("role","status");m.innerHTML="<span>"+esc(msg)+'</span><button type="button">되돌리기</button>';
+ m.querySelector("button").addEventListener("click",function(ev){ev.stopPropagation();m.remove();back();render()});
+ m.addEventListener("click",function(ev){ev.stopPropagation()});document.body.appendChild(m);undoBar.h=setTimeout(function(){m.remove()},6000)}
 function warnOf(e){if(!e.id)return"";var p=it(e.id),dated=!!curTrip().date,hh=dated?hoursOn(p,offOf(curTrip(),S.day)):p.h;if(!hh)return dated?"이날은 쉬어요":"";var o=hh[0]*60,c=hh[1]*60;if(p.unk)return"";return e.t<o?hm(o)+"에 열어요":e.t+e.d>c?hm(c)+"에 닫아요":""}
 function dayMap(){
  var pts=sorted(S.day).filter(function(e){return e.id}).map(function(e){return it(e.id)}).filter(function(p,n,a){return a.indexOf(p)===n});
@@ -1771,11 +1776,11 @@ document.addEventListener("click",function(e){
  if(d.trip!==undefined){goTrip(+d.trip);render();return}
  if(d.alt!==undefined){curTrip().cur=+d.alt;S.sel=null;render();return}
  if(d.altcopy){needLogin(function(){newAlt()});return}
- if(d.altdel!==undefined){var ta=curTrip(),ai=+d.altdel;ask(altName(ai)+"을 삭제할까요?","남은 안은 A안부터 다시 이름이 붙어요. 담은 곳은 그대로예요.","삭제",function(){var pop=$(".pop");if(pop)pop.remove();ta.alts.splice(ai,1);ta.cur=0;S.sel=null;render()});return}
+ if(d.altdel!==undefined){var ta=curTrip(),ai=+d.altdel,was=ta.cur,gone=ta.alts.splice(ai,1)[0],nm=altName(ai),pop=$(".pop");if(pop)pop.remove();ta.cur=0;S.sel=null;render();undoBar(nm+"을 삭제했어요",function(){ta.alts.splice(ai,0,gone);ta.cur=was});return}
  if(d.newtrip){tripForm(null);return}
  if(d.rename!==undefined){tripForm(+d.rename);return}
  if(d.tripopen!==undefined){goTrip(+d.tripopen);S.view="canvas";render();window.scrollTo(0,0);return}
- if(d.tripdel!==undefined){var di=+d.tripdel;ask(S.trips[di].name+" 여행을 삭제할까요?","이 여행의 일정이 모두 삭제돼요. 담은 곳은 남아요.","삭제",function(){S.trips.splice(di,1);S.tripView=null;goTrip(0);render()});return}
+ if(d.tripdel!==undefined){var di=+d.tripdel,tr=S.trips.splice(di,1)[0],pp=$(".pop");if(pp)pp.remove();S.tripView=null;goTrip(0);render();undoBar(tr.name+" 여행을 삭제했어요",function(){S.trips.splice(di,0,tr);goTrip(di)});return}
  if(d.swap){swapTo(d.swap);return}
  if(d.login){needLogin(render);return}
  if(d.reset){resetAll();return}
@@ -1784,7 +1789,7 @@ document.addEventListener("click",function(e){
  if(d.cat!==undefined){S.cat=d.cat;S.page=1;render();return}
  if(d.more){S.page++;render();return}
  if(d.plan){var px=it(d.plan);planDialog(px.type==="course"?px.stops:[px.id],px.type==="course",px.type==="course"?px:null);return}
- if(d.save){var id=d.save;if(saved(id)){S.saved.splice(S.saved.indexOf(id),1);render();return}needLogin(function(){S.saved.push(id);toast("담았어요");render()});return}
+ if(d.save){var id=d.save;if(saved(id)){var at=S.saved.indexOf(id);S.saved.splice(at,1);render();undoBar("담은 곳에서 뺐어요",function(){if(!saved(id))S.saved.splice(at,0,id)});return}needLogin(function(){S.saved.push(id);toast("담았어요");render()});return}
  if(d.review){S.from=null;S.rvOpen=true;S.rvForm={};S.sheet=d.review;render();var f=$("#sheet .rvform");if(f)f.closest(".blk").scrollIntoView({block:"start"});return}
  if(d.open){var cur=S.sheet&&it(S.sheet);S.from=cur&&cur.type==="course"&&it(d.open).type==="place"?S.sheet:null;S.rvOpen=false;S.rvForm={};S.sheet=d.open;render();$("#sheet").scrollTop=0;var mm=$("#sheet .mwrap");if(mm)mm.scrollTop=0;return}
  if(d.go){S.tripView=null;S.view=d.go;S.pin=null;S.sheet=null;render();window.scrollTo(0,0);return}
@@ -2011,7 +2016,7 @@ addEventListener("keydown",function(e){if(e.key==="Escape"&&S.sheet&&!overlays()
 document.addEventListener("click",function(e){
  if(e.target.closest("[data-go]")){S.q="";$("#q").value=""}
  var del=e.target.closest("[data-rvdel]");
- if(del){var a=del.dataset.rvdel.split(":");ask("이 후기를 삭제할까요?","삭제하면 되돌릴 수 없어요.","삭제",function(){S.reviews[a[0]].splice(+a[1],1);render()});return}
+ if(del){var a=del.dataset.rvdel.split(":"),list=S.reviews[a[0]],gone=list.splice(+a[1],1)[0];render();undoBar("후기를 삭제했어요",function(){list.splice(+a[1],0,gone)});return}
  if(!isPhone()||!e.target.closest("#sheet [data-sx]")||!depth||S.sheet==="cmp")return;e.stopImmediatePropagation();history.back()},true);
 
 /* 휴대폰 일정 짜기 */
