@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>혼행면허시험, 나는 몇 종일까요?</title>
 <meta name="description" content="열 문제를 풀면 혼행면허증이 나와요.">
@@ -38,7 +39,8 @@ label{display:block;font-size:14px;font-weight:700}input{display:block;width:100
 <body>
 <header><a href="index.html"><img src="assets/logo.svg" alt="혼행" width="61" height="25"></a></header>
 <main id="m"></main>
-<script src="config.js?v=083efd11"></script>
+<script src="config.js?v=14a6fa65"></script>
+<script src="consent.js?v=16e6c4c0"></script>
 <script src="cards.js?v=7cd8002a"></script>
 <script src="quiz.js?v=a99a6ac8"></script>
 <script src="play.js?v=6a98ec20"></script>
@@ -52,7 +54,7 @@ var v=new URLSearchParams(location.search).get("v"),from=v&&/^[0-3]-./.test(v)?{
 function draw(o){var n=++seq;H.licCard(o).then(function(c){var h=m.querySelector(".card");if(n!==seq||!h)return;c.setAttribute("role","img");c.setAttribute("aria-label",GR[o.g][0]+" 혼행면허증, 연습할 것 "+o.cond);h.replaceChildren(c)})}
 function be(t){return t+(/면허$/.test(t)?'예요':'이에요')}
 function intro(){
- m.innerHTML='<h1>'+(from?esc(from.n)+' 님은<br>'+be(GR[from.g][0]):'나는 혼행<br>몇 종일까요?')+'</h1><p class="lead">'+(from?'열 문제를 풀면 내 면허증이 나와요':'열 문제를 풀면 면허증이 나와요')+'</p><div class="card"></div><button class="btn">시험 보기</button>';
+ m.innerHTML='<h1 data-clarity-mask="true">'+(from?esc(from.n)+' 님은<br>'+be(GR[from.g][0]):'나는 혼행<br>몇 종일까요?')+'</h1><p class="lead">'+(from?'열 문제를 풀면 내 면허증이 나와요':'열 문제를 풀면 면허증이 나와요')+'</p><div class="card"></div><button class="btn">시험 보기</button>';
  draw({g:from?from.g:2,cond:QZ[2][3],nick:from?from.n:"나",no:"견본"});m.querySelector(".btn").onclick=function(){i=0;a=[];track("license_start",{invited:from?1:0});ask()}}
 function ask(){var q=QZ[i],busy=false;
  m.innerHTML='<div class="bar"><i style="width:'+(i+1)*10+'%"></i></div><p class="no">'+(i+1)+' / 10</p><div class="qart">'+HH_QART(q[0])+'</div><h2 tabindex="-1">'+q[1]+'</h2>'+q[2].map(function(o,k){return'<button class="ans'+(a[i]===o[1]?' on':'')+'" data-k="'+k+'">'+o[0]+'</button>'}).join("")+'<button class="link">'+(i?'앞 문제로':'그만두기')+'</button>';

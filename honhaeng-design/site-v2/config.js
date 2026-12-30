@@ -5,8 +5,8 @@ window.HH_DB={"url": "https://mgbohpmevohvjyyfegeg.supabase.co", "key": "sb_publ
 window.HH_DECORATE_TYPE3=false;
 // 코스에 "예시 후기"를 보여 준다. 공개 전에 false로 바꾼다.
 window.HH_SAMPLE_REVIEWS=true;
-// 방문 분석 번호. 비워 두면 아무것도 불러오지 않는다. 혼행 전용 번호를 새로 만들어 넣고, 넣기 전에 방문자 안내 문구를 준비한다.
-window.HH_GA4_ID="";
-window.HH_CLARITY_ID="";
+// 방문 분석 번호(혼행 전용). 비워 두면 묻지도, 불러오지도 않는다. 동의를 묻고 불러오는 일은 consent.js가 한다.
+window.HH_GA4_ID="G-LFPG4V57DS";
+window.HH_CLARITY_ID="1017hx1j4zm";
 /* "여행 중"의 "여행 날 화면 미리 보기" 단추. 지인 테스트 동안만 켜고, 정식으로 열 때 false로 바꾼다 */
 window.HH_TRY_LIVE=true;

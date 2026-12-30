@@ -531,7 +531,8 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="play.js?v=6a98ec20"></script>
 <script src="cover.js?v=d27a6b43"></script>
-<script src="config.js?v=083efd11"></script>
+<script src="config.js?v=14a6fa65"></script>
+<script src="consent.js?v=16e6c4c0"></script>
 <script src="data.js?v=b4546ac4"></script>
 <script src="cards.js?v=7cd8002a"></script>
 <script src="scenes.js?v=02891724"></script>
@@ -630,7 +631,7 @@ var LEVEL=["편했어요","괜찮았어요","눈치 보였어요"];
 var TIPS={food:["1인분 주문이 됐어요","혼자 앉을 자리가 있었어요","혼자 온 손님이 많았어요","기다려야 했어요"],etc:["혼자 온 사람이 많았어요","한적했어요","앉아 쉴 곳이 있었어요","해 지면 길이 어두워요"]};
 function whenList(){var m=(BASE.getMonth()+1)+"월 ";return[m+"초",m+"중순",m+"말"].slice(0,BASE.getDate()<11?1:BASE.getDate()<21?2:3).reverse().concat(["지난달","그 전"]).slice(0,3)}
 function NOTEX(x){return x.cat==="음식점"?"예: 벽 쪽 자리가 편해요":x.cat==="카페"||x.cat==="책방"?"예: 창가 자리가 오래 앉기 좋아요":"예: 입구 쪽에 앉을 곳이 있어요"}
-function noteHtml(txt){return'<p class="ntp"><small>다음에 혼자 올 사람에게</small>'+esc(txt)+'</p>'}
+function noteHtml(txt){return'<p class="ntp" data-clarity-mask="true"><small>다음에 혼자 올 사람에게</small>'+esc(txt)+'</p>'}
 function reviewBox(x){
  var mine=S.reviews[x.id]||[],L=mine.concat(samples(x)),f=S.rvForm,h='<div class="rhead2"><h3>후기'+(mine.length?' '+mine.length:'')+'</h3>'+(S.rvOpen?'':'<button class="btn sm" data-rvopen="1">후기 쓰기</button>')+'</div>';
  if(S.rvOpen){
@@ -736,7 +737,7 @@ function applyDays(c,date){
  for(var q=0;q<S.trips.length;q++)if(S.trips[q].course===c.id){goTrip(q);S.sheet=null;S.view="canvas";render();window.scrollTo(0,0);toast("이미 만든 일정을 열었어요");return}
  var days=c.days.map(function(d){var t=courseTimes(d);return d.map(function(s,i){return mk(s.id,Math.round(t[i]*60))})});
  days.forEach(function(d){d.forEach(function(e,i){var n=d[i+1];if(n&&e.t+e.d>n.t)e.d=n.t-e.t;keep(e.id)})});
- S.trips.push({name:c.region+" "+lenText(days.length),course:c.id,date:date||"",cur:0,alts:[{days:days}]});goTrip(S.trips.length-1);S.sheet=null;S.view="canvas";render();window.scrollTo(0,0);toast("새 일정을 만들었어요");track("plan_course",{course_id:c.id,region:c.region})}
+ S.trips.push({name:c.region+" "+lenText(days.length),course:c.id,date:date||"",cur:0,alts:[{days:days}]});goTrip(S.trips.length-1);S.sheet=null;S.view="canvas";render();window.scrollTo(0,0);toast("새 일정을 만들었어요");track("plan_course",{course_id:c.id,region:c.region});track("add_to_trip",{kind:"new_trip",region:c.region})}
 function apply(ids,course,day,mode){
  var keepDay=S.day,old=S.plan[day].slice(),had=placesOn(day),added=[];S.day=day;
  if(course&&mode==="swap")S.plan[day]=S.plan[day].filter(function(e){return!e.id});
@@ -748,7 +749,7 @@ function apply(ids,course,day,mode){
   e.t=at;S.plan[day].push(e);added.push(e);return true});
  if(!ok){S.plan[day]=old;S.day=keepDay;return false}
  if(course&&mode==="swap")had.forEach(function(e){keep(e.id)});
- ids.forEach(keep);S.sel=added[0].k;
+ ids.forEach(keep);S.sel=added[0].k;track("add_to_trip",{kind:course?"course":"place",region:it(ids[0]).region});
  if(course){S.sheet=null;S.view="canvas";render();window.scrollTo(0,0);toast((day+1)+"일차 일정에 넣었어요")}
  else{render();toast((day+1)+"일차 "+kt(added[0].t)+"에 넣었어요")}
  return true}
@@ -973,7 +974,7 @@ function nearOf(x,day,e){
 function etcInfo(e,key){
  if(isStop(e))return"";
  var ride=e.x==="move"&&(e.mode==="기차"||e.mode==="버스"),line=ride?'<small>'+hm(e.t)+' 출발, '+hm(e.t+e.d)+' 도착</small>':'';
- if(e.memo)line+='<small class="memo">'+esc(e.memo)+'</small>';
+ if(e.memo)line+='<small class="memo" data-clarity-mask="true">'+esc(e.memo)+'</small>';
  if(ride||e.x==="stay")line+='<button class="memobtn" data-memo="'+key+'">'+(e.memo?'예약 메모 수정':'＋ 예약 메모 적기')+'</button>';
  return line}
 function sheet(html,done){
@@ -1138,7 +1139,7 @@ function myPage(){
   var ph=n.map(function(e){return it(e.id)}).filter(function(x,k,a){return x.photo&&(x.lic==="1"||window.HH_DECORATE_TYPE3)&&a.indexOf(x)===k}).sort(function(a,b){var f=function(p){return shotRank(p)+(/산책|유적|레저/.test(p.cat)?0:1000)};return f(a)-f(b)}).slice(0,1);
   return'<article class="trip click'+(ph.length?' ph':'')+'">'+(ph.length?'<div class="tstrip" data-tripview="'+i+'" aria-hidden="true">'+ph.map(function(x,k){return'<i style="flex:'+(ph.length-k+1)+';'+bg(x)+'"></i>'}).join("")+'</div>':'')+'<button class="tbody" data-tripview="'+i+'">'+tripBadge(t)+'<b>'+esc(t.name)+'</b><span class="small sub">'+dateText(t.date)+', '+lenText(days.length)+(t.alts.length>1?', '+t.alts.length+'가지 안':'')+'</span><span class="small">'+(names.length?names.map(esc).join(", "):"아직 넣은 곳이 없어요")+'</span></button>'+dots(i)+'</article>'}).join("")+'<button class="trip newt" data-newtrip="1">＋ 새 여행</button></div></section>';
  if(tab==="review")h+='<section class="shelf"><h2 hidden>내 후기</h2>'+(mine.length?mine.map(function(m){return'<div class="rvi"><button class="linkbtn" data-open="'+m.x.id+'"><b>'+esc(m.x.name)+'</b></button><span class="small sub"> '+esc(m.r.day)+' 방문</span>'+(m.r.txt?noteHtml(m.r.txt):'')+'<div class="rtags">'+m.r.ans.map(function(a){return'<span>'+esc(a[1])+'</span>'}).join("")+'</div></div>'}).join(""):'<p class="small sub">다녀온 곳에 후기를 남기면 여기에 모여요.</p>')+'</section>';
- h+='<p class="myfoot"><button class="linkbtn" data-reset="1">저장한 내용 모두 지우기</button></p>';
+ h+='<p class="myfoot"><button class="linkbtn" data-reset="1">저장한 내용 모두 지우기</button>'+(window.HHConsent&&HHConsent.on?' <button class="linkbtn" type="button" onclick="HHConsent.ask()">방문 기록 설정</button>':'')+'</p>';
  return h}
 /* 탐색 */
 var PERSON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
@@ -1148,10 +1149,8 @@ function regionPick(){var r=S.xr||"전체";return'<button class="rgbtn" data-rgo
 function anywhere(fn){return function(){var r=S.region;S.region=S.xr||"전체";try{return fn.apply(this,arguments)}finally{S.region=r}}}
 /* 방문 분석 자리. config.js의 번호가 비어 있으면 아무것도 불러오지도, 보내지도 않는다. 이름, 메모, 후기 글은 보내지 않는다 */
 function track(name,v){if(window.HH_GA4_ID&&window.gtag)gtag("event",name,v||{})}
-(function(){
- var add=function(u){var e=document.createElement("script");e.async=true;e.src=u;document.head.appendChild(e)};
- if(window.HH_GA4_ID){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",window.HH_GA4_ID,{send_page_view:false});add("https://www.googletagmanager.com/gtag/js?id="+window.HH_GA4_ID)}
- if(window.HH_CLARITY_ID){window.clarity=window.clarity||function(){(clarity.q=clarity.q||[]).push(arguments)};add("https://www.clarity.ms/tag/"+window.HH_CLARITY_ID)}})();
+/* 불러오기와 동의는 consent.js가 맡는다. 나중에 허용하면 지금 보던 화면부터 센다 */
+addEventListener("honhaeng-consent",function(){track("page_view",{page_title:S.sheet&&S.sheet!=="cmp"?it(S.sheet).name:S.view})});
 /* 지역을 고를 때 떠올릴 거리. 코스에 실제로 들어 있는 곳만 적는다 */
 var SIGHT={"공주":"공산성, 무령왕릉, 제민천 책방","청도":"청도읍성, 유등연지, 와인터널","삼척":"삼척해변, 죽서루, 해상케이블카","영월":"청령포, 장릉, 고씨굴","하동":"쌍계사, 평사리, 화개 차밭"};
 var PROV={"공주":"충남","청도":"경북","삼척":"강원","영월":"강원","하동":"경남"};
@@ -1830,7 +1829,7 @@ function peek(){if(!isPhone())return;[].forEach.call(document.querySelectorAll("
 render=function(){
  var mw=$("#sheet .mwrap"),was=mw?mw.scrollTop:0,rk=S.view+S.region,keep=rk===render.key?[].map.call(document.querySelectorAll("#view .rail2"),function(r){return r.scrollLeft}):[];
  if(rk!==render.key){HI=0;if(DRAW==="deal")DRAW="done"}oldRender();var hr=document.querySelector(".hrail");if(hr&&HI)hr.scrollLeft=HI*hr.clientWidth;peek();mountMaps();mountScratch();render.key=rk;[].forEach.call(document.querySelectorAll("#view .rail2"),function(r,i){if(keep[i])r.scrollLeft=keep[i]});
- if(render.seen!==S.view+(S.sheet||"")){render.seen=S.view+(S.sheet||"");track("page_view",{page_title:S.sheet&&S.sheet!=="cmp"?it(S.sheet).name:S.view})}
+ if(render.seen!==S.view+(S.sheet||"")){render.seen=S.view+(S.sheet||"");track("page_view",{page_title:S.sheet&&S.sheet!=="cmp"?it(S.sheet).name:S.view});if(S.sheet&&S.sheet!=="cmp")track("view_item",{kind:it(S.sheet).type==="course"?"course":"place",region:it(S.sheet).region})}
  if(S.view!==lastView){if(!popping){if(S.view==="explore")views=[];else views.push(lastView)}lastView=S.view}
  var now=S.sheet&&S.sheet!=="cmp"?S.sheet:null,back=popping;popping=false;
  if(!back){
