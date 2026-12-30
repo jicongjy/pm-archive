@@ -1,4 +1,4 @@
-// 사용자 여정 검사. 다섯 상황(처음 온 사람, 지역을 안 정한 사람, 일정이 있는 사람, 여행 중, 다녀온 사람)을 휴대폰과 PC에서 실제로 눌러 본다.
+// 사용자 여정 검사. 예전에 지적받은 것과 다섯 상황(처음 온 사람, 지역을 안 정한 사람, 일정이 있는 사람, 여행 중, 다녀온 사람)을 휴대폰과 PC에서 실제로 눌러 본다.
 // 실행: node tools/journey.js
 const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path'),ROOT=path.dirname(__dirname);
 const TYPE={html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',webmanifest:'application/json'};
@@ -43,6 +43,20 @@ const J={
   await hit(p,'#menu [data-go="feed"]');await hit(p,'.wpin, .pcard');await hit(p,'#sheet [data-rvopen]');await p.locator('#sheet .rvform button, #sheet [data-rv] , #sheet .xp button').first().click();await w(p);
   await p.fill('#sheet textarea','평일 낮이라 조용했어요');await hit(p,'#sheet [data-rvpost]');must(/조용했어요/.test(await p.innerText('#sheet')),'후기 저장 안 됨');
   await hit(p,'#sheet [data-sx]');await hit(p,'#who');await hit(p,'[data-mytab="review"]');must(/조용했어요/.test(await p.innerText('.app')),'내 후기에 없음')},
+ '예전에 지적받은 것이 다시 생기지 않았는지':async p=>{const E=f=>p.evaluate(f),bad=[],ck=async(n,f)=>{let ok=false;try{ok=await f()}catch(e){n+=' ('+e.message.split('\n')[0]+')'}if(!ok)bad.push(n)};
+  await ck('바깥 회색 여백',()=>E(()=>{const r=document.querySelector('.app').getBoundingClientRect();return r.left===0&&r.width===document.documentElement.clientWidth&&r.top<=0}));
+  if(p.phone)await ck('오른쪽 카드가 걸치지 않음',()=>E(()=>[...document.querySelectorAll('.rail2')].every(r=>[...r.children].some(c=>{const b=c.getBoundingClientRect();return b.left<innerWidth-8&&b.right>innerWidth+8}))));
+  await ck('총 개수가 보임',()=>E(()=>!/전체 \d+|900곳|코스 \d+개 중/.test(document.querySelector('.app').innerText)));
+  await ck('전체 장소와 코스 링크가 보임',()=>E(()=>!/전체 장소와 코스/.test(document.body.innerText)));
+  await ck('메뉴 아이콘 굵기가 달라짐',()=>E(()=>new Set([...document.querySelectorAll('#menu button:not([hidden]) svg')].map(x=>getComputedStyle(x).strokeWidth)).size<=1));
+  await ck('썸네일 하트가 안 눌림',async()=>{await hit(p,'.rail2 .hbtn');return E(()=>window.__S.saved.length===1&&!document.querySelector('#sheetwrap.on'))});
+  await ck('담은 곳을 눌러도 맨 위로 안 감',async()=>{await E(()=>scrollTo(0,1500));await w(p);await E(()=>document.querySelector('#candBtn').click());await w(p);return E(()=>scrollY===0&&window.__S.view==='my')});
+  if(p.phone)await ck('올려 읽다 연 창이 잘림',async()=>{await hit(p,'#menu [data-go="feed"]');await E(()=>scrollTo(0,2200));await w(p);await E(()=>scrollTo(0,1500));await w(p);await E(()=>[...document.querySelectorAll('.wpin')].find(e=>{const r=e.getBoundingClientRect();return r.top>150&&r.bottom<760}).click());await w(p);const r=await E(()=>{const r=document.querySelector('#sheet').getBoundingClientRect(),x=document.querySelector('#sheet [data-sx]').getBoundingClientRect();return r.top>=-1&&r.top<30&&x.top>=0&&r.bottom>=innerHeight-2});await hit(p,'#sheet [data-sx]');return r});
+  await hit(p,'#menu [data-go="explore"]');await newCourse(p);
+  await ck('이동 시간이 없음',()=>E(()=>/걸어서 \d+분|걷기/.test(document.querySelector('.app').innerText)||innerWidth>760));
+  if(p.phone){await ck('시간을 바꿔도 뒤 일정을 안 물어봄',async()=>{await hit(p,'[data-ed]');await p.locator('#drawer .stp button').nth(1).click();await w(p);const ok=/뒤에 있는 \d+곳도 \d+분 미룰까요/.test(await p.innerText('#drawer'));await p.goBack();await w(p);return ok});
+   await ck('끌어서 순서가 안 바뀜',async()=>{const L=()=>E(()=>{const S=window.__S,t=S.trips[S.trip];return[...t.alts[t.cur].days[S.day]].sort((x,y)=>x.t-y.t).map(e=>e.name).join()}),a=await L(),g=await p.locator('[data-mh]').first().boundingBox(),c=await p.context().newCDPSession(p),P=(type,y)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:g.x+g.width/2,y}]});const y=g.y+g.height/2;await P('touchStart',y);for(let i=1;i<=12;i++){await P('touchMove',y+i*9);await p.waitForTimeout(16)}await P('touchEnd');await w(p);return a!==await L()})}
+  must(!bad.length,bad.join(', '))},
 };
 (async()=>{await new Promise(r=>server.listen(0,r));const PORT=server.address().port,PX=process.env.HTTPS_PROXY,b=await chromium.launch(PX?{proxy:{server:PX,bypass:'localhost'}}:{});let bad=0;const jobs=[];
  for(const phone of [true,false])for(const k of Object.keys(J))jobs.push([phone,k]);
