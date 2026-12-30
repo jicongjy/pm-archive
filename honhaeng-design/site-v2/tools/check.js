@@ -50,10 +50,13 @@ for(const c of C){
  console.log(c.id,err.length?'걸림':'통과',c.title,'| 출발 가능 요일:',ok.join('')||'없음');
  err.forEach(e=>console.log('   ✗',e));warn.forEach(e=>console.log('   △',e));
 }
+/* 뽑기 카드: 코스마다 하나씩, 단서의 낱말은 그 코스의 문장에 있어야 한다 */
+{require(root+'/cards.js');const K=window.HH_CARDS;for(const c of C){const k=K[c.id],t=[c.title,c.why,...c.days.flat().flatMap(s=>[s[0],s[2],(byName(s[0])||{}).menu||''])].join(' ').replace(/\s/g,'');if(!k||!window.HH_CARDART[k[0]]){bad++;console.log('뽑기 카드 없음',c.id);continue}
+ const no=k.slice(1).join(' ').split(' ').filter(w=>w.length>1&&!t.includes(w));if(no.length){bad++;console.log('단서 근거 없음',c.id,no.join(', '))}if(k.slice(1).join('').includes(c.region)){bad++;console.log('단서에 지역 이름',c.id)}}console.log('뽑기 카드 '+Object.keys(K).length+'장 확인')}
 /* 색 규칙: 화면은 무채색, 연두(라임)는 '지금 여기'(지금 화면, 고른 것, 지금 할 일)에만, 나머지 색은 그림에만 */
 {const css=['index.html','design.css'].map(f=>require('fs').readFileSync(require('path').join(__dirname,'..',f),'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g,''),pic=[],n={};
  for(const m of css.matchAll(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi)){let h=m[1].toUpperCase();if(h.length===3)h=h.replace(/./g,'$&$&');const v=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));if(Math.max(...v)-Math.min(...v)>24)n[h]=(n[h]||0)+1}
- const odd=Object.keys(n).filter(h=>!pic.includes(h)&&!(h==='BCFD93'&&n[h]===1)),where=['.cback','.lvstep i.now','.lvmo .btn[data-chk]','.hpin.next','.lc.next .lst','.menu button.on','.dr .chip.on','.mdays button.on','.until button.on','.mday .btn.on','.kinds button.on','.lvtry div button.on','button[data-alt].on','.ev1.sel','.pc.sel','.rgs .on span','.rglist button.on'];
+ const odd=Object.keys(n).filter(h=>!pic.includes(h)&&!(h==='BCFD93'&&n[h]===1)),where=['.cback','.pcd.hot','.pcd.mine','.pcd:hover','.lvstep i.now','.lvmo .btn[data-chk]','.hpin.next','.lc.next .lst','.menu button.on','.dr .chip.on','.mdays button.on','.until button.on','.mday .btn.on','.kinds button.on','.lvtry div button.on','button[data-alt].on','.ev1.sel','.pc.sel','.rgs .on span','.rglist button.on'];
  for(const m of css.matchAll(/([^{}]+)\{[^{}]*var\(--now\)/g))for(const one of m[1].split(','))if(!where.some(w=>one.includes(w)))odd.push('연두: '+one.trim());
  if(odd.length){bad++;console.log('색 규칙 걸림:',odd.join(', '))}else console.log('색 규칙 통과')}
 console.log('코스',C.length,'걸림',bad);process.exit(bad?1:0);
