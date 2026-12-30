@@ -336,3 +336,41 @@ html body .app.app .wpin{margin:0}
 @media(min-width:761px){html body .app.app .shelf.pick .pkbox{align-items:start;overflow:clip}html body .app.app .shelf.pick .pcard{position:sticky;top:90px;display:block;height:auto}html body .app.app .shelf.pick .pcard .pimg{min-height:0;height:auto;aspect-ratio:4/3;flex:none}
  html body .app.app .shelf.pick .pkbox{background:#fff;border:0;box-shadow:none;border-radius:0;overflow:visible}html body .app.app .shelf.pick .pcard .pimg{border-radius:20px!important}.shelf.pick .pkbody{border:1px solid var(--line);border-radius:20px}}
 @media(min-width:761px){html body .app.app .shelf.pick .pkbox{gap:24px}}
+
+/* 12-30 간격 줄이기 */
+html body .app.app .hometabs~.shelf,html body .app.app .rgsel~.shelf{margin-bottom:28px}
+html body .app.app .rgsel{margin:0 0 12px}html body .app.app .bnr,html body .app.app .adx{margin-bottom:28px}
+.shelf.pick .pcard .pimg{aspect-ratio:2/1}
+.pkbody{padding:12px}
+.pkfacts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;list-style:none;margin:0 0 8px;padding:0}
+html body .app.app .pkfacts li{background:var(--soft);border-radius:10px;padding:8px 10px;margin:0;border:0;min-width:0}
+.pkfacts b{display:block;font-size:14px}.pkfacts small{display:block;font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .app.app .pkstops{margin:0 0 10px}
+html body .app.app .pkstops button{gap:10px;padding:4px 0;min-height:48px}
+.pkstops .ph{width:40px;height:40px;border-radius:8px}.pkstops i{width:20px;height:20px;font-size:11px}
+.pkstops li.stop:before{left:9px}
+.pkstops .tx{flex:1}.pkstops em{font-style:normal;font-size:11px;color:var(--sub);white-space:nowrap}
+.pkacts{flex-direction:row}.pkacts .btn{flex:1;width:auto;min-height:44px}
+
+/* 섹션 제목, 소제목 간격 */
+html body .app.app .rgsel~.shelf .shead2{margin:0 0 8px;min-height:0;align-items:center}html body .app.app .rgsel~.shelf h2{margin:0;line-height:1.3}
+html body .app.app .rgsel~.shelf .shead2+p{margin:-6px 0 8px;line-height:1.4}.shead2 .linkbtn{min-height:28px}
+/* 광고: 검정 배너 */
+html body .app.app .adb{display:flex;align-items:stretch;width:100%;min-height:116px;margin:0 0 28px;padding:0;border:0;border-radius:16px!important;overflow:hidden;background:#111;color:#fff;text-align:left;font:inherit;cursor:pointer}
+.adbt{flex:1;display:grid;align-content:center;gap:4px;padding:14px 16px;min-width:0}.adbt em{justify-self:start;font-style:normal;font-size:10px;border:1px solid rgba(255,255,255,.45);border-radius:4px;padding:0 5px;color:rgba(255,255,255,.8)}
+.adbt b{font-size:17px;line-height:1.3;letter-spacing:-.02em}.adbt small{font-size:11px;color:rgba(255,255,255,.65)}
+.adbp{flex:0 0 38%;display:block;position:relative}.adbp svg{position:absolute;inset:0;width:100%;height:100%}
+.adbp svg>rect:first-of-type{fill:#111}.adbp svg ellipse{opacity:0}
+@media(min-width:761px){.adbt{padding:24px 32px}.adbt b{font-size:22px}.adbp{flex-basis:320px}}
+/* 검정 배경에서 가방이 보이게 밝게 */
+.adbp #adbag stop:nth-child(1){stop-color:#8f8a7c}.adbp #adbag stop:nth-child(2){stop-color:#d8d2c2}.adbp #adbag stop:nth-child(3){stop-color:#bdb6a5}.adbp #adbag stop:nth-child(4){stop-color:#7e796d}
+.adbp svg path[fill="#34372e"]{fill:#a9a291}.adbp svg path[stroke="#20211d"],.adbp svg path[stroke="#1c1d19"]{stroke:#8f8a7c}
+/* 사진 딤: 전체를 옅게 누르고 글자 쪽은 더 진하게 */
+html body .app.app .pimg:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(0,0,0,.22) 0,rgba(0,0,0,.28) 45%,rgba(0,0,0,.76) 100%)}
+html body .app.app .pimg .tt{z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+html body .app.app .pimg .tt.two small{opacity:1;color:rgba(255,255,255,.92)}
+
+/* 띠배너, 지역 안내 */
+html body .app.app .strip{display:flex;align-items:center;justify-content:space-between;width:100%;margin:0 0 28px;padding:12px 16px;border:0;border-radius:14px;background:var(--soft);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.strip span{display:grid;gap:2px}.strip b{font-size:14px}.strip small{font-size:12px;color:var(--sub)}.strip i{font-style:normal;font-size:20px;color:var(--sub)}
+.rgnote{margin:-4px 0 10px}
