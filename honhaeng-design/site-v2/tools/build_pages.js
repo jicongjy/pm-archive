@@ -21,7 +21,7 @@ function page(file,title,desc,img,body,ld){
 ${img?`<meta property="og:image" content="${esc(img)}">`:''}${BASE?`<link rel="canonical" href="${BASE}p/${file}"><meta property="og:url" content="${BASE}p/${file}">`:''}
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/icon-180.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../page.css">
 ${ld?`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`:''}
-</head><body><header><a href="../index.html"><img src="../assets/logo.svg" alt="혼행" width="61" height="25"></a><a href="index.html">전체 장소와 코스</a></header><main>${body}</main>
+</head><body><header><a href="../index.html"><img src="../assets/logo.svg" alt="혼행" width="62" height="25"></a><a href="index.html">전체 장소와 코스</a></header><main>${body}</main>
 <footer>쉬는 날과 영업시간은 바뀔 수 있어요. 떠나기 전에 한 번 더 확인해 주세요. 장소 정보와 사진: 한국관광공사</footer></body></html>
 `);}
 const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'';

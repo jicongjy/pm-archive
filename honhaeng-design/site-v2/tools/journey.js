@@ -12,7 +12,7 @@ const newCourse=async p=>{await hit(p,'.shelf.pick .pkbox .btn[data-plan], .shel
 const J={
  '처음 온 사람: 첫 화면, 코스 보기, 일정 만들기, 새로 열어도 남음':async p=>{
   must(/혼자 가도 괜찮은지/.test(await p.innerText('.hintro')),'첫 화면 약속 문구 없음');
-  await hit(p,'.shelf.pick .pcard');await see(p,'#sheet .pkstops, #sheet .alone, #sheet .hmap');must(await p.locator('#sheet .do').count()>=3,'코스에 할 일이 없음');
+  await hit(p,'.shelf.pick .pkhead');await see(p,'#sheet .pkstops, #sheet .alone, #sheet .hmap');must(await p.locator('#sheet .do').count()>=3,'코스에 할 일이 없음');
   await p.goBack();await w(p);await newCourse(p);const a=await trips(p);must(a.some(t=>t.n[0]>=3),'일정에 안 들어감 '+JSON.stringify(a));
   await hit(p,'.askdate');await p.fill('.shade.dyn [data-f="date"]',iso(5));await hit(p,'.shade.dyn .btn:not(.line)');a.forEach((x,i)=>{if(i===a.length-1)x.date=iso(5)});must(!await p.locator('.askdate').count(),'날짜를 정해도 안내가 남음');
   await hit(p,'#menu [data-go="explore"]');must(/5일 남았어요/.test(await p.innerText('.app')),'첫 화면에 남은 날이 없음');
@@ -20,7 +20,7 @@ const J={
  '지역을 안 정한 사람: 모든 지역 보기, 걱정으로 고르기, 다른 지역 코스':async p=>{
   await hit(p,'[data-rgopen]');must(await p.locator('[data-rg]').count()===6,'지역이 여섯 줄이 아님');await hit(p,'[data-rg="전체"]');
   must(/모든 지역|다섯 지역/.test(await p.innerText('.hintro')),'모든 지역 표시 없음');
-  const n0=await p.innerText('.shelf.pick .pcard');let changed=false;for(let i=0;i<5&&!changed;i++){await p.locator('.shelf.pick .pkbox .btn.line').first().click();await w(p);changed=(await p.innerText('.shelf.pick .pcard'))!==n0}must(changed,'다른 코스가 안 나옴');
+  const n0=await p.innerText('.shelf.pick .pkhead');let changed=false;for(let i=0;i<5&&!changed;i++){await p.locator('.shelf.pick .pkbox .btn.line').first().click();await w(p);changed=(await p.innerText('.shelf.pick .pkhead'))!==n0}must(changed,'다른 코스가 안 나옴');
   await hit(p,'[data-rgopen]');await hit(p,'[data-rg="삼척"]');must(/삼척/.test(await p.innerText('.shelf.pick')),'삼척 코스가 안 나옴');
   await hit(p,'[data-worry="late"]');await w(p)},
  '일정이 있는 사람: 장소 담기, 검색, 일정에 넣기, 시간 고치기, 빼고 되돌리기':async p=>{
@@ -54,14 +54,16 @@ const J={
   if(p.phone)await ck('올려 읽다 연 창이 잘림',async()=>{await hit(p,'#menu [data-go="feed"]');await E(()=>scrollTo(0,2200));await w(p);await E(()=>scrollTo(0,1500));await w(p);await E(()=>[...document.querySelectorAll('.wpin')].find(e=>{const r=e.getBoundingClientRect();return r.top>150&&r.bottom<760}).click());await w(p);const r=await E(()=>{const r=document.querySelector('#sheet').getBoundingClientRect(),x=document.querySelector('#sheet [data-sx]').getBoundingClientRect();return r.top>=-1&&r.top<30&&x.top>=0&&r.bottom>=innerHeight-2});await hit(p,'#sheet [data-sx]');return r});
   await hit(p,'#menu [data-go="explore"]');await newCourse(p);
   await ck('이동 시간이 없음',()=>E(()=>/걸어서 \d+분|걷기/.test(document.querySelector('.app').innerText)||innerWidth>760));
-  if(p.phone){await ck('시간을 바꿔도 뒤 일정을 안 물어봄',async()=>{await hit(p,'[data-ed]');await p.locator('#drawer .stp button').nth(1).click();await w(p);const ok=/뒤에 있는 \d+곳도 \d+분 미룰까요/.test(await p.innerText('#drawer'));await p.goBack();await w(p);return ok});
+  if(p.phone){await ck('시간을 바꿔도 뒤 일정을 안 물어봄',async()=>{await hit(p,'[data-ed]');await p.locator('#drawer .stp button').nth(1).click();await w(p);const ok=/뒤에 있는 \d+곳도 \d+분 미룰까요/.test(await p.innerText('#drawer'))||/겹쳐서 뒤 일정도 미뤘어요/.test(await p.innerText('#toast'))&&await E(()=>{const S=window.__S,t=S.trips[S.trip],l=[...t.alts[t.cur].days[S.day]].sort((a,b)=>a.t-b.t);return l.every((e,i)=>!i||e.t>=l[i-1].t+l[i-1].d)});await p.goBack();await w(p);return ok});
    await ck('끌어서 순서가 안 바뀜',async()=>{const L=()=>E(()=>{const S=window.__S,t=S.trips[S.trip];return[...t.alts[t.cur].days[S.day]].sort((x,y)=>x.t-y.t).map(e=>e.name).join()}),a=await L(),g=await p.locator('[data-mh]').first().boundingBox(),c=await p.context().newCDPSession(p),P=(type,y)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:g.x+g.width/2,y}]});const y=g.y+g.height/2;await P('touchStart',y);for(let i=1;i<=12;i++){await P('touchMove',y+i*9);await p.waitForTimeout(16)}await P('touchEnd');await w(p);return a!==await L()})}
   await ck('하나뿐인 여행이 안 지워짐',async()=>{await E(()=>{const S=window.__S;S.trips=[S.trips[S.trip]];S.trip=0;S.seenCoach=true;const t=document.querySelector('#tour');if(t)t.remove()});await hit(p,'#menu [data-go="canvas"]');await hit(p,'[data-tmenu]');await hit(p,'[data-tripdel]');const n=()=>E(()=>window.__S.trips.reduce((n,t)=>n+t.alts.reduce((m,a)=>m+a.days.reduce((k,d)=>k+d.length,0),0),0));if(await n())return false;await p.getByText('되돌리기').first().click();await w(p);return await n()>0});
   if(p.phone)await ck('장소 화면이 옆으로 밀림',async()=>{for(const W of [320,360,390]){await p.setViewportSize({width:W,height:800});await hit(p,'.mlist .mbody[data-open]');const ok=await E(()=>{const e=document.querySelector('#sheet .mwrap');return e.scrollWidth<=e.clientWidth&&getComputedStyle(e).overflowX==='hidden'});await hit(p,'#sheet [data-sx]');if(!ok)return false}return true});
+  await ck('카드 아래 회색 막대',()=>E(()=>[...document.querySelectorAll('.rail2')].every(r=>getComputedStyle(r).scrollbarWidth==='none')));
+  await ck('장소 카드 모양이 섞임',async()=>{await hit(p,'#menu [data-go="explore"]');return E(()=>[...document.querySelectorAll('.pcard')].every(c=>c.querySelector('.shot')&&c.querySelector('.ct')))});
   must(!bad.length,bad.join(', '))},
 };
 (async()=>{await new Promise(r=>server.listen(0,r));const PORT=server.address().port,PX=process.env.HTTPS_PROXY,b=await chromium.launch(PX?{proxy:{server:PX,bypass:'localhost'}}:{});let bad=0;const jobs=[];
- for(const phone of [true,false])for(const k of Object.keys(J))jobs.push([phone,k]);
+ for(const phone of [true,false])for(const k of Object.keys(J))if(!process.argv[2]||k.includes(process.argv[2]))jobs.push([phone,k]);
  const run=async()=>{for(let j;j=jobs.shift();){const[phone,k]=j,c=await b.newContext({ignoreHTTPSErrors:!!PX,locale:'ko-KR',timezoneId:'Asia/Seoul',viewport:phone?{width:390,height:844}:{width:1360,height:860},isMobile:phone,hasTouch:phone}),p=await c.newPage(),err=[];p.phone=phone;p.on('pageerror',e=>err.push(e.message));
   try{await p.goto('http://localhost:'+PORT+'/index.html',{timeout:30000});await p.waitForTimeout(700);await J[k](p);must(!err.length,'화면 오류 '+err[0]);console.log('됨  ',phone?'휴대폰':'PC   ',k)}catch(e){bad++;console.log('안 됨',phone?'휴대폰':'PC   ',k,'=>',e.message.split('\n')[0]);if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+'/'+(phone?'phone':'pc')+Object.keys(J).indexOf(k)+'.png'})}
   await c.close()}};

@@ -6,7 +6,7 @@ button,input,select,textarea{font-family:inherit}
 @media(max-width:640px){.page{padding:0}.app{border:0;border-radius:0}.top{gap:10px;padding:14px 16px}.body{padding:24px 16px 60px}.draw{padding:24px 16px;margin-bottom:55px}.draw h1{font-size:24px}.shelf{margin-bottom:50px}.shelf h2{font-size:22px}.xp{gap:14px}}
 /* 홈 시각 시스템: 사진, 타입, 하나의 색면과 콘텐츠 심볼 */
 .home-view .draw,.home-view .pimg,.home-view .ad,.home-view .livecard,.home-view .blk,.home-view .modal,.home-view .search,.home-view .menu button,.home-view .chip,.home-view .btn,.home-view #who.me,.home-view .pimg .kind,.home-view .pimg .mark{}
-.home-view .ed-wrap{position:relative;overflow:hidden;padding:0;background:#a14d29!important;display:block}.home-view .pimg .kind{top:10px;right:10px;left:auto}.home-view .pimg .mark{left:auto;right:10px;top:10px}.home-view .shelf .rail2{scrollbar-width:thin}.home-view .pcard .pimg{transition:transform .18s ease}.home-view .pcard:focus-visible{outline:3px solid #777;outline-offset:3px}
+.home-view .ed-wrap{position:relative;overflow:hidden;padding:0;background:#a14d29!important;display:block}.home-view .pimg .kind{top:10px;right:10px;left:auto}.home-view .pimg .mark{left:auto;right:10px;top:10px}.home-view .pcard .pimg{transition:transform .18s ease}.home-view .pcard:focus-visible{outline:3px solid #777;outline-offset:3px}
 /* 카테고리 결정 전: 임의 심볼 조합을 제거하고 사진 영역을 안정적으로 유지 */
 .home-view .pcard .pimg{position:relative;display:block;flex:none;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:8px!important}
 .ed-card{display:block;width:100%;height:100%}
@@ -114,7 +114,6 @@ html.lock,html.lock body{overflow:hidden}
  .pdmore{padding:26px 8px 0}.pdmore h3{font-size:17px;margin:0 10px 12px}
  /* 일정 짜기 */
  .mp{display:block}
- .mdays{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:#fff;padding:8px 0;overflow-x:auto}.mdays button{flex:1;min-width:76px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:6px 0;display:grid;font:inherit}.mdays b{font-size:14px}.mdays small{font-size:11px;color:var(--sub)}.mdays button.on{background:var(--ink);border-color:var(--ink)}.mdays button.on *{color:#fff}
  .mlist{list-style:none;margin:0;padding:0}
  .mc{display:flex;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:16px;margin:0 0 6px;position:relative;transition:transform .16s}.mc.bad{border:1.5px solid var(--ink)}.mc.drag{z-index:6;box-shadow:0 10px 26px rgba(0,0,0,.2);transition:none}
  .mbody{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;padding:10px 0 10px 12px;font:inherit}.mbody time{width:46px;flex:none;font-size:14px;font-weight:700;display:grid;font-variant-numeric:tabular-nums}.mbody time em{font-size:11px;font-style:normal;font-weight:500;color:var(--sub)}
@@ -161,7 +160,6 @@ html.lock,html.lock body{overflow:hidden}
  .mtop .tpick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .mplans{display:flex;background:var(--soft);border-radius:999px;padding:3px}.mplans button{border:0;background:none;border-radius:999px;font:inherit;font-size:12px;padding:0 11px;min-height:32px;white-space:nowrap}.mplans button.on{background:#fff;font-weight:700}
  .mcmp{border:0;background:none;font:inherit;font-size:13px;font-weight:600;min-height:40px;padding:0 4px;text-decoration:underline}
- .mdays{padding:4px 0;top:0}.mdays button{display:flex;justify-content:center;align-items:center;gap:6px;min-height:36px;padding:0;border-radius:999px}
  .mc{border:0;border-radius:0;margin:0;background:#fff}.mc.bad{border:0}.mc.drag{border-radius:12px}
  .mc .mbody{display:flex;align-items:center;gap:10px;flex:1;min-width:0;border:0;background:none;padding:6px 0;font:inherit;text-align:left;min-height:56px}
  .mc .mbody time{width:42px;flex:none;font-size:13px;font-weight:700;display:block}
@@ -324,7 +322,7 @@ html body .app.app .trip.ph .dots3{position:absolute;top:8px;right:8px;z-index:2
 /* 담은 곳: 휴대폰은 세 칸으로 작게 */
 html body .app.app #mysaved .mygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 html body .app.app #mysaved .pcard{width:auto;min-width:0;margin:0}
-html body .app.app #mysaved .pimg{aspect-ratio:1/1;height:auto;min-height:0;border-radius:10px!important}
+html body .app.app #mysaved .pimg.shot{aspect-ratio:3/2;height:auto;min-height:0;border-radius:10px!important}
 html body .app.app #mysaved .pimg .tt{padding:22px 8px 8px;font-size:13px;line-height:1.28}html body .app.app #mysaved .pimg>.ed-raw~.tt{padding-top:6px}
 html body .app.app #mysaved .pimg .tt small{display:none}
 html body .app.app #mysaved .pimg .tt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -343,12 +341,10 @@ html body .app.app .mytabs{display:flex;gap:18px;align-items:baseline;background
 html body .app.app .mytabs button,html body .app.app .mytabs button.on{background:none;border:0;border-radius:0;box-shadow:none;padding:0;min-height:44px;font-size:19px;font-weight:700;letter-spacing:-.03em;color:#B4B4B0;white-space:nowrap}
 html body .app.app .mytabs button.on{color:var(--text)}
 .mytabs b{font-size:12px;font-weight:700;vertical-align:super;margin-left:1px}
-html body .app.app .mdays,html body .app.app .mplans,html body .app.app .plans{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
-html body .app.app .mdays{display:flex;gap:18px;margin:4px 0 8px}
+html body .app.app .mplans,html body .app.app .plans{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
 html body .app.app .mplans{display:flex;gap:12px;align-items:center}
-html body .app.app .mdays button,html body .app.app .mplans button[data-alt],html body .app.app .plans button[data-alt]{flex:none;width:auto;background:none;border:0;border-radius:0;box-shadow:none;padding:0 2px;min-height:40px;font-weight:700;color:#B4B4B0;white-space:nowrap}
-html body .app.app .mdays button.on,html body .app.app .mplans button[data-alt].on,html body .app.app .plans button[data-alt].on{background:none;color:var(--text)}
-html body .app.app .mdays button b{font-size:17px}html body .app.app .mdays button small{font-size:11px;font-weight:700;color:inherit;vertical-align:super;margin-left:2px}
+html body .app.app .mplans button[data-alt],html body .app.app .plans button[data-alt]{flex:none;width:auto;background:none;border:0;border-radius:0;box-shadow:none;padding:0 2px;min-height:40px;font-weight:700;color:#B4B4B0;white-space:nowrap}
+html body .app.app .mplans button[data-alt].on,html body .app.app .plans button[data-alt].on{background:none;color:var(--text)}
 html body .app.app .mplans button[data-alt]{font-size:15px}
 
 /* 되돌리기 알림 막대 */
@@ -366,20 +362,12 @@ html body .app.app .mplans button[data-alt]{font-size:15px}
 .pkline{margin:0 0 10px;font-size:14px;line-height:1.55}
 
 /* 홈 첫머리: 약속 한 줄과 걱정 고르기 */
-.hintro{margin:8px 0 24px}
-html body .app.app .hintro .hreg{border:0;background:none;padding:0;min-height:36px;font:inherit;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer}.hreg i{font-style:normal}
-html body .app.app .hintro h1{font-size:27px;line-height:1.3;letter-spacing:-.04em;margin:2px 0 14px}
-.hintro p{margin:0 0 8px;font-size:13px;color:var(--sub)}
-.worry{display:flex;gap:8px;flex-wrap:wrap}
-html body .app.app .worry button{border:0;border-radius:999px;background:var(--soft);min-height:40px;padding:0 16px;font:inherit;font-size:14px;font-weight:700;color:var(--text);cursor:pointer}
-html body .app.app .worry button.on{background:var(--ink);color:#fff}
 html body .app.app .hintro~.shelf{margin-bottom:28px}
 html body .app.app .hintro~.shelf .shead2{margin:0 0 8px;min-height:0;align-items:center}html body .app.app .hintro~.shelf h2{margin:0;line-height:1.3}
 html body .app.app .hintro~.shelf .shead2+p{margin:-6px 0 8px;line-height:1.4}
 html body .app.app .liveend,.liveend{display:flex;justify-content:space-between;width:100%;border:0;border-radius:12px;background:var(--soft);min-height:44px;align-items:center;padding:0 14px;margin:0 0 8px;font:inherit;font-size:13px;color:var(--text);cursor:pointer}.liveend i{font-style:normal;color:var(--sub)}
 
 /* 화면 기준 통일 (2026-12-30) */
-html body .app.app .mdays button.on,html body .app.app .mdays button.on *{color:var(--ink)}
 html body .app.app .meta .chip{border:0;background:var(--soft)}
 html body .app.app .meta .chip.on{background:var(--ink);color:#fff}
 html body .app.app .pickf span{border-color:transparent;background:var(--soft)}
@@ -428,13 +416,7 @@ html body .app.app .pdmore{margin-top:32px}html body .app.app .pdmore h3{margin:
 html body .app.app .clist h2{margin:0 0 var(--g-head)}
 
 /* 홈 첫머리 */
-html body .app.app .hintro{margin:4px 0 28px}
-html body .app.app .hintro .hwhat{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--sub)}
-html body .app.app .hintro h1{margin:0 0 8px}
-html body .app.app .hintro .hhow{margin:0 0 16px;font-size:14px;line-height:1.55;color:var(--text)}
-html body .app.app .hintro .hreg{display:flex;align-items:center;gap:10px;width:100%;max-width:420px;min-height:52px;padding:0 16px;border-radius:14px;background:var(--soft);color:var(--ink);text-align:left}
 .hreg small{font-size:13px;font-weight:500;color:var(--sub)}.hreg b{font-size:16px;flex:1}html body .app.app .hreg i{font-size:13px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-html body .app.app .hintro .hq{margin:16px 0 8px;font-size:14px;font-weight:700;color:var(--ink)}
 html body .app.app .strip.mine{margin:0 0 16px}
 
 /* 코스의 장소 줄: 홈과 코스 창이 같이 쓴다 */
@@ -489,7 +471,7 @@ html body .app.app .rglist .on b:after{content:"보는 중";margin-left:8px;font
 html body .app.app .pcard .pimg,html body .app.app .wpin .pimg{display:flex;flex-direction:column;aspect-ratio:1/1;background:#1b1b1a!important;border-radius:14px!important}
 html body .app.app .pcard .pimg>.ed-card,html body .app.app .wpin .pimg>.ed-card{position:absolute;inset:0 0 auto;width:100%;height:auto;aspect-ratio:4/3}
 html body .app.app .pcard .pimg>.ed-raw,html body .app.app .wpin .pimg>.ed-raw{position:relative;inset:auto;flex:1 1 0;min-height:0;height:0;aspect-ratio:auto;overflow:hidden}
-html body .app.app .pimg>.ed-raw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 0}
+html body .app.app .pimg>.ed-raw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%}
 html body .app.app .pimg:before,html body .app.app .pimg:after{content:none}
 html body .app.app .pimg .tt{position:relative;left:auto;right:auto;bottom:auto;margin-top:auto;padding:44px 11px 11px;font-size:17px;line-height:1.28;letter-spacing:-.04em;z-index:2;text-shadow:none;background:linear-gradient(180deg,rgba(27,27,26,0),rgba(27,27,26,.86) 40px,#1b1b1a 75%)}
 html body .app.app .pimg>.ed-raw~.tt{margin-top:0;padding-top:8px;background:#1b1b1a}
@@ -507,7 +489,7 @@ html body .app.app .pdimg:has(.ed-raw),html body .app.app .photo.cov:has(.ed-raw
 html body .app.app .shade:has(>.bigmap){padding:0;align-items:center;justify-content:center}
 .blk>p.small+.hmap{margin-top:10px}
 /* 흐린 글자 진하게 */
-html body .app.app .menu button:not(.on),html body .app.app .mytabs button:not(.on),html body .app.app .mytabs button:not(.on) b,html body .app.app .mdays button:not(.on),html body .app.app .mdays button:not(.on) *{color:#6f6f6d}
+html body .app.app .menu button:not(.on),html body .app.app .mytabs button:not(.on),html body .app.app .mytabs button:not(.on) b{color:#6f6f6d}
 html body .app.app .tline .hr span{color:#6f6f6d}
 
 /* 점검에서 고친 것 (2026-12-30) */
@@ -516,10 +498,6 @@ html body .app.app .pkline{margin:0 0 6px}
 html body .app.app .vside{background:#1b1b1a;color:#fff}
 @media(max-width:760px){html body .app.app>.body{padding-top:14px}}
 @media(min-width:761px){
- html body .app.app .hintro{display:grid;grid-template-columns:minmax(0,1fr) 420px;column-gap:60px;margin:14px 0 36px}
- html body .app.app .hintro>*{grid-column:1}html body .app.app .hintro .hhow{max-width:440px;margin:0}
- html body .app.app .hintro .hreg{grid-column:2;grid-row:1/3;align-self:start}html body .app.app .hintro .hq{grid-column:2;grid-row:3;margin:0 0 8px;align-self:end}html body .app.app .hintro .worry{grid-column:2;grid-row:4}
- html body .app.app .hintro h1{font-size:36px}
  html body .app.app .sheet .ccover{min-height:0;height:260px}html body .app.app .clist{max-width:none}
 }
 html body .app.app #cq{border:0;background:var(--soft);border-radius:999px;min-height:46px;padding:0 18px;margin:0 0 12px;width:100%;max-width:520px;display:block}
@@ -554,3 +532,59 @@ html body .app.app .drdel{display:inline-flex;align-items:center;justify-content
 @media(max-width:760px){html body .app.app .pdact{flex-wrap:wrap}}
 @media(max-width:379px){html body .app.app .pimg .tt{font-size:16px}}
 @media(max-width:349px){html body .app.app .pcard .pimg,html body .app.app .wpin .pimg{aspect-ratio:1/1.12}html body .app.app .pimg .tt{font-size:15px}}
+/* 첫 화면: 화면을 꽉 채운 사진 한 장과 한마디 */
+html body .app.app .hintro{position:relative;overflow:hidden;display:flex;align-items:flex-end;margin:0 0 40px;min-height:540px;border-radius:24px;background:#1b1b1a;color:#fff}
+.hpic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hintro:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.05) 32%,rgba(0,0,0,.18) 52%,rgba(0,0,0,.82));pointer-events:none}
+.htx{position:relative;z-index:1;width:100%;padding:40px 44px}
+html body .app.app .hintro h1{margin:0 0 12px;font-size:60px;font-weight:800;line-height:1.16;letter-spacing:-.05em;color:#fff}
+html body .app.app .hintro .hhow{margin:0 0 20px;font-size:18px;font-weight:500;line-height:1.5;color:#fff}
+html body .app.app .hintro .hreg{display:flex;align-items:center;gap:10px;width:100%;max-width:400px;min-height:54px;padding:0 18px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.hreg small{font-size:13px;color:var(--sub)}.hreg b{font-size:17px}.hreg i{margin-left:auto;font-style:normal;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hby{display:block;margin-top:12px;font-size:11px;color:rgba(255,255,255,.8)}
+/* 혼자라서 망설였다면 */
+html body .app.app .worry h2{margin:0 0 6px}
+html body .app.app .worry button{display:flex;align-items:center;gap:12px;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.worry button:last-child{border-bottom:0!important}
+.worry button span{flex:1;min-width:0}.worry button b{display:block;font-size:18px;letter-spacing:-.03em;line-height:1.35}.worry button small{display:block;margin-top:3px;font-size:14px;color:var(--sub)}.worry button i{font-style:normal;font-size:22px;color:#8a8a87}
+/* 장소 카드: 꾸미지 않은 사진, 글자는 아래 */
+html body .app.app .pimg.shot{display:block;position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;border-radius:14px!important;background:var(--soft)!important}
+html body .app.app .pimg.shot>.ed-card,html body .app.app .pimg.shot>.ed-raw{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;background:none!important}
+html body .app.app .ed-raw img{object-position:50% 50%}html body .app.app .ed-fit img{object-fit:cover!important}
+.ed-none{display:grid;place-items:center}.ed-none svg{width:42%;max-width:90px;opacity:.28}
+.ct{display:grid;gap:2px;padding:9px 2px 0;text-align:left;color:var(--ink)}.ct b{font-size:16px;font-weight:700;line-height:1.32;letter-spacing:-.035em}.ct small{font-size:12.5px;line-height:1.4;color:var(--sub);margin:0!important}
+.solo{display:block;padding:5px 2px 0;font-size:14px;line-height:1.45;color:var(--text);text-align:left}
+html body .app.app .wpin{margin:0 0 22px}html body .app.app .wpin.wide{margin:0 0 26px}.wpin.wide .ct b{font-size:21px;line-height:1.28}.wpin.wide .ct small{font-size:13.5px}
+.wgrid{margin-bottom:4px}
+html body .app.app .pcard,html body .app.app .wpin{color:var(--ink)}
+/* 이런 하루는 어때요 */
+html body .app.app .shelf.pick .pkbox{display:block;border:0;border-radius:0;box-shadow:none;background:none;padding:0;overflow:visible}
+.pkhead{display:block;width:100%;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.pkhead b{display:block;font-size:17px;letter-spacing:-.03em;line-height:1.4}.pkhead small{display:block;margin:2px 0 14px;font-size:14px;color:var(--sub)}
+.scene{display:block;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left}button.scene{cursor:pointer}
+.scene em{display:block;margin:12px 0 3px;font-size:13px;font-style:normal;font-weight:700;color:var(--sub)}.scene b{display:block;font-size:20px;line-height:1.36;letter-spacing:-.04em}.scene small{display:block;margin-top:6px;font-size:13px;line-height:1.45;color:var(--sub)}
+.endcard{display:flex!important;flex-direction:column;justify-content:center;padding:0 22px!important;border-radius:14px;background:var(--soft)!important}
+html body .app.app .shelf.pick .rail2.scenes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.scenes::-webkit-scrollbar{display:none}.scenes>.scene{flex:0 0 340px;scroll-snap-align:start}.scenes>.endcard{flex-basis:220px}
+html body .app.app .shelf.pick .pkacts{display:flex;gap:8px;margin:18px 0 0;padding:0;max-width:480px}.pkacts .btn{flex:1}
+/* 일정 짜기 */
+html body .app.app .mdays{display:flex;gap:4px;margin:0 0 18px;padding:4px;border-radius:14px;background:var(--soft);overflow-x:auto;scrollbar-width:none}
+html body .app.app .mdays button{flex:1 0 76px;display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:0 10px;border:0;border-radius:11px;background:none;color:#6f6f6d;font:inherit;cursor:pointer}.mdays b{font-size:15px;color:inherit}.mdays small{font-size:13px;font-weight:600;color:inherit}
+html body .app.app .mdays button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.soloday{margin:0 0 14px;padding:14px 16px 6px;border-radius:16px;background:var(--soft)}.soloday h3{margin:0 0 4px;font-size:16px;letter-spacing:-.03em}.soloday ul{list-style:none;margin:0;padding:0}.soloday li{padding:7px 0;border-top:1px solid #e2e2de}.soloday li:first-child{border-top:0}.soloday li small{font-size:12.5px;color:var(--sub)}.soloday li p{margin:1px 0 0;font-size:14px;font-weight:600;line-height:1.45;color:var(--ink)}
+.mdusk{display:flex;align-items:center;gap:10px;margin:6px 0 10px;font-size:13px;font-weight:700;color:var(--ink)}.mdusk:before,.mdusk:after{content:"";flex:1;height:1px;background:#bdbdb9}
+.mfree{margin:4px 0 8px 52px;padding:9px 13px;border-radius:12px;border:1px dashed #c9c9c5}.mfree b{display:block;font-size:13.5px}.mfree small{font-size:12.5px;color:var(--sub)}
+.autosave{margin:14px 0 0!important;text-align:center;font-size:12px!important}
+@media(max-width:760px){
+ .rail2,.mdays,.chips,.meta{scrollbar-width:none!important}
+ html body .app.app .hintro{margin:-14px -16px 34px;min-height:min(640px,calc(100svh - 74px));border-radius:0}.htx{padding:150px 20px 22px}
+ html body .app.app .hintro h1{font-size:41px}html body .app.app .hintro .hhow{font-size:16px;margin-bottom:18px}
+ html body .app.app.home-view .top:has(~.body>.hintro:first-child){position:absolute;left:0;right:0;top:0;z-index:4;background:none;border:0;color:#fff}
+ html body .app.app.home-view .top:has(~.body>.hintro:first-child) .logo img{filter:invert(1)}
+ html body .app.app.home-view .top:has(~.body>.hintro:first-child) :is(#candBtn,#who){background:none!important;color:#fff!important}
+ html body .app.app.home-view .top:has(~.body>.hintro:first-child) .search{background:rgba(255,255,255,.94)}
+ html body .app.app.home-view .top:has(~.body>.hintro:first-child) #who.me svg{color:#fff}html body .app.app.home-view .top:has(~.body>.hintro:first-child) #candBtn b{background:#fff!important;color:#161616!important}
+ .hpic{height:74%}html body .app.app .hintro:after{background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 24%,rgba(27,27,26,0) 48%,rgba(27,27,26,.82) 66%,#1b1b1a 74%)}
+ html body .app.app .rail2 .pcard{flex:0 0 calc(134px*var(--r,1.5));min-width:0;width:auto}html body .app.app .rail2 .pcard .shot,html body .app.app .wpin .shot{aspect-ratio:var(--r,1.5)}
+ .scenes>.scene{flex:0 0 78%}.scenes>.endcard{flex-basis:52%}
+}
+@media(min-width:761px){.ct b{font-size:17px}.ct small{font-size:13.5px}html body .app.app .soloday ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px}html body .app.app .soloday li{border-top:0}.worry{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px}html body .app.app .worry h2{grid-column:1/-1}html body .app.app .worry button{border-bottom:0;padding:14px 0}}
+html body .app.app #mysaved .ct b{font-size:13.5px}html body .app.app #mysaved .ct small{font-size:11.5px}
+@media(min-width:761px){html body .app.app .hintro:after{background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.12) 50%,rgba(0,0,0,0)),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.4))}.hpic{object-position:50% 78%!important}}
+@media(max-width:760px){html body .app.app .hintro:not(:first-child){margin:20px 0 34px;border-radius:20px;min-height:520px}.hintro:not(:first-child) .htx{padding-top:200px}}
