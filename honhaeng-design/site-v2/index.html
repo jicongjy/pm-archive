@@ -507,7 +507,7 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
 .app.phone .lvgrid{grid-template-areas:"mo" "map" "alt" "day"}
 </style>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="design.css?v=c0fcfe0b">
+<link rel="stylesheet" href="design.css?v=507d6045">
 </head>
 <body>
 <div class="page">
@@ -532,7 +532,7 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
 <script src="cover.js?v=d27a6b43"></script>
 <script src="config.js?v=88e1a1a7"></script>
 <script src="data.js?v=b4546ac4"></script>
-<script src="scenes.js?v=2ee6168a"></script>
+<script src="scenes.js?v=a3c79ec4"></script>
 <script src="photos.js?v=e7468ef2"></script>
 <script src="titles.js?v=a3c7bdd2"></script>
 <script src="courses.js?v=81df9908"></script>
@@ -1025,7 +1025,7 @@ function shareTrip(i,rec){
    c.toBlob(function(b){var f=new File([b],file,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:t.name}).catch(function(){});else no()})}});
  $("#app").appendChild(m)}
 function coursesPage(){
- return'<div class="clist"><h2>코스</h2><input type="search" id="cq" placeholder="장소나 메뉴로 코스 찾기" aria-label="코스 찾기">'+regionChips()+'<div class="xp">'+regionCourses().map(function(x){return pcard(x,"data-open")}).join("")+'</div></div>'}
+ return'<div class="clist"><h2>코스</h2><input type="search" id="cq" placeholder="장소나 메뉴로 코스 찾기" aria-label="코스 찾기">'+regionPick()+'<div class="xp">'+regionCourses().map(function(x){return pcard(x,"data-open")}).join("")+'</div></div>'}
 function tripBadge(t){
  if(dayOf(t)>=0)return'<span class="live">여행 중, '+(dayOf(t)+1)+'일차</span>';
  var a=String(t.date||"").split("-");if(a.length<3)return'<span class="dday">날짜 미정</span>';
@@ -1049,7 +1049,7 @@ function myPage(){
 /* 탐색 */
 var PERSON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
 function chips(attr,list,cur){return'<div class="meta regions">'+list.map(function(v){return'<button class="chip'+(v[0]===cur?" on":"")+'" data-'+attr+'="'+v[0]+'">'+v[1]+'</button>'}).join("")+'</div>'}
-function regionChips(){return chips("region",[["전체","모든 지역"]].concat(REGIONS.map(function(r){return[r,r]})),S.xr||"전체")}
+function regionPick(){var r=S.xr||"전체";return'<button class="rgbtn" data-rgopen="1" aria-label="지역 바꾸기"><b>'+(r==="전체"?"모든 지역":r)+'</b>'+svgl('<path d="m6 9 6 6 6-6"/>')+'</button>'}
 /* 탐색과 코스 목록은 홈에서 고른 지역에 묶지 않는다. 처음에는 모든 지역 */
 function anywhere(fn){return function(){var r=S.region;S.region=S.xr||"전체";try{return fn.apply(this,arguments)}finally{S.region=r}}}
 /* 방문 분석 자리. config.js의 번호가 비어 있으면 아무것도 불러오지도, 보내지도 않는다. 이름, 메모, 후기 글은 보내지 않는다 */
@@ -1063,22 +1063,26 @@ var SIGHT={"공주":"공산성, 무령왕릉, 제민천 책방","청도":"청도
 var PROV={"공주":"충남","청도":"경북","삼척":"강원","영월":"강원","하동":"경남"};
 document.addEventListener("click",function(ev){
  if(!ev.target.closest("[data-rgopen]"))return;
- var m=document.createElement("div");m.className="shade dyn on";
- m.innerHTML='<div class="modal rgm" role="dialog"><h3>어디로 갈까요?</h3><p class="small sub rgnote">지금은 다섯 지역을 안내해요. 차가 없다면 걸어서 되는 코스가 많은 곳부터 보세요.</p><div class="rglist"><button data-rg="전체"'+(S.region==="전체"?' class="on"':'')+'><b>아직 못 정했어요</b><small>다섯 지역을 함께 볼게요</small></button>'+REGIONS.map(function(r){var c=ITEMS.filter(function(x){return x.type==="course"&&x.region===r}),n=c.filter(function(x){return!x.ride}).length;return'<button data-rg="'+r+'"'+(r===S.region?' class="on"':'')+'><b>'+r+'<span>'+PROV[r]+'</span></b><small>'+SIGHT[r]+'</small><em>코스 '+c.length+'개'+(n?', 걸어서 되는 코스 '+n+'개':', 모두 버스나 차가 필요해요')+'</em></button>'}).join("")+'</div><div class="acts"><button class="btn line" data-no="1">닫기</button></div></div>';
- m.addEventListener("click",function(e){e.stopPropagation();var b=e.target.closest("[data-rg]");if(!b&&e.target!==m&&!e.target.closest("[data-no]"))return;m.remove();if(b){S.region=b.dataset.rg;S.cat="";S.page=1;S.mix=0;render();scrollTo(0,0)}});
+ var here=S.view==="feed"||S.view==="courses",cur=here?S.xr||"전체":S.region,m=document.createElement("div");m.className="shade dyn on";
+ m.innerHTML='<div class="modal rgm" role="dialog"><h3>어디로 갈까요?</h3><p class="small sub rgnote">지금은 다섯 지역을 안내해요. 차가 없다면 걸어서 되는 코스가 많은 곳부터 보세요.</p><div class="rglist"><button data-rg="전체"'+(cur==="전체"?' class="on"':'')+'><b>아직 못 정했어요</b><small>다섯 지역을 함께 볼게요</small></button>'+REGIONS.map(function(r){var c=ITEMS.filter(function(x){return x.type==="course"&&x.region===r}),n=c.filter(function(x){return!x.ride}).length;return'<button data-rg="'+r+'"'+(r===cur?' class="on"':'')+'><b>'+r+'<span>'+PROV[r]+'</span></b><small>'+SIGHT[r]+'</small><em>코스 '+c.length+'개'+(n?', 걸어서 되는 코스 '+n+'개':', 모두 버스나 차가 필요해요')+'</em></button>'}).join("")+'</div><div class="acts"><button class="btn line" data-no="1">닫기</button></div></div>';
+ m.addEventListener("click",function(e){e.stopPropagation();var b=e.target.closest("[data-rg]");if(!b&&e.target!==m&&!e.target.closest("[data-no]"))return;m.remove();if(b){if(here)S.xr=b.dataset.rg;else S.region=b.dataset.rg;S.cat="";S.page=1;S.mix=0;render();scrollTo(0,0)}});
  $("#app").appendChild(m)});
 function inRegion(f){var l=ITEMS.filter(function(x){return x.type==="place"&&(S.region==="전체"||x.region===S.region)&&(!f||f(x))}).sort(function(a,b){return shotRank(a)-shotRank(b)||(placeTitle(a)?0:1)-(placeTitle(b)?0:1)||(a.lic==="1"?0:1)-(b.lic==="1"?0:1)});return S.region==="전체"?mix(l):l}
-var CATS=["음식점","카페","간식","산책","유적","책방","전시","시장","소품","축제","레저"];
+/* 종류는 서로 겹치지 않게 여섯으로 나눈다(903곳이 모두 어느 하나에만 들어간다). 1인분, 밤에 여는 곳 같은 조건은 종류가 아니라서 여기 섞지 않고, 고르면 제목으로 보여 준다 */
+var KINDS=[["밥",["음식점","간식"]],["카페",["카페","책방"]],["걷기",["산책"]],["볼거리",["유적","전시"]],["체험",["레저","축제"]],["쇼핑",["시장","소품"]]];
+var FOUND={meal:"한 그릇씩 나오는 식당",stay:"카페와 책방",walk:"걷기 좋은 곳",late:"밤 8시 넘어서도 여는 곳",market:"시장과 소품 가게",indoor:"비 와도 괜찮은 실내"};
+function kindOf(c){return KINDS.filter(function(k){return k[0]===c||k[1].indexOf(c)>=0})[0]}
+function kindTabs(){var cur=kindOf(S.cat);return'<div class="kinds" role="group" aria-label="종류">'+[["전체"]].concat(KINDS.filter(function(k){return inRegion(function(x){return k[1].indexOf(x.cat)>=0}).length})).map(function(k,i){var on=i?cur===k:!S.cat;return'<button data-cat="'+(i?k[0]:'')+'"'+(on?' class="on" aria-pressed="true"':'')+'>'+k[0]+'</button>'}).join("")+'</div>'}
 
 /* 탐색의 순서는 분류가 아니라 혼자 보내는 하루의 시간이다. 시간마다 드는 걱정을 먼저 풀어 준다 */
 var DAYFLOW=[["walk","오전","말없이 걷기","일행 걸음에 맞출 일 없이, 멈추고 싶은 데서 멈춰요","걷기 좋은 곳"],["meal","점심","한 그릇이면 되는 곳","나눠 먹는 메뉴를 고르느라 고민하지 않아도 돼요","한 그릇 밥집"],["stay","오후","오래 앉아 있기","몇 시까지 여는지 적어 두었으니 시계는 덜 봐도 돼요","쉬어 갈 곳"],["late","해 진 뒤","아직 불 켜진 곳","일찍 숙소로 들어가지 않아도 되는 저녁","저녁에 여는 곳"]];
 function mosaic(){
- var th=S.cat.indexOf("t:")===0?themeOf(S.cat.slice(2)):null,ph=isPhone(),all=inRegion(function(x){return(th?th.f(x):!S.cat||x.cat===S.cat)&&matchQ(x)}),l=all.slice(0,24*S.page);
- var kinds=[["","전체"]].concat(THEMES.filter(function(t){return t.k!=="walk"&&t.k!=="market"&&inRegion(t.f).length}).map(function(t){return["t:"+t.k,t.chip]}),CATS.filter(function(c){return inRegion(function(x){return x.cat===c}).length}).map(function(c){return[c,c]}));
+ var th=S.cat.indexOf("t:")===0?themeOf(S.cat.slice(2)):null,ph=isPhone(),kd=th?null:kindOf(S.cat),all=inRegion(function(x){return(th?th.f(x):!kd||kd[1].indexOf(x.cat)>=0)&&matchQ(x)}),l=all.slice(0,24*S.page);
+ var kinds=kindTabs(),found=S.cat&&th?'<div class="found"><h2>'+FOUND[th.k]+'</h2><span>'+all.length+'곳</span><button class="linkbtn" data-cat="">모두 보기</button></div>':"";
  if(ph&&!S.cat&&!S.q&&S.page===1){var used={},day=DAYFLOW.map(function(f){var t=themeOf(f[0]),v=all.filter(function(x){return x.photo&&t.f(x)&&!used[x.id]}).slice(0,5);if(v.length<3)return"";v.forEach(function(x){used[x.id]=1});
    return'<section class="flow"><small>'+f[1]+'</small><h2>'+f[2]+'</h2><p>'+f[3]+'</p>'+pins(v)+'<button class="linkbtn" data-theme="'+t.k+'">'+f[4]+' 더 보기</button></section>'}).join(""),rest=all.filter(function(x){return!used[x.id]});
-  return regionChips()+chips("cat",kinds,S.cat)+day+'<section class="flow"><h2>더 둘러보기</h2>'+pins(rest.slice(0,24))+'</section>'+(rest.length>24?'<button class="btn morebtn" data-more="1">장소 더 보기</button>':'')}
- var h=regionChips()+chips("cat",kinds,S.cat)+(th&&th.note?'<p class="small sub">'+th.note+'</p>':"")+''
+  return regionPick()+kinds+day+'<section class="flow"><h2>더 둘러보기</h2>'+pins(rest.slice(0,24))+'</section>'+(rest.length>24?'<button class="btn morebtn" data-more="1">장소 더 보기</button>':'')}
+ var h=regionPick()+kinds+found
   +(ph?pins(l):'<div class="xp">'+l.map(function(x){return placeCard(x,"pcard","data-open")}).join("")+'</div>')+(all.length>l.length?'<button class="btn morebtn" data-more="1">장소 더 보기</button>':'');
  return h}
 /* 일정 짜기: 담은 곳, 일정, 정보 */
@@ -1569,7 +1573,7 @@ var THEMES=[
  {k:"meal",chip:"혼자 밥",title:"한 그릇이면 충분한 점심",f:function(x){return x.cat==="음식점"&&ONEBOWL.test(x.info.menu||"")}},
  {k:"stay",chip:"오래 앉기",title:"오래 앉아 있고 싶을 때",f:function(x){return x.cat==="카페"||x.cat==="책방"}},
  {k:"walk",chip:"걷기",title:"말없이 걷고 싶은 날",f:function(x){return x.cat==="산책"}},
- {k:"late",chip:"해 진 뒤",title:"어두워져도 불 켜진 곳",note:"밤 8시 이후에도 문 열어요",f:function(x){return closeAt(x)>=20}},
+ {k:"late",chip:"해 진 뒤",title:"어두워져도 불 켜진 곳",note:"밤 8시 넘어서도 문 열어요",f:function(x){return closeAt(x)>20&&/음식점|카페|책방|간식|시장|소품|전시/.test(x.cat)}},
  {k:"market",chip:"시장, 소품",title:"구경하며 시간 보내기",f:function(x){return x.cat==="시장"||x.cat==="소품"}},
  {k:"indoor",chip:"실내",title:"비가 오는 날에는",f:function(x){return x.cat==="전시"||x.cat==="책방"}}];
 function themeOf(k){return THEMES.filter(function(t){return t.k===k})[0]}
@@ -1613,26 +1617,26 @@ function railBanner(){
 /* 광고 자리 시안: 실제 업체가 아닌 가상의 상품 */
 function sampleAd(){return'<button class="adb" data-ad="1" aria-label="광고, 느린보 당일 배낭"><span class="adbt"><em>광고</em><b>당일치기 짐은<br>이 하나면 끝</b><small>느린보 18L 배낭 39,000원</small></span><span class="adbp"><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="adbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e6df"/><stop offset=".68" stop-color="#d9d4ca"/><stop offset=".69" stop-color="#c9c3b7"/><stop offset="1" stop-color="#d6d1c6"/></linearGradient><linearGradient id="adbag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#23241f"/><stop offset=".35" stop-color="#474a3f"/><stop offset=".75" stop-color="#3a3d34"/><stop offset="1" stop-color="#1f201c"/></linearGradient><radialGradient id="adsh"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><rect width="360" height="220" fill="url(#adbg)"/><ellipse cx="194" cy="192" rx="112" ry="15" fill="url(#adsh)"/><path d="M158 52c0-30 48-30 48 0" fill="none" stroke="#20211d" stroke-width="9" stroke-linecap="round"/><path d="M122 92c-18 14-22 62-12 92" fill="none" stroke="#1c1d19" stroke-width="13" stroke-linecap="round"/><path d="M126 100c0-38 24-58 56-58s56 20 56 58l4 80c0 9-6 13-15 13h-90c-9 0-15-4-15-13Z" fill="url(#adbag)"/><path d="M134 78c14-22 82-22 96 0" fill="none" stroke="#12130f" stroke-width="2.5"/><path d="M138 128c0-8 6-12 14-12h60c8 0 14 4 14 12l2 48c0 6-4 9-10 9h-72c-6 0-10-3-10-9Z" fill="#34372e" stroke="#171814" stroke-width="1.5"/><path d="M146 130h72" stroke="#8d8f83" stroke-width="2" stroke-linecap="round"/><path d="M208 130v13" stroke="#b9bbae" stroke-width="4" stroke-linecap="round"/><rect x="168" y="94" width="28" height="11" rx="2" fill="#c9c3b7"/></svg></span></button>'}
 /* 걱정은 분류 이름이 아니라 속마음으로 적고, 답은 자료로 말할 수 있는 것만 적는다 */
-var WORRY=[["meal","근데, 1인분도 되나?","한 그릇씩 나오는 곳","국밥, 국수처럼 나눌 일 없는 메뉴"],["stay","다들 쳐다보나?","오래 앉아 쉬는 곳","천천히 머물 카페와 책방"],["late","어두워지면 어디 가지?","해 져도 불 켜진 곳","밤 8시 이후에도 문 열어요"]];
-/* 첫 화면: 사진과 큰 문구만 옆으로 넘어가고, 약속 문구와 여행지 단추는 제자리에 있다. 저절로 넘기지 않는다("재촉하지 않는 하루").
+var WORRY=[["meal","1인분도<br>되나?","한 그릇씩 나오는 식당"],["stay","오래 앉아 있을<br>데 있나?","카페와 책방"],["late","해 지면<br>어디 가지?","밤 8시 넘어서도 여는 곳"]];
+/* 첫 화면: 사진과 큰 문구만 옆으로 넘어가고, 약속 문구와 여행지 단추는 제자리에 있다. 읽는 중에 바뀌지 않게 저절로 넘기지 않는다.
+   문구는 감상이 아니라 그곳에 가면 무엇이 있는지를 적는다. 다른 여행지에 붙여도 말이 되면 다시 쓴다.
    글자를 올려도 되는 사진(공공누리 1유형)만 쓴다. [파일, 찍은 곳, 휴대폰에서 보일 위치, PC에서 보일 위치, 문구] */
-var HS={hadong:["하동송림공원","41% 50%","50% 78%","아무도<br>재촉하지 않는 하루"],hadong2:["하동 편백자연휴양림","30% 50%","50% 55%","숨 한 번<br>크게 쉬는 숲길"],hadong3:["하동목도공원","72% 50%","50% 60%","강물 속도에 맞춰<br>걷는 오후"],
- gongju:["공주 불장골 저수지","38% 50%","50% 45%","한마디도 안 해도<br>좋은 아침"],gongju2:["공주 유구색동수국정원","50% 50%","50% 70%","꽃 앞에서는<br>자꾸 멈춰도 돼요"],gongju3:["공주 동월계곡","50% 50%","50% 50%","물소리만 듣고 와도<br>충분한 날"],
- cheongdo:["청도 유등연지","50% 50%","50% 72%","마음에 들면<br>더 있어도 돼요"],cheongdo2:["청도 자계서원","78% 50%","50% 45%","은행나무 아래<br>말없이 한참"],cheongdo3:["청도읍성","72% 50%","50% 70%","성벽을 따라<br>내 걸음으로"],
- samcheok:["삼척 용화해변","72% 50%","50% 60%","파도 소리만<br>따라 걷는 바다"],samcheok2:["삼척 덕봉산","62% 50%","50% 60%","쉬고 싶은 데서<br>쉬어 가는 길"],samcheok3:["삼척장미공원","50% 50%","50% 45%","좋아하는 만큼<br>천천히 보는 꽃"],
- yeongwol:["영월 서강","20% 50%","50% 45%","한참을 바라봐도<br>괜찮은 곳"],yeongwol2:["영월 한반도지형","48% 50%","50% 55%","오늘 볼 것은<br>이 풍경 하나"],yeongwol3:["영월 섶다리 마을","45% 50%","50% 50%","한 걸음씩<br>건너가는 다리"]};
+var HS={hadong:["하동 송림공원","41% 50%","50% 78%","섬진강 옆<br>소나무 숲"],hadong2:["하동 편백자연휴양림","30% 50%","50% 55%","편백나무 숲길이<br>있는 휴양림"],hadong3:["하동 목도공원","72% 50%","50% 60%","섬진강을 따라<br>걷는 산책로"],
+ gongju:["공주 불장골 저수지","38% 50%","50% 45%","단풍이 비치는<br>저수지"],gongju2:["공주 유구색동수국정원","50% 50%","50% 70%","수국 사이로<br>걷는 정원"],gongju3:["공주 동월계곡","50% 50%","50% 50%","숲 그늘이 있는<br>작은 계곡"],
+ cheongdo:["청도 유등연지","50% 50%","50% 72%","연잎으로 덮인<br>큰 연못"],cheongdo2:["청도 자계서원, 미리 연락하고 가세요","78% 50%","50% 45%","큰 은행나무가<br>있는 서원"],cheongdo3:["청도읍성","72% 50%","50% 70%","성벽을 따라<br>걷는 옛 읍성"],
+ samcheok:["삼척 용화해변","72% 50%","50% 60%","모래밭이 긴<br>동해 바다"],samcheok2:["삼척 덕봉산","62% 50%","50% 60%","바다가 보이는<br>계단 길"],samcheok3:["삼척 장미공원","50% 50%","50% 45%","장미 터널이<br>있는 공원"],
+ yeongwol:["영월 서강","20% 50%","50% 45%","절벽 아래로<br>휘어 도는 강"],yeongwol2:["영월 한반도지형","48% 50%","50% 55%","한반도를 닮은<br>강가 지형"],yeongwol3:["영월 섶다리 마을","45% 50%","50% 50%","나무와 흙으로<br>놓은 다리"]};
 var HERO={"전체":["hadong","gongju","samcheok","yeongwol","cheongdo"],"하동":["hadong","hadong2","hadong3"],"공주":["gongju","gongju2","gongju3"],"청도":["cheongdo","cheongdo2","cheongdo3"],"삼척":["samcheok","samcheok2","samcheok3"],"영월":["yeongwol","yeongwol2","yeongwol3"]},HI=0;
 function heroes(){return HERO[S.region]||HERO["전체"]}
 function homeIntro(){var l=heroes();if(HI>=l.length)HI=0;
- return'<div class="hintro"><div class="hrail" tabindex="0" role="group" aria-label="풍경 '+l.length+'장, 옆으로 넘겨 보기">'+l.map(function(f,i){var v=HS[f];return'<div class="hsl"><img class="hpic" '+(i<=HI+1?'src':'data-src')+'="assets/hero/'+f+'.jpg" alt="'+v[0]+'" style="--p:'+v[1]+';--q:'+v[2]+'"><'+(i?'h2':'h1')+' class="hh">'+v[3]+'</'+(i?'h2':'h1')+'></div>'}).join("")+'</div>'
-  +'<div class="htx"><p class="hhow">혼자 가도 괜찮은지, 가기 전에 알려 드려요</p><button class="hreg" data-rgopen="1"><small>여행지</small><b>'+(S.region==="전체"?"모든 지역":S.region)+'</b><i>바꾸기</i></button><div class="hft"><small class="hby">사진: 한국관광공사, '+HS[l[HI]][0]+'</small><button class="harr" data-hero="-1" aria-label="앞 풍경">‹</button><span class="hdots" aria-hidden="true">'+l.map(function(_,i){return'<i'+(i===HI?' class="on"':'')+'></i>'}).join("")+'</span><button class="harr" data-hero="1" aria-label="다음 풍경">›</button></div></div></div>'}
+ return'<div class="hintro"><div class="hrail" tabindex="0" role="group" aria-label="풍경 '+l.length+'장, 옆으로 넘겨 보기">'+l.map(function(f,i){var v=HS[f];return'<div class="hsl"><img class="hpic" '+(i<=HI+1?'src':'data-src')+'="assets/hero/'+f+'.jpg" alt="'+v[0]+'" style="--p:'+v[1]+';--q:'+v[2]+'"><'+(i?'h2':'h1')+' class="hh"><small>'+v[0]+'</small>'+v[3]+'</'+(i?'h2':'h1')+'></div>'}).join("")+'</div>'
+  +'<div class="htx"><p class="hhow">혼자 가도 괜찮은지, 가기 전에 알려 드려요</p><button class="hreg" data-rgopen="1"><small>여행지</small><b>'+(S.region==="전체"?"모든 지역":S.region)+'</b><i>바꾸기</i></button><div class="hft"><small class="hby">사진: 한국관광공사</small><button class="harr" data-hero="-1" aria-label="앞 풍경">‹</button><span class="hdots" aria-hidden="true">'+l.map(function(_,i){return'<i'+(i===HI?' class="on"':'')+'></i>'}).join("")+'</span><button class="harr" data-hero="1" aria-label="다음 풍경">›</button></div></div></div>'}
 function heroAt(el){var l=heroes(),i=Math.max(0,Math.min(l.length-1,Math.round(el.scrollLeft/(el.clientWidth||1))));[].slice.call(el.querySelectorAll("img[data-src]")).forEach(function(m){if([].indexOf.call(el.children,m.parentNode)<=i+1){m.src=m.dataset.src;m.removeAttribute("data-src")}});
- if(i===HI)return;HI=i;var b=el.parentNode;b.querySelector(".hby").textContent="사진: 한국관광공사, "+HS[l[i]][0];[].forEach.call(b.querySelectorAll(".hdots i"),function(d,k){d.className=k===i?"on":""})}
-document.addEventListener("scroll",function(e){var t=e.target;if(t.classList&&t.classList.contains("hrail"))heroAt(t);if(t.classList&&t.classList.contains("wrail"))worryAt(t)},true);
+ if(i===HI)return;HI=i;var b=el.parentNode;[].forEach.call(b.querySelectorAll(".hdots i"),function(d,k){d.className=k===i?"on":""})}
+document.addEventListener("scroll",function(e){var t=e.target;if(t.classList&&t.classList.contains("hrail"))heroAt(t);},true);
 document.addEventListener("click",function(ev){var t=ev.target.closest("[data-hero]");if(!t)return;var r=document.querySelector(".hrail"),n=heroes().length;r.scrollTo({left:((HI+ +t.dataset.hero+n)%n)*r.clientWidth,behavior:"smooth"})});
-/* 걱정 카드: 영상처럼 걱정할 때는 색이 빠져 있고, 앞에 오면 색이 돌아온다 */
-function worries(){return'<section class="shelf worry"><h2>혼자라서 망설였다면</h2><div class="rail2 wrail">'+WORRY.map(function(w,i){return'<button class="wcard w-'+w[0]+(i?'':' on')+'" data-worry="'+w[0]+'"><span class="wart">'+HH_ART(w[0])+'<q>'+w[1]+'</q></span><span class="wtx"><b>'+w[2]+'</b><small>'+w[3]+'</small></span></button>'}).join("")+'</div></section>'}
-function worryAt(el){var c=el.children,x=el.scrollLeft,m=el.scrollWidth-el.clientWidth,i=x>=m-4?c.length-1:Math.round(x/((c[1]||c[0]).offsetLeft-c[0].offsetLeft||1));[].forEach.call(c,function(b,k){b.classList.toggle("on",k===i)})}
+/* 걱정 카드: 뽑기 카드와 같은 방식(단색 바탕에 먹색 표시 하나). 답은 지금 고른 지역에 실제로 몇 곳 있는지로 한다. 어두운 카드는 밤이라는 뜻 */
+function worries(){return'<section class="shelf worry"><h2>혼자라서 망설였다면</h2><div class="rail2 wrail">'+WORRY.map(function(w){var n=inRegion(themeOf(w[0]).f).length;return n?'<button class="wcard w-'+w[0]+'" data-worry="'+w[0]+'"><b>'+w[1]+'</b>'+HH_SIGN(w[0])+'<span>'+w[2]+'<em>'+n+'곳 보기</em></span></button>':''}).join("")+'</div></section>'}
 function home(){
  if(S.q)return searchView();
  var T=themeShelf,live=liveCard(),mine=live?"":myStrip();

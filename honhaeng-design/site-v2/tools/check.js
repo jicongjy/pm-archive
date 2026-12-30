@@ -51,7 +51,7 @@ for(const c of C){
  err.forEach(e=>console.log('   ✗',e));warn.forEach(e=>console.log('   △',e));
 }
 /* 색 규칙: 화면은 무채색, 연두는 정한 자리에만, 나머지 색은 그림에만 */
-{const css=['index.html','design.css'].map(f=>require('fs').readFileSync(require('path').join(__dirname,'..',f),'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g,''),pic=['A14D29','C8B08A','4B4030'],n={};
+{const css=['index.html','design.css'].map(f=>require('fs').readFileSync(require('path').join(__dirname,'..',f),'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g,''),pic=[],n={};
  for(const m of css.matchAll(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi)){let h=m[1].toUpperCase();if(h.length===3)h=h.replace(/./g,'$&$&');const v=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));if(Math.max(...v)-Math.min(...v)>24)n[h]=(n[h]||0)+1}
  const odd=Object.keys(n).filter(h=>!pic.includes(h)&&!(h==='BCFD93'&&n[h]===1)),where=['.cback','.lvstep i.now','.lvmo .btn[data-chk]','.hpin.next','.lc.next .lst'];
  for(const m of css.matchAll(/([^{}]+)\{[^{}]*var\(--now\)/g))if(!where.some(w=>m[1].includes(w)))odd.push('연두: '+m[1].trim());
