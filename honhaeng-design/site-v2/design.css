@@ -298,8 +298,41 @@ html body .app.app .adx{display:block;padding:0;overflow:hidden;border:1px solid
 @media(min-width:761px){.shelf.pick .pkbox{grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}.pkacts .btn{flex:0 1 220px}
  html body .app.app .adx{display:grid;grid-template-columns:420px 1fr;grid-template-rows:auto 1fr}.adx .adpic{grid-column:1;grid-row:1/3}.adhead{grid-column:2;padding:20px 24px 0}.adfoot{grid-column:2;align-self:end;padding:24px}}
 
-.pimg .hbtn{position:absolute;top:6px;right:6px;z-index:4;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;font-size:19px;line-height:1;cursor:pointer}
+.pimg .hbtn{position:absolute;top:2px;right:2px;z-index:4;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}
+.pimg .hbtn svg{width:21px;height:21px;fill:rgba(0,0,0,.18);stroke:#fff;stroke-width:1.8;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}.pimg .hbtn.on svg{fill:#fff}
 
 .ph.see{position:relative;overflow:hidden;cursor:pointer}.ph.see em{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:10px;font-weight:700;color:#fff;background:rgba(0,0,0,.55);text-align:center;padding:2px 0}
 html body .app.app .edsee{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--soft);border-radius:14px!important;padding:10px;margin:0 0 12px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
 .edsee .ph{width:52px;height:52px;border-radius:10px;background:center/cover no-repeat;flex:none}.edsee .tx{display:grid;flex:1;min-width:0}.edsee small{font-size:12px;color:var(--sub)}.edsee i{font-style:normal;font-size:20px}
+
+/* 추천 코스: 한 묶음으로 보이게 카드 안에 동선을 잇는다 */
+.shelf.pick .pkbox{gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+html body .app.app .shelf.pick .pcard,html body .app.app .shelf.pick .pcard .pimg{margin:0;border-radius:0!important}
+.shelf.pick .pcard .pimg{aspect-ratio:16/11}
+.pkbody{padding:16px}.pkmeta{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--ink)}.pkwhy{margin:0 0 14px;font-size:14px;color:var(--sub)}
+.pkstops li{position:relative}
+.pkstops li.stop:before,.pkstops li.leg:before{content:"";position:absolute;left:11px;width:2px;background:#d9d9d5;top:0;bottom:0}
+.pkstops li.stop:first-child:before{top:50%}.pkstops li.stop:last-child:before{bottom:50%}
+.pkstops li.leg{font-size:11px;color:var(--sub);padding:3px 0 3px 36px}
+.pkstops i{position:relative;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+html body .app.app .pkstops button{padding:6px 0}
+.pkacts{flex-direction:column}.pkacts .btn{flex:none;width:100%}
+@media(min-width:761px){.pkacts{flex-direction:row}.pkacts .btn{width:auto;flex:0 1 220px}.shelf.pick .pcard .pimg{aspect-ratio:4/3;height:100%}}
+
+/* 사진 안에 지역과 이름, 제목을 함께 */
+html body .app.app .pimg .tt.two{display:block;-webkit-line-clamp:unset;overflow:visible}
+.tt.two small{display:block;font-size:11px;font-weight:500;opacity:.88;margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.tt.two>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:keep-all}
+.wgrid{gap:8px!important}html body .app.app .wpin{margin:0 0 8px}html body .app.app .wpin .pimg{border-radius:12px!important}
+
+html body .app.app .pkstops li{border:0!important;margin:0}
+html body .app.app .wpin{margin:0}
+
+.ccover{overflow:hidden;aspect-ratio:4/3}.ccover .pdcov,.ccover .pdcov>*{width:100%;height:100%;display:block}
+@media(min-width:761px){.ccover{aspect-ratio:auto;align-self:stretch;min-height:420px}}
+
+@media(min-width:761px){.shelf.pick .pkbox{align-items:stretch}html body .app.app .shelf.pick .pcard{display:flex;flex-direction:column}html body .app.app .shelf.pick .pcard .pimg{flex:1;aspect-ratio:auto;height:auto;min-height:420px}}
+/* PC: 코스 표지는 오른쪽 동선 높이에 맞춰 위에 붙어 있게 */
+@media(min-width:761px){html body .app.app .shelf.pick .pkbox{align-items:start;overflow:clip}html body .app.app .shelf.pick .pcard{position:sticky;top:90px;display:block;height:auto}html body .app.app .shelf.pick .pcard .pimg{min-height:0;height:auto;aspect-ratio:4/3;flex:none}
+ html body .app.app .shelf.pick .pkbox{background:#fff;border:0;box-shadow:none;border-radius:0;overflow:visible}html body .app.app .shelf.pick .pcard .pimg{border-radius:20px!important}.shelf.pick .pkbody{border:1px solid var(--line);border-radius:20px}}
+@media(min-width:761px){html body .app.app .shelf.pick .pkbox{gap:24px}}
