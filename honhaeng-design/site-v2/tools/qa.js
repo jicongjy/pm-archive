@@ -26,6 +26,7 @@ const J={
  search:async p=>{await p.evaluate(()=>{const q=document.querySelector('#q');q.value='국밥';q.dispatchEvent(new Event('input',{bubbles:true}))})},
  searchNone:async p=>{await p.evaluate(()=>{const q=document.querySelector('#q');q.value='우주선';q.dispatchEvent(new Event('input',{bubbles:true}))})},
  feed:async p=>{await go(p,'feed')},courses:async p=>{await click(p,'.shelf [data-go="courses"]')},
+ went:async p=>{await click(p,'.shelf [data-go="went"]')},wentOpen:async p=>{await click(p,'.shelf.went [data-went]')},
  courseSearch:async p=>{await click(p,'.shelf [data-go="courses"]');await p.fill('#cq','짬뽕')},
  course:async p=>{await p.evaluate(()=>{location.hash='c/k1'})},course2:async p=>{await p.evaluate(()=>{location.hash='c/hd5'})},
  food:async p=>{const i=await p.evaluate(()=>window.HH_PLACES.find(x=>x.name==='새이학가든').id);await p.evaluate(i=>{location.hash='p/'+i},i)},

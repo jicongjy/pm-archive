@@ -76,6 +76,10 @@ const J={
   await ck('카드 아래 회색 막대',()=>E(()=>[...document.querySelectorAll('.rail2')].every(r=>getComputedStyle(r).scrollbarWidth==='none')));
   await ck('장소 카드 모양이 섞임',async()=>{await hit(p,'#menu [data-go="explore"]');return E(()=>[...document.querySelectorAll('.pcard')].every(c=>c.querySelector('.shot')&&c.querySelector('.ct')))});
   must(!bad.length,bad.join(', '))},
+'다른 사람의 하루를 본 사람: 카드 열기, 뒤로 가기, 모두 보기, 그 코스로 일정 만들기':async p=>{
+  await see(p,'.shelf.went');must(await p.evaluate(()=>new Set([...document.querySelectorAll('.shelf.went .wn')].map(e=>Math.round(e.getBoundingClientRect().top))).size===1),'카드가 한 줄이 아님');
+  await hit(p,'.shelf.went [data-went="k2"]');await see(p,'.wmod .wbig img');await p.goBack();await w(p);must(!await p.locator('.wmod').count()&&await p.locator('.shelf.went').count(),'뒤로 가면 홈이 아님');
+  await hit(p,'.shelf.went [data-go="went"]');must(await p.locator('.wgr .wn').count()===12,'모두 보기 개수');await hit(p,'.wgr [data-went="cd1"]');await hit(p,'.wmod [data-plan]');must(!await p.locator('.wmod').count()&&await p.locator('.shade.dyn .modal').count()===1,'일정 만들기 창이 안 열림')},
 };
 (async()=>{await new Promise(r=>server.listen(0,r));const PORT=server.address().port,PX=process.env.HTTPS_PROXY,b=await chromium.launch(PX?{proxy:{server:PX,bypass:'localhost'}}:{});let bad=0;const jobs=[];
  for(const phone of [true,false])for(const k of Object.keys(J))if(!process.argv[2]||k.includes(process.argv[2]))jobs.push([phone,k]);

@@ -505,7 +505,7 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
 @media(max-width:900px){.lvgrid{grid-template-areas:"mo" "map" "alt" "day"}}
 .app.phone .lvgrid{grid-template-areas:"mo" "map" "alt" "day"}
 </style>
-<link rel="stylesheet" href="design.css?v=42b8f198">
+<link rel="stylesheet" href="design.css?v=4784ed09">
 </head>
 <!-- 직접 쓴 여행 이름, 메모, 후기, 별명이 녹화에 남지 않게 화면 전체를 가린다. 자료뿐인 곳만 unmask -->
 <body data-clarity-mask="true">
@@ -542,7 +542,7 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
 <script src="data.js?v=b4546ac4"></script>
 <script src="cards.js?v=7cd8002a"></script>
 <script src="scenes.js?v=370aa7d1"></script>
-<script src="samples.js?v=98946825"></script>
+<script src="samples.js?v=8b12c7ff"></script>
 <script src="photos.js?v=e7468ef2"></script>
 <script src="titles.js?v=a3c7bdd2"></script>
 <script src="courses.js?v=f1806257"></script>
@@ -1557,7 +1557,7 @@ function render(){
  $("#app").classList.toggle("home-view",S.view==="explore");
  tripPill();$("#liveTab").hidden=false;$("#liveTab").classList.toggle("idle",liveTrip()<0);
  var tops=Array.prototype.map.call(document.querySelectorAll(".cv3>.pane"),function(p){return p.scrollTop});
- $("#view").innerHTML=S.view==="explore"?home():S.view==="feed"?mosaic():S.view==="my"?myPage():S.view==="courses"?coursesPage():S.view==="live"?liveScreen():canvas();setTimeout(tour,0);
+ $("#view").innerHTML=S.view==="explore"?home():S.view==="feed"?mosaic():S.view==="my"?myPage():S.view==="courses"?coursesPage():S.view==="went"?wentPage():S.view==="live"?liveScreen():canvas();setTimeout(tour,0);
  Array.prototype.forEach.call(document.querySelectorAll(".cv3>.pane"),function(p,n){p.scrollTop=tops[n]||0});
  $("#cnt").textContent=S.saved.filter(function(id){return it(id).type==="place"}).length;$("#loginBtn").hidden=!HHLogin.outside();$("#who").innerHTML=PERSON;$("#who").classList.toggle("on",S.view==="my");
  $("#app").classList.toggle("phone",S.phone);
@@ -1779,6 +1779,34 @@ function heroCourses(){
  return'<section data-clarity-unmask="true" class="shelf pick '+DRAW+'"><div class="pkbox">'+head(c.region+" 여행이 나왔어요",(many?c.days.length+"일 코스의 첫날":"당일")+(c.ride?", 중간에 버스나 차를 타요":", 처음부터 끝까지 걸어서"))+'<button class="pkhead" data-open="'+c.id+'"><b>'+esc(c.name)+'</b><i>›</i></button>'
   +'<div class="pkrow"><span class="pcd mine still">'+HH_CARD(c.id,"고른 카드")+'</span><div class="rail2 scenes">'+cards+'<span class="scene endcard"><b>'+(end>=18?"저녁 ":end>12?"오후 ":"낮 ")+(end>12?end-12:end)+'시쯤<br>끝나요</b><small>'+(many?"다음 날은 코스에서 이어 보세요":"그다음은 마음 가는 대로")+'</small></span></div></div>'
   +'<div class="pkacts"><button class="btn" data-plan="'+c.id+'">이 코스로 일정 만들기</button><button class="btn line" data-deal="1">다시 뽑기</button></div></div></section>'}
+/* 혼자 다녀왔어요: 다른 사람이 혼자 다녀온 하루. 이미지는 여행 뒤에 만드는 공유 이미지와 같은 것을 그린다. 지금은 예시라 HH_SAMPLE_REVIEWS를 끄면 사라진다 */
+var WENT=null,WPIC={},WQ=Promise.resolve();
+function wents(){if(!window.HH_SAMPLE_REVIEWS)return[];if(WENT)return WENT;var seen={};
+ return WENT=(window.HH_WENT||[]).map(function(v){var c=it(v[0]);if(!c||!c.days)return null;var stops=c.days[0].map(function(s){return it(s.id)}),n=seen[c.region]=(seen[c.region]||0)+1;return{id:v[0],form:v[1],pal:v[2],date:new Date(v[3]+"T00:00:00"),who:v[4],c:c,q:HH_SOLO(c).q,stops:stops,turn:n-1}}).filter(Boolean)}
+function wentChips(w){return'<span class="wds"><i><b>'+esc(w.who)+'</b></i><i>'+w.c.region+'</i><i>'+w.stops.length+'곳</i></span>'}
+function wentCard(w){return'<button class="wn" data-went="'+w.id+'"><span class="wi'+(w.form==="letters"?" edge":"")+'" data-wi="'+w.id+'">'+(WPIC[w.id]?'<img src="'+WPIC[w.id]+'" alt="">':'')+'</span><span class="wq">“'+esc(w.q)+'”</span>'+wentChips(w)+'</button>'}
+function wentShelf(){var l=wents();return l.length?'<section class="shelf went"><div class="shead2"><h2>혼자 다녀왔어요</h2><button class="linkbtn" data-go="went">모두 보기</button></div><p class="dsub">다른 사람은 혼자 어디를 다녀왔는지 둘러보세요</p><div class="rail2">'+l.slice(0,6).map(wentCard).join("")+'</div></section>':""}
+function wentPage(){return'<div class="clist went"><h2>혼자 다녀왔어요</h2><p class="dsub">다른 사람은 혼자 어디를 다녀왔는지 둘러보세요</p><div class="wgr">'+wents().map(wentCard).join("")+'</div></div>'}
+function wentDraw(w){if(WPIC[w.id])return Promise.resolve();var wd=["일","월","화","수","목","금","토"][w.date.getDay()]+"요일",R=w.c.region,pics=HERO[R].map(function(k){return"assets/hero/"+k+".jpg"}),k=w.turn%pics.length,
+ st=w.stops.map(function(p){return{name:p.name.replace(/\s*[\(\[].*$/,"").replace(new RegExp("^"+R+" "),""),cat:CATW[p.cat]||p.cat,chip:"",sym:COVER_PATHS[COVER_SYMBOL[p.cat]||"walk"],lat:p.lat,lng:p.lng}}),
+ x={full:w.form==="listing"?"혼자 가기 좋은 "+R:wd+"의 "+R,head:wd+", 혼자서",foot:st.map(function(s){return s.cat}).filter(function(s,i,l){return l.indexOf(s)===i}).slice(0,4).join(", ")},
+ D={city:R,day:wd+", 혼자서",wd:wd,md:(w.date.getMonth()+1)+". "+w.date.getDate()+".",value:"하루",stops:st,texts:[x],city_photos:pics.slice(k).concat(pics.slice(0,k))};
+ return(w.form==="poster"?HHPlay.tripPoster(D,x,{h:1350,pal:COVER_COLORS[w.pal]}):HHPlay.FORMS[w.form](D,x,{h:1350,pal:w.pal,pals:COVER_COLORS,pics:[]})).then(function(c){
+  var s=document.createElement("canvas");s.width=864;s.height=1080;var g=s.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(c,0,0,864,1080);c.width=0;
+  return new Promise(function(ok){s.toBlob(function(b){if(b)WPIC[w.id]=URL.createObjectURL(b);ok()},"image/jpeg",.92)})})}
+function wentPut(el){var w=wents().filter(function(v){return v.id===el.dataset.wi})[0];if(!w)return;WQ=WQ.then(function(){return wentDraw(w)}).catch(function(){}).then(function(){if(WPIC[w.id])[].forEach.call(document.querySelectorAll('[data-wi="'+w.id+'"]'),function(e){if(!e.firstChild)e.innerHTML='<img src="'+WPIC[w.id]+'" alt="">'})})}
+/* 줄이 화면 가까이 오면 그 줄의 이미지를 차례로 그린다. 모두 보기에서는 카드마다 따로 본다 */
+var wentSee=null;
+function mountWent(){if(wentSee)wentSee.disconnect();var put=function(b){[].forEach.call(b.matches(".wi")?[b]:b.querySelectorAll(".wi"),function(e){if(!e.firstChild)wentPut(e)})},l=document.querySelectorAll("#view .shelf.went,#view .wgr .wi");if(!l.length)return;
+ if(!window.IntersectionObserver){[].forEach.call(l,put);return}
+ wentSee=new IntersectionObserver(function(v){v.forEach(function(e){if(e.isIntersecting){wentSee.unobserve(e.target);put(e.target)}})},{rootMargin:"600px"});[].forEach.call(l,function(e){wentSee.observe(e)})}
+function wentOpen(id,from){var w=wents().filter(function(v){return v.id===id})[0];if(!w)return;var m=document.createElement("div");m.className="shade dyn on";
+ m.innerHTML='<div class="modal wmod" role="dialog" aria-modal="true" aria-label="'+esc(w.who)+'님이 혼자 다녀온 '+w.c.region+'"><button class="wx" data-no="1" aria-label="닫기">✕</button><div class="wbig'+(w.form==="letters"?" edge":"")+'"><span data-wi="'+id+'"></span></div><div class="wr">'+wentChips(w)+'<h2>“'+esc(w.q)+'”</h2><h3>다녀온 순서</h3><ol>'+w.stops.map(function(p,n){return'<li><em>'+(n+1)+'</em><span class="th'+(p.lic==="3"?" full":"")+'">'+(p.photo?'<img src="'+esc(p.photo)+'" alt="" loading="lazy" onerror="this.remove()">':'<svg viewBox="0 0 240 240" aria-hidden="true">'+COVER_PATHS[COVER_SYMBOL[p.cat]||"walk"]+'</svg>')+'</span><b>'+esc(p.name)+'</b><span class="wds"><i>'+esc(p.cat)+'</i></span></li>'}).join("")+'</ol><div class="wfoot"><button class="btn" data-plan="'+id+'">이 코스로 일정 만들기</button></div></div></div>';
+ function shut(){m.remove();removeEventListener("keydown",esk);if(from&&from.isConnected)from.focus({preventScroll:true})}
+ function esk(e){if(!m.isConnected)removeEventListener("keydown",esk);else if(e.key==="Escape")shut()}
+ m.addEventListener("click",function(e){if(e.target===m||e.target.closest("[data-no]")){e.stopPropagation();shut()}else if(e.target.closest("[data-plan]")){m.remove();removeEventListener("keydown",esk)}});
+ addEventListener("keydown",esk);$("#app").append(m);wentPut(m.querySelector("[data-wi]"));m.querySelector(".wx").focus({preventScroll:true});track("view_item",{kind:"went",region:w.c.region})}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-went]");if(b)wentOpen(b.dataset.went,b)});
 function drawShow(){var o=document.querySelector("#view .shelf.pick");if(!o)return;var t=document.createElement("div");t.innerHTML=heroCourses();o.replaceWith(t.firstChild)}
 document.addEventListener("click",function(ev){
  if(ev.target.closest("[data-deal]")){if(DRAW==="spin")return;DRAW="";PICK="";dealHand();drawShow();return}
@@ -1839,7 +1867,7 @@ function worries(){return'<section class="shelf worry"><h2>혼자라서 망설�
 function home(){
  if(S.q)return searchView();S.region="전체";
  var T=themeShelf,live=liveCard(),mine=live?"":myStrip();
- return(live||mine)+homeIntro()+band()+worries()+heroCourses()+'<a class="nb" href="license.html"><span class="nbi"><img src="assets/license.png" alt="" width="112" height="71"></span><span class="nbt"><b>나는 혼행 몇 종일까요?</b><small>열 문제를 풀면 면허증이 나와요</small></span><i>›</i></a>'
+ return(live||mine)+homeIntro()+band()+worries()+heroCourses()+wentShelf()+'<a class="nb" href="license.html"><span class="nbi"><img src="assets/license.png" alt="" width="112" height="71"></span><span class="nbt"><b>나는 혼행 몇 종일까요?</b><small>열 문제를 풀면 면허증이 나와요</small></span><i>›</i></a>'
   +T(THEMES[0])+(mine?"":tripStrip())+T(THEMES[2],"lead")+railBanner()+T(THEMES[1])+T(THEMES[3],"night")+sampleAd()+T(THEMES[4],"lead")+T(THEMES[5])}
 document.addEventListener("click",function(ev){var t=ev.target.closest("[data-worry]");if(!t)return;S.xr=S.region;S.cat="t:"+t.dataset.worry;S.page=1;S.view="feed";render();scrollTo(0,0)});
 
@@ -1881,7 +1909,7 @@ function sync(){queued=false;if(going)return;var want=views.length+stack.length+
 function peek(){if(!isPhone())return;[].forEach.call(document.querySelectorAll("#view .rail2"),function(r){if(!r.querySelector(".pcard"))return;[134,142,126,150].some(function(h){r.style.setProperty("--rh",h+"px");return[].some.call(r.children,function(c){var b=c.getBoundingClientRect();return b.left<innerWidth-24&&b.right>innerWidth+16})})})}
 render=function(){
  var mw=$("#sheet .mwrap"),was=mw?mw.scrollTop:0,rk=S.view+S.region,keep=rk===render.key?[].map.call(document.querySelectorAll("#view .rail2"),function(r){return r.scrollLeft}):[];
- if(rk!==render.key){HI=0;if(DRAW==="deal")DRAW="done"}oldRender();var hr=document.querySelector(".hrail");if(hr&&HI)hr.scrollLeft=HI*hr.clientWidth;peek();mountMaps();mountScratch();render.key=rk;[].forEach.call(document.querySelectorAll("#view .rail2"),function(r,i){if(keep[i])r.scrollLeft=keep[i]});
+ if(rk!==render.key){HI=0;if(DRAW==="deal")DRAW="done"}oldRender();var hr=document.querySelector(".hrail");if(hr&&HI)hr.scrollLeft=HI*hr.clientWidth;peek();mountMaps();mountScratch();mountWent();render.key=rk;[].forEach.call(document.querySelectorAll("#view .rail2"),function(r,i){if(keep[i])r.scrollLeft=keep[i]});
  if(render.seen!==S.view+(S.sheet||"")){render.seen=S.view+(S.sheet||"");track("page_view",{page_title:S.sheet&&S.sheet!=="cmp"?it(S.sheet).name:S.view});if(S.sheet&&S.sheet!=="cmp")track("view_item",{kind:it(S.sheet).type==="course"?"course":"place",region:it(S.sheet).region})}
  if(S.view!==lastView){if(!popping){if(S.view==="explore")views=[];else views.push(lastView)}lastView=S.view}
  var now=S.sheet&&S.sheet!=="cmp"?S.sheet:null,back=popping;popping=false;

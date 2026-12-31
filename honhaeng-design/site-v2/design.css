@@ -940,3 +940,22 @@ html body .app.app .hhp-g{display:flex;align-items:center;justify-content:center
 html body .app.app .hhp .hhp-note+.linkbtn{align-self:flex-start;margin-top:12px;padding:0;font-size:13px}
 /* PC는 화면이 길어서 아래 버튼을 내용 바로 밑에 둔다 */
 @media(min-width:761px){.hhp>section{min-height:0;padding-bottom:60px}html body .app.app .hhp .acts{margin-top:0}.hhp-hi{padding-top:72px}.hhp-doc{margin-top:20px}}
+
+/* 혼자 다녀왔어요: 다른 사람의 하루 카드와 창 */
+html body .app.app .went p.dsub{margin:-4px 0 16px;font-size:15px;color:#5f5f5f}html body .app.app .shelf.went .rail2{display:flex!important;align-items:flex-start;gap:16px;overflow-x:auto}
+html body .app.app .went .wn{display:block;min-width:0;padding:0;border:0;border-radius:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+html body .app.app .shelf.went .wn{flex:0 0 calc((100% - 64px)/5);scroll-snap-align:start}
+.wi{display:block;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:var(--soft);box-sizing:border-box}.wi.edge,.wbig.edge img{border:1px solid var(--line);box-sizing:border-box}.wi img{display:block;width:100%;height:100%}
+.wq{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:12px 0 0;font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.02em;word-break:keep-all}.went .wds,.wmod .wds{color:var(--ink)}
+html body .app.app .went .wgr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 16px}
+html body .app.app .shade>.modal.wmod{position:relative;display:grid;grid-template-columns:400px minmax(0,1fr);width:min(920px,calc(100vw - 48px));max-width:none;padding:0;border-radius:8px;background:#fff}
+.wbig{display:flex;align-items:center;background:var(--soft)}.wbig span{display:block;width:100%;aspect-ratio:4/5}.wbig img{display:block;width:100%;height:100%}
+.wr{display:flex;flex-direction:column;min-width:0;padding:26px 28px 24px}.wr>.wds{margin:0 44px 20px 0}html body .app.app .wr h2{margin:0 0 16px;font-size:20px;line-height:1.5;font-weight:700;letter-spacing:-.03em;word-break:keep-all}html body .app.app .wr h3{margin:0 0 4px;font-size:15px}
+.wr ol{list-style:none;margin:0 0 18px;padding:0}.wr li{display:grid;grid-template-columns:22px 52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.wr li:last-child{border:0}.wr li em{font-style:normal;font-weight:700;font-size:14px;text-align:center}.wr li>b{font-size:15px;letter-spacing:-.02em;word-break:keep-all}.wr li .wds{margin:0}
+.wr .th{display:grid;place-items:center;width:52px;height:52px;border-radius:6px;overflow:hidden;background:var(--soft)}.wr .th img{width:100%;height:100%;object-fit:cover}.wr .th.full img{object-fit:contain}.wr .th svg{width:34px;height:34px}
+.wfoot{margin-top:auto;background:#fff}html body .app.app .wfoot .btn{width:100%;min-height:48px;margin:0}
+html body .app.app .wx{position:absolute;right:14px;top:14px;z-index:3;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:16px;cursor:pointer}
+@media(max-width:1000px){html body .app.app .shelf.went .wn{flex-basis:calc((100% - 32px)/3)}html body .app.app .went .wgr{grid-template-columns:repeat(3,minmax(0,1fr))}html body .app.app .shade>.modal.wmod{grid-template-columns:300px minmax(0,1fr)}}
+@media(max-width:760px){html body .app.app .shelf.went .wn{flex:0 0 64%}html body .app.app .shelf.went .rail2{gap:12px}html body .app.app .went .wgr{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.wgr .wq{font-size:14px}
+ html body .app.app .shade:has(>.wmod){padding:0;align-items:stretch}html body .app.app .shade>.modal.wmod{display:block;width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0;overflow:auto}.wr{padding:20px 16px 0}.wfoot{position:sticky;bottom:0;padding:12px 0 calc(16px + env(safe-area-inset-bottom))}
+ html body .app.app .wx{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top))}}
