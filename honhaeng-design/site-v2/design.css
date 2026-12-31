@@ -868,3 +868,5 @@ html body .app.app .spt button{cursor:pointer;text-decoration:underline;text-und
 @media(max-width:345px){.wy.nt .wyi img{height:42%}.wy.nt .wyt{top:42%;padding:12px 16px}html body .app.app .wyt b{font-size:20px}}
 html body .app.app .fgrid .pcard .pimg{display:block;margin-bottom:0}html body .app.app .fgrid .pcard .cin{margin-top:-2px}
 @media(max-width:350px){html body .app.app .fgrid .pcard .cin{padding:8px 7px 9px;gap:2px}html body .app.app .pcard .cin small{font-size:10px}}
+/* 버셀이 시험 배포에 붙이는 단추. 테스터에게는 필요 없어서 숨긴다 */
+vercel-live-feedback{display:none!important}
