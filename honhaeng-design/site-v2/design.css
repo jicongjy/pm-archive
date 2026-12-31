@@ -968,6 +968,14 @@ html body .app.app .hintro .hhow{margin:0 0 16px}
 @media(max-width:760px){html body .app.app .hintro .htx{padding-bottom:22px}html body .app.app .hintro .hh{font-size:44px;margin-bottom:10px}}
 .mohint{margin:10px 0 0;font-size:13px;line-height:1.45;color:#5f5f5f}
 .mospare{flex-wrap:wrap}.mospare .spmore{flex:1 0 100%;min-height:44px}.spw{margin:0 0 4px;padding:0 16px}
+#savebar{position:fixed;z-index:61;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));box-sizing:border-box;max-width:420px;margin:0 auto;padding:12px 16px 14px;border-radius:8px;background:#161616;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.24);word-break:keep-all}
+#savebar>div:first-child{display:flex;align-items:center;justify-content:space-between}#savebar b{font-size:16px;font-weight:700;letter-spacing:-.02em}
+#savebar p{margin:0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.86)}#savebar strong{font-weight:700;color:#fff}#savebar .svw{margin-top:4px;color:#fff}
+#savebar button{min-height:44px;border:0;background:none;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}#savebar [data-sv="x"]{width:44px;margin:-6px -12px -6px 0}
+#savebar .svb{display:flex;gap:8px;margin-top:12px}#savebar .svb button{flex:1;border:1px solid rgba(255,255,255,.5);border-radius:8px}#savebar .svb .on{background:#fff;border-color:#fff;color:#161616}
+@media(min-width:761px){#savebar{left:auto;right:24px;bottom:24px;width:360px}}
+body:has(#savebar) #drawer .drl{padding-bottom:190px}
+body:has(.shade.dyn.on) #savebar{display:none}
 /* PC에서 여행 중 식당 목록은 가운데 창으로 */
 @media(min-width:761px){
  #drawer:has([data-swap]){display:grid;place-items:center;position:fixed;inset:0;z-index:18;padding:24px;background:rgba(0,0,0,.4)}
