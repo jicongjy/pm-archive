@@ -13,3 +13,6 @@ window.HH_TRY_LIVE=true;
 /* 로그인. false 끔, "test" 주소 뒤에 ?login=1을 붙여 연 기기에서만 켬(?login=0이면 다시 끔), true 모두에게 켬.
    약관의 운영자 이름과 연락처를 채우고 법률 검토를 마치기 전에는 true로 바꾸지 않는다 */
 window.HH_LOGIN="test";
+/* 카카오맵 JavaScript 키. 화면에 넣어도 되는 공개 키이고, 카카오에 등록한 사이트 주소에서만 쓸 수 있다.
+   REST API 키와 어드민 키는 넣지 않는다. 비우면 오픈스트리트맵으로 그린다 */
+window.HH_KAKAO_KEY="b21d1908861f3071fbb7f10f52692d4a";

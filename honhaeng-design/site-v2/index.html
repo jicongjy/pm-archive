@@ -505,8 +505,7 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
 @media(max-width:900px){.lvgrid{grid-template-areas:"mo" "map" "alt" "day"}}
 .app.phone .lvgrid{grid-template-areas:"mo" "map" "alt" "day"}
 </style>
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="design.css?v=2e7176e4">
+<link rel="stylesheet" href="design.css?v=42b8f198">
 </head>
 <!-- 직접 쓴 여행 이름, 메모, 후기, 별명이 녹화에 남지 않게 화면 전체를 가린다. 자료뿐인 곳만 unmask -->
 <body data-clarity-mask="true">
@@ -529,15 +528,15 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
     <footer class="foot">
       <div class="ftop"><div><img src="assets/logo.svg" alt="혼행" width="62" height="25"><p>혼자 떠나는 소도시 여행</p></div>
       <nav aria-label="하단 메뉴"><button type="button" data-go="feed">탐색</button><button type="button" data-go="canvas">일정 짜기</button><button type="button" data-go="my">마이페이지</button><a href="license.html">혼행면허시험</a></nav></div>
-      <p class="fnote">쉬는 날과 영업시간은 바뀔 수 있어요. 떠나기 전에 한 번 더 확인해 주세요. 혼행은 예약과 결제를 대신하지 않아요.<br>장소 정보와 사진은 한국관광공사, 지도는 OpenStreetMap에서 가져왔어요.</p>
+      <p class="fnote">쉬는 날과 영업시간은 바뀔 수 있어요. 떠나기 전에 한 번 더 확인해 주세요. 혼행은 예약과 결제를 대신하지 않아요.<br>장소 정보와 사진은 한국관광공사, 지도는 카카오맵과 OpenStreetMap에서 가져왔어요.</p>
       <div class="fbot"><a href="privacy.html"><b>개인정보처리방침</b></a><small>© 2026 혼행</small></div>
     </footer>
   </div>
 </div>
-<script src="vendor/leaflet/leaflet.js"></script>
 <script src="play.js?v=6a98ec20"></script>
 <script src="cover.js?v=d27a6b43"></script>
-<script src="config.js?v=9b5399ed"></script>
+<script src="config.js?v=7e7ffa4d"></script>
+<script src="map.js?v=48d186f9"></script>
 <script src="login.js?v=a22ee4e3"></script>
 <script src="consent.js?v=7958e02c"></script>
 <script src="data.js?v=b4546ac4"></script>
@@ -1276,36 +1275,27 @@ function undoBar(msg,back){var old=document.getElementById("snack");if(old)old.r
  m.querySelector("button").addEventListener("click",function(ev){ev.stopPropagation();m.remove();back();render()});
  m.addEventListener("click",function(ev){ev.stopPropagation()});document.body.appendChild(m);undoBar.h=setTimeout(function(){m.remove()},6000)}
 function warnOf(e){if(!e.id)return"";var p=it(e.id),dated=!!curTrip().date,hh=dated?hoursOn(p,offOf(curTrip(),S.day)):p.h;if(!hh)return dated?"이날은 쉬어요":"";var o=hh[0]*60,c=hh[1]*60;if(p.unk)return"";return e.t<o?kt(o)+"에 열어요":e.t+e.d>c?kt(c)+"에 닫아요":""}
-/* 실제 지도. 배경은 오픈스트리트맵, 번호는 방문 순서. 한 번 그린 지도는 화면을 다시 그려도 그대로 쓴다 */
+/* 실제 지도. 그리는 일은 map.js가 한다. 한 번 그린 지도는 화면을 다시 그려도 그대로 쓴다 */
 var MAPS={},MAPQ={};
 function pinOf(p,n,s,k){return{id:p.id,name:p.name,lat:p.lat,lng:p.lng,n:n,s:s||"",k:k||""}}
 function mapHtml(name,pts,cls){
- if(!window.L||!pts.length)return"";
+ if(!pts.length)return"";
  var key=name+":"+pts.map(function(p){return p.id+p.n+p.s}).join(",");MAPQ[key]=pts;
  return'<div class="hmap '+(cls||"")+'"><div class="hmapb" data-mapkey="'+esc(key)+'" role="img" aria-label="지도: '+esc(pts.map(function(p){return p.name}).join(", "))+'"></div><button class="hmapx" data-bigmap="'+esc(key)+'">지도 크게 보기</button></div>'}
-function drawMap(box,pts,free){
- var m=L.map(box,{zoomControl:free,dragging:free,touchZoom:free,doubleClickZoom:free,boxZoom:false,keyboard:free,scrollWheelZoom:false,zoomSnap:.5});
- m.attributionControl.setPrefix(false);
- L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>'}).addTo(m);
- var at=pts.map(function(p){return[p.lat,p.lng]}),last=-1;pts.forEach(function(p,i){if(p.s==="done")last=i});
- if(last>0)L.polyline(at.slice(0,last+1),{color:"#161616",weight:4}).addTo(m);
- if(at.length>1)L.polyline(at.slice(Math.max(0,last)),{color:"#161616",weight:3,dashArray:"2 8",lineCap:"round"}).addTo(m);
- m._pins=pts.map(function(p,i){var k=L.marker(at[i],{keyboard:false,zIndexOffset:p.s==="next"?500:-i,icon:L.divIcon({className:"hpin "+p.s,html:"<i>"+(p.s==="done"?"✓":p.n)+"</i>",iconSize:[30,30]})}).addTo(m);
-  k.on("click",function(){if(!free)return;if(p.k){S.now=p.k;render()}else k.bindPopup(esc(p.name),{closeButton:false,offset:[0,-8]}).openPopup()});return k});
- m._fit=function(){m.invalidateSize({pan:false,animate:false});if(at.length>1)m.fitBounds(at,{padding:[34,34],maxZoom:16,animate:false});else m.setView(at[0],15,{animate:false})};
- m._fit();return m}
+function pickPin(p){if(!p.k)return false;S.now=p.k;render();return true}
 function mountMaps(){
- Array.prototype.forEach.call(document.querySelectorAll("[data-mapkey]"),function(b){
+ var bs=document.querySelectorAll("[data-mapkey]");if(!bs.length)return;if(!HHMap.kind){HHMap.load(mountMaps);return}
+ Array.prototype.forEach.call(bs,function(b){
   var k=b.dataset.mapkey;if(b.firstChild||!b.offsetWidth)return;
-  if(MAPS[k]){b.appendChild(MAPS[k].box);if(MAPS[k].w!==b.offsetWidth){MAPS[k].w=b.offsetWidth;MAPS[k].map._fit()}return}
-  var box=document.createElement("div");box.className="hmapi";b.appendChild(box);MAPS[k]={box:box,w:b.offsetWidth,map:drawMap(box,MAPQ[k],!isPhone())}});
+  if(MAPS[k]){b.appendChild(MAPS[k].box);if(MAPS[k].w!==b.offsetWidth){MAPS[k].w=b.offsetWidth;MAPS[k].map.fit()}return}
+  var box=document.createElement("div");box.className="hmapi";b.appendChild(box);MAPS[k]={box:box,w:b.offsetWidth,map:HHMap.draw(box,MAPQ[k],!isPhone(),pickPin)}});
  var ks=Object.keys(MAPS);ks.slice(0,Math.max(0,ks.length-16)).forEach(function(k){if(!document.contains(MAPS[k].box)){MAPS[k].map.remove();delete MAPS[k]}})}
 addEventListener("resize",mountMaps);
 function bigMap(key){
- var pts=MAPQ[key];if(!pts)return;var m=document.createElement("div");m.className="shade dyn on";
+ var pts=MAPQ[key];if(!pts||document.querySelector(".bigmap"))return;if(!HHMap.kind){HHMap.load(function(){bigMap(key)});return}var m=document.createElement("div");m.className="shade dyn on";
  m.innerHTML='<div class="modal bigmap" role="dialog" aria-label="지도"><div class="bmt"><b>'+(pts.length>1?"방문 순서":esc(pts[0].name))+'</b><button class="btn line sm" data-no="1">닫기</button></div><div class="bmb"></div>'+(pts.length>1?'<div class="bml">'+pts.map(function(p,i){return'<button data-pi="'+i+'"><i>'+p.n+'</i>'+esc(p.name)+'</button>'}).join("")+'</div><p class="small sub">점선은 실제 길이 아니에요. 가는 길은 길찾기에서 보세요.</p>':'')+'</div>';
- $("#app").appendChild(m);var map=drawMap(m.querySelector(".bmb"),pts,true);
- m.addEventListener("click",function(ev){if(ev.target.closest("a"))return;ev.stopPropagation();if(ev.target===m||ev.target.closest("[data-no]")){m.remove();return}var b=ev.target.closest("[data-pi]");if(b){var p=pts[+b.dataset.pi];map.setView([p.lat,p.lng],16);map._pins[+b.dataset.pi].bindPopup(esc(p.name),{closeButton:false,offset:[0,-8]}).openPopup()}})}
+ $("#app").appendChild(m);var map=HHMap.draw(m.querySelector(".bmb"),pts,true,pickPin);
+ m.addEventListener("click",function(ev){if(ev.target.closest("a"))return;ev.stopPropagation();if(ev.target===m||ev.target.closest("[data-no]")){m.remove();return}var b=ev.target.closest("[data-pi]");if(b)map.go(+b.dataset.pi)})}
 document.addEventListener("click",function(ev){var t=ev.target.closest(".hmapx,.hmapb");if(!t||ev.target.closest("a"))return;var k=t.dataset.bigmap||t.dataset.mapkey;if(t.classList.contains("hmapb")&&!isPhone())return;ev.stopPropagation();bigMap(k)},true);
 function dayMap(){
  var pts=sorted(S.day).filter(function(e){return e.id}).map(function(e){return it(e.id)}).filter(function(p,n,a){return a.indexOf(p)===n});

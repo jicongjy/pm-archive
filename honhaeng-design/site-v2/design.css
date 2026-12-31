@@ -450,6 +450,8 @@ html body .app.app .pdcov .ed-raw,html body .app.app .photo.cov .ed-raw{backgrou
 .leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.06)}
 .leaflet-container{background:#f0f0ee!important;font-family:inherit!important}
 .leaflet-container .leaflet-control-attribution{font-size:10px;line-height:1.4;padding:1px 6px;background:rgba(255,255,255,.85);color:#555}.leaflet-container .leaflet-control-attribution a{color:#333}
+/* 카카오맵: 못 움직이는 작은 지도는 누르면 크게 열리도록 손길을 지도 아래로 넘긴다 */
+.hmapi.still{pointer-events:none}.hname{margin-bottom:22px;padding:6px 11px;border-radius:8px;background:#fff;color:#161616;font-size:13px;font-weight:600;line-height:1.4;white-space:nowrap;box-shadow:0 1px 6px rgba(0,0,0,.28);pointer-events:none}
 .hpin i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);font-style:normal;font-size:13px;font-weight:700}
 .hpin i:empty:after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
 .hpin.next i{background:#fff;color:var(--ink);border-color:var(--ink)}.hpin.done i{background:#8a8a87}

@@ -55,14 +55,14 @@ const measure=()=>{const out=[],vis=e=>{const r=e.getBoundingClientRect(),c=getC
  const W=document.documentElement.clientWidth;if(document.documentElement.scrollWidth>W+1)out.push('가로 넘침 '+document.documentElement.scrollWidth);
  document.querySelectorAll('img').forEach(i=>{if(vis(i)&&i.getAttribute('src')&&i.complete&&!i.naturalWidth)out.push('깨진 사진 '+i.src.slice(-40))});
  const scope=document.querySelector('.shade.dyn')||document.querySelector('#drawer')||(document.querySelector('#sheetwrap.on')?document.querySelector('#sheet'):document.querySelector('.app')||document.body);
- const seen={};scope.querySelectorAll('button,a,h1,h2,h3,b,small,span,p').forEach(e=>{if(!vis(e)||e.closest('.leaflet-container,svg,.demo'))return;const c=getComputedStyle(e),r=e.getBoundingClientRect();
+ const seen={};scope.querySelectorAll('button,a,h1,h2,h3,b,small,span,p').forEach(e=>{if(!vis(e)||e.closest('.leaflet-container,.hmapi,.bmb,svg,.demo'))return;const c=getComputedStyle(e),r=e.getBoundingClientRect();
   const own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());if(!own)return;const t=e.textContent.trim();
   if(e.scrollWidth>e.clientWidth+2&&c.overflow!=='visible'&&c.textOverflow!=='ellipsis')out.push('글자 잘림 '+t.slice(0,24));
   const rail=e.closest('.rail2,.hand,.hrail,.regions,.bml,.tscroll,.cmp2,.meta');if(!rail&&(r.right>W+2||r.left<-2))out.push('화면 밖 '+t.slice(0,24));
   const rgb=s=>(s.match(/[\d.]+/g)||[]).map(Number);let b=e,bgc=null,img=false;while(b&&!bgc){const k=getComputedStyle(b),v=rgb(k.backgroundColor);if(k.backgroundImage!=='none'||b.matches('.pimg,.trip.ph,.bnr,.adb')){img=true;break}if(v.length<4||v[3]>.5)bgc=v;b=b.parentElement}
   if(bgc&&!img){const L=v=>{const f=x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(v[0])+.7152*f(v[1])+.0722*f(v[2])};const a=L(rgb(c.color)),d=L(bgc),k=(Math.max(a,d)+.05)/(Math.min(a,d)+.05);if(k<3&&!e.disabled&&!e.closest('[disabled],[aria-hidden]'))out.push('흐린 글자 '+k.toFixed(1)+' '+t.slice(0,24))}
   if(e.matches('button,a')){const k=t;if(!e.closest('.rail2,.xp,.wgrid,.stops,.lvlist,.pkstops,.pane,.mlist,.drl,.vcmp,.rglist,.mygrid,.lvalt,.swapbox,.menu,#menu')){seen[k]=(seen[k]||0)+1}
-   if(innerWidth<700&&r.height<28&&!e.closest('p,.leaflet-container')&&getComputedStyle(e,'::after').position!=='absolute')out.push('작은 버튼 '+Math.round(r.height)+' '+t.slice(0,20))}});
+   if(innerWidth<700&&r.height<28&&!e.closest('p,.leaflet-container,.hmapi,.bmb')&&getComputedStyle(e,'::after').position!=='absolute')out.push('작은 버튼 '+Math.round(r.height)+' '+t.slice(0,20))}});
  Object.keys(seen).forEach(k=>{if(seen[k]>1)out.push('같은 버튼 '+seen[k]+'개 '+k.slice(0,24))});
  /* 제목 위와 아래 간격 */
  const gaps=[];scope.querySelectorAll('h2,h3,.dayh').forEach(h=>{if(!vis(h))return;let s=h.closest('.shead2,.rhead2')||h;const r=s.getBoundingClientRect(),n=s.nextElementSibling;let pb=null,q=s;while(q&&q!==scope&&pb===null){let v=q.previousElementSibling;while(v&&!v.getBoundingClientRect().height)v=v.previousElementSibling;if(v)pb=v.getBoundingClientRect().bottom;q=q.parentElement}
