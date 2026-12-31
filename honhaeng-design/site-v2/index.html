@@ -1019,9 +1019,12 @@ function momentPanel(x,e,key,stops){
  h+='<dl class="mofacts">'+row("영업",todayHours(x))+row("대표",x.info.menu)+row("주소",x.info.addr)+'</dl>';
  h+='<div class="moacts"><a class="btn line" target="_blank" rel="noopener" href="'+mapUrl(x)+'">길찾기</a><button class="btn" data-chk="'+key+'">다녀왔어요</button></div><p class="mohint">다녀온 뒤에 누르면 다음 갈 곳이 나와요</p>'+spareNow(x,e,key);
  return h+'</div></div>'}
-/* 식당 앞에서: 미리 정한 대신 갈 곳으로 한 번에 바꾼다 */
-function spareNow(x,e,key){if(x.cat!=="음식점")return"";var a=key.split(":"),p=spareOf(e,dayAt(a),0);
- return'<div class="mospare">'+(p?'<button class="aname" data-open="'+p.id+'"><small>자리가 없으면</small><b>'+esc(p.name)+'</b><small>걸어서 '+walk(x,p)+'분, '+esc(p.info.menu||p.cat)+'</small></button><button class="btn line sm" data-swap="'+key+':'+p.id+'">여기로 바꾸기</button>':'<p>자리가 없을 때 걸어서 갈 다른 식당이 없어요</p>')+'</div>'}
+/* 식당 앞에서: 미리 정한 대신 갈 곳으로 한 번에 바꾸거나, 메뉴를 보고 다른 식당을 고른다 */
+function spareNow(x,e,key){if(x.cat!=="음식점")return"";var a=key.split(":"),p=spareOf(e,dayAt(a),0),more=spares(e,dayAt(a),0).length>1;
+ return'<div class="mospare">'+(p?'<button class="aname" data-open="'+p.id+'"><small>자리가 없으면</small><b>'+esc(p.name)+'</b><small>걸어서 '+walk(x,p)+'분, '+esc(p.info.menu||p.cat)+'</small></button><button class="btn line sm" data-swap="'+key+':'+p.id+'">여기로 바꾸기</button>'+(more?'<button class="btn line spmore" data-sparelist="'+key+'">다른 식당 보고 고르기</button>':''):'<p>자리가 없을 때 걸어서 갈 다른 식당이 없어요</p>')+'</div>'}
+function spareList(key){var a=key.split(":"),e=entryAt(key),x=e&&it(e.id);if(!x)return;
+ drawer(drHead("어느 식당으로 바꿀까요?")+'<p class="small sub spw">'+kt(e.t)+'에 열고, 걸어서 10분 안에 있는 곳이에요</p><ul class="drl spl">'+spares(e,dayAt(a),0).slice(0,8).map(function(p){return'<li><span class="ph see" data-open="'+p.id+'" style="'+bg(p)+'"></span><span class="tx" data-open="'+p.id+'"><b>'+esc(p.info.menu||p.cat)+'</b><small>'+esc(p.name)+', 걸어서 '+walk(x,p)+'분</small></span><button class="btn line sm" data-swap="'+key+':'+p.id+'" aria-label="'+esc(ro(p.name))+' 바꾸기">바꾸기</button></li>'}).join("")+'</ul>')}
+document.addEventListener("click",function(ev){var b=ev.target.closest("[data-sparelist]");if(b)spareList(b.dataset.sparelist)});
 /* 여행 중 지도: 다녀온 길은 실선, 남은 길은 점선 */
 function liveMap(stops,sel,next){return mapHtml("live",stops.filter(function(e){return e.id}).map(function(e,i){return pinOf(it(e.id),i+1,e.visit?"done":e===next?"next":e===sel?"sel":"",e.k)}))}
 /* 끌어서 순서 바꾸기: 시간 칸은 그대로 두고 그 칸에 들어가는 일정만 바꾼다. 마우스와 손가락 모두 */
@@ -1584,7 +1587,7 @@ document.addEventListener("click",function(e){
  if(d.arrive){arriveSheet(d.arrive);return}
  if(d.ledit){S.ledit=!S.ledit;render();return}
  if(d.wrap){S.wrap=true;render();var wr=$(".lvwrap");if(wr)wr.scrollIntoView({behavior:"smooth",block:"center"});return}
- if(d.swap&&d.swap.split(":").length===4){var sw=d.swap.split(":"),se=entryAt(sw.slice(0,3).join(":")),sp=it(sw[3]),sb=keepDay(dayAt(sw),ro(sp.name)+" 바꿨어요");if(it(se.id).cat==="음식점")se.no=(se.no||[]).concat(se.id);delete se.alt;se.was=se.was||se.name;se.id=sp.id;se.name=sp.name;keep(sp.id);render();sb();return}
+ if(d.swap&&d.swap.split(":").length===4){var sw=d.swap.split(":"),se=entryAt(sw.slice(0,3).join(":")),sp=it(sw[3]),sb=keepDay(dayAt(sw),ro(sp.name)+" 바꿨어요");if(it(se.id).cat==="음식점")se.no=(se.no||[]).concat(se.id);delete se.alt;se.was=se.was||se.name;se.id=sp.id;se.name=sp.name;keep(sp.id);closeDrawer();render();sb();return}
  if(d.chk){S.from=t.closest(".lvmo")?"mo":"list";needLogin(function(){check(d.chk)});return}
  if(d.ldel){var la=d.ldel.split(":").map(Number),lt=S.trips[la[0]],ld=lt.alts[lt.cur].days[la[1]],le=ld[la[2]];ask("오늘 일정에서 삭제할까요?",kt(le.t)+", "+le.name,"삭제",function(){ld.splice(ld.indexOf(le),1);S.now=null;S.after=null;render();undoBar("일정에서 삭제했어요",function(){ld.push(le)})});return}
  if(d.addvisit){needLogin(function(){addVisit(d.addvisit)});return}

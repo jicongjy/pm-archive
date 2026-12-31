@@ -967,3 +967,12 @@ html body .app.app .hintro .hhow{margin:0 0 16px}
 .hcap{margin:0;font-size:13px;font-weight:700;line-height:1.45;color:#fff}.hcap span{display:block;font-weight:500;color:rgba(255,255,255,.82)}
 @media(max-width:760px){html body .app.app .hintro .htx{padding-bottom:22px}html body .app.app .hintro .hh{font-size:44px;margin-bottom:10px}}
 .mohint{margin:10px 0 0;font-size:13px;line-height:1.45;color:#5f5f5f}
+.mospare{flex-wrap:wrap}.mospare .spmore{flex:1 0 100%;min-height:44px}.spw{margin:0 0 4px;padding:0 16px}
+/* PC에서 여행 중 식당 목록은 가운데 창으로 */
+@media(min-width:761px){
+ #drawer:has([data-swap]){display:grid;place-items:center;position:fixed;inset:0;z-index:18;padding:24px;background:rgba(0,0,0,.4)}
+ #drawer:has([data-swap]) .dr{box-sizing:border-box;width:min(520px,100%);max-height:80vh;overflow:auto;background:#fff;border-radius:8px;padding:0 24px 20px}
+ #drawer:has([data-swap]) .drh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:20px 0 8px;background:#fff}.drh b{font-size:20px}.drh button{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:var(--soft);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+ #drawer .spl{list-style:none;margin:0;padding:0}#drawer .spl li{display:flex;align-items:center;gap:12px;padding:8px 0}#drawer .spl .ph{flex:none;width:64px;height:56px;border-radius:8px;background-size:cover;background-position:center;cursor:pointer}#drawer .spl .tx{flex:1;min-width:0;cursor:pointer}#drawer .spl .tx b,#drawer .spl .tx small{display:block}#drawer .spl .tx b{font-size:16px}#drawer .spl .tx small{font-size:13px;color:#5f5f5f}
+}
+.spw{padding:0!important}
