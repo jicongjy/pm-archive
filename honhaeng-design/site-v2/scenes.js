@@ -24,7 +24,7 @@ window.HH_NOW=function(cat,now,sun){var k=now>=sun?"night":sun-now<=60?"dusk":no
  else if(/산책|유적|레저|축제/.test(cat))h+=[[70,560],[250,430],[720,470],[850,600]].map(function(t){return ic(PINE,t[0],574-t[1]*.42,t[1],nt?"#2C3024":k==="dusk"?"#4F5A34":"#5F9E3E")}).join("");
  else h+=house(40,nt?"#6F7362":"#F6E6C6",nt?"#3F4236":"#A14B29","#FFE3A0")+house(640,nt?"#6F7362":"#FBF0DC",nt?"#3F4236":"#5F9E3E","#FFE3A0");
  if(nt)h+=[735].map(function(x){return'<circle cx="'+(x+4)+'" cy="200" r="120" fill="#FFECA0" opacity=".34"/><polygon points="'+(x-52)+',212 '+(x+62)+',212 '+(x+190)+',606 '+(x-180)+',606" fill="#FFF1B8" opacity=".28"/>'+ic(LAMP,x,352,500,"#23261C")}).join("");
- return{k:k,end:c[3],svg:'<svg viewBox="0 150 900 550" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+h+man(500,nt?"#fff":"#15170F")+'</svg>'}};
+ return{k:k,sky:c[0],end:c[3],svg:'<svg viewBox="0 150 900 550" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+h+man(500,nt?"#fff":"#15170F")+'</svg>'}};
 /* 일정의 해 지는 줄: 해가 산 너머로 반쯤 내려가고, 아래 땅 색이 그대로 밤 일정의 바탕이 된다 */
 window.HH_DUSK=function(){return'<svg viewBox="0 0 780 232" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="dsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3DC"/><stop offset=".55" stop-color="#F6C39A"/><stop offset="1" stop-color="#E88B5C"/></linearGradient></defs><rect width="780" height="232" fill="url(#dsk)"/><circle cx="560" cy="150" r="62" fill="#E2572B"/><path d="M0 190C120 150 230 176 330 168S470 128 560 152s150 8 220-14V232H0Z" fill="#7C7F55"/><path d="M0 214C160 186 300 206 440 196s230-2 340-12V232H0Z" fill="#2F3229"/>'+ic(LAMP,700,140,132,"#23261C")+ic(WALK,628,166,72,"#15170F")+'</svg>'};
 window.HH_ART=function(){return HH_NOW("음식점",720,1080).svg};
@@ -45,6 +45,24 @@ window.HH_BAG=function(ph){var h=r(0,-400,1200,700,"#FFD25E")+'<circle cx="890" 
  h+='<path d="M1040 236l98-36 8 20-98 36Z" fill="#3E5C9A"/><path d="M1142 209l20-8" stroke="#23261C" stroke-width="7" stroke-linecap="round"/>';
  h+='<g fill="none" stroke="#7F3717" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"><path d="M728 118c20-12 40-12 58 0M748 226c14-6 24-8 34-8M1040 112c-16-10-30-8-44 4M1032 238c-14-6-24-8-34-6"/></g>';
  return '<svg viewBox="'+(ph?'645 -270 510 570':'0 0 1200 300')+'" preserveAspectRatio="'+(ph?'xMidYMax':'xMaxYMid')+' slice" aria-hidden="true">'+h+'</svg>'};
+/* PC 시간표에서 해가 지는 띠 */
+window.HH_SUNBAND='<svg viewBox="0 0 320 26" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sbd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E88B5C"/><stop offset="1" stop-color="#2F3229"/></linearGradient></defs><rect width="320" height="26" fill="url(#sbd)"/></svg>';
+/* 탐색 중간 광고의 그림 */
+window.HH_ADART={
+ umb:'<svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-400" y="-400" width="1000" height="1000" fill="#C9E5EE"/><g transform="rotate(14 100 80)"><path d="M100 22v106c0 16-22 16-22 0" fill="none" stroke="#23261C" stroke-width="6" stroke-linecap="round"/><path d="M28 84a72 62 0 0 1 144 0c-8-9-28-9-36 0-8-9-28-9-36 0-8-9-28-9-36 0-8-9-28-9-36 0Z" fill="#E2572B"/><path d="M64 84c0-30 14-52 36-62 22 10 36 32 36 62-8-9-28-9-36 0-8-9-28-9-36 0Z" fill="#C9461F"/></g><g stroke="#3E5C9A" stroke-width="5" stroke-linecap="round"><path d="M20 22l-5 14M54 8l-5 14M182 30l-5 14M186 92l-5 14M14 104l-5 14"/></g></svg>',
+ cup:'<svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-400" y="-400" width="1000" height="1000" fill="#D7E8C4"/><ellipse cx="104" cy="150" rx="74" ry="7" fill="#A9C78C"/><rect x="52" y="34" width="50" height="114" rx="12" fill="#3E5C9A"/><rect x="58" y="14" width="38" height="24" rx="7" fill="#23261C"/><rect x="52" y="78" width="50" height="26" fill="#FFF7EA"/><path d="M122 108h42v24c0 10-7 16-16 16h-10c-9 0-16-6-16-16Z" fill="#E2572B"/><path d="M164 114h6c12 0 12 20 0 20h-7" fill="none" stroke="#E2572B" stroke-width="6"/><path d="M134 96c-6-8 6-12 0-20M150 96c-6-8 6-12 0-20" fill="none" stroke="#23261C" stroke-width="4" stroke-linecap="round"/></svg>',
+ bag:'<svg viewBox="710 10 360 288" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="0" y="-600" width="2000" height="1600" fill="#FFD25E"/><ellipse cx="890" cy="272" rx="112" ry="9" fill="#D9A62E"/><path d="M838 96c0-40 22-58 52-58s52 18 52 58" fill="none" stroke="#7F3717" stroke-width="13"/><path d="M792 132c0-38 30-54 98-54s98 16 98 54v116c0 16-10 24-26 24H818c-16 0-26-8-26-24Z" fill="#E2572B"/><path d="M792 142c0-44 32-64 98-64s98 20 98 64v10H792Z" fill="#A14B29"/><rect x="878" y="140" width="24" height="30" rx="6" fill="#FFF3E2"/><path d="M816 190h148v58c0 8-4 12-12 12H828c-8 0-12-4-12-12Z" fill="#C9461F"/></svg>'};
 window.HH_MARK='<svg viewBox="5 3.500 18 21.500" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="'+MARK+'"/></svg>';
 window.HH_WALK='<svg viewBox="40 14 154 220" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="'+WALK+'"/></svg>';
 })();
+/* 여행 중 '다녀옴' 도장: 빨간 인주로 찍은 자국. 날짜를 주면 큰 도장, 없으면 목록용 작은 도장 */
+window.HH_STAMPN=0;
+window.HH_STAMP=function(date){var n=++window.HH_STAMPN,c="#C9241C",big=!!date;
+ return'<svg class="dstamp'+(big?' big':'')+'" viewBox="0 0 120 120" aria-hidden="true"><defs>'
+ +'<filter id="ink'+n+'" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="'+(big?3.2:2)+'" result="d"/>'
+ +'<feTurbulence type="fractalNoise" baseFrequency="'+(big?'.55':'.3')+'" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 '+(big?'5.9':'6.6')+'" result="h"/><feComposite in="d" in2="h" operator="in"/></filter></defs>'
+ +'<g filter="url(#ink'+n+')" fill="none" stroke="'+c+'"><circle cx="60" cy="60" r="53" stroke-width="'+(big?6:7)+'"/>'
+ +(big?'<circle cx="60" cy="60" r="45.500" stroke-width="1.8"/><path d="M27 42h66M27 78h66" stroke-width="2"/>':'')
+ +'<g fill="'+c+'" stroke="none" text-anchor="middle" font-family="Pretendard,sans-serif" font-weight="800">'
+ +(big?'<text x="60" y="34" font-size="12.500" letter-spacing="2">혼행</text><text x="60" y="70" font-size="28" letter-spacing="-.5">다녀옴</text><text x="60" y="94" font-size="13">'+date+'</text>':'<text x="60" y="72" font-size="34" letter-spacing="-1.500">다녀옴</text>')
+ +'</g></g></svg>'};
