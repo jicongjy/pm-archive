@@ -24,7 +24,7 @@ const J={
   const c=await p.evaluate(()=>document.querySelector('.shelf.pick .pkhead').dataset.open);must(await p.evaluate(([c,t])=>window.HH_CARDS[c][1]===t,[c,pick.t]),'고른 카드와 다른 하루가 나옴 '+c+' '+pick.t);
   await p.locator('.shelf.pick .pkbox [data-deal], .shelf.pick [data-deal]').first().click();await p.waitForTimeout(700);must(await p.locator('.shelf.pick .pcd').count()>=5,'다시 뽑기가 카드를 안 깖');
   const n=await p.evaluate(()=>window.__S.trips.length);await hit(p,'.shelf.pick .btn[data-draw]');await see(p,'.shelf.pick .pkhead');await p.waitForTimeout(1800);await hit(p,'.shelf.pick .btn[data-plan]');await see(p,'.mkm');must(await p.evaluate(()=>window.__S.trips.length)===n,'물어보기 전에 일정이 생김');await hit(p,'.mkm [data-no]');must(await p.evaluate(()=>window.__S.trips.length)===n,'취소했는데 일정이 생김');
-  await hit(p,'.band');must(await p.evaluate(()=>window.__S.view)==='feed','띠배너가 탐색으로 안 감');await hit(p,'[data-rgopen]');must(await p.locator('[data-rg]').count()===6,'지역이 여섯 줄이 아님');await hit(p,'[data-rg="삼척"]');must(/삼척/.test(await p.innerText('.app'))&&!/공주,/.test(await p.innerText('.app')),'삼척만 안 나옴');
+  await hit(p,'.nb[data-rgset]');must(await p.evaluate(()=>window.__S.view)==='feed','띠배너가 탐색으로 안 감');await hit(p,'[data-rgopen]');must(await p.locator('[data-rg]').count()===6,'지역이 여섯 줄이 아님');await hit(p,'[data-rg="삼척"]');must(/삼척/.test(await p.innerText('.app'))&&!/공주,/.test(await p.innerText('.app')),'삼척만 안 나옴');
   await hit(p,'#menu [data-go="explore"]');await hit(p,'[data-worry="late"]');await w(p)},
  '일정이 있는 사람: 장소 담기, 검색, 일정에 넣기, 시간 고치기, 빼고 되돌리기':async p=>{
   await p.fill('#q','국밥');await w(p);must(await p.locator('.pcard').count()>0,'검색 결과 없음');
