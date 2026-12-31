@@ -652,8 +652,8 @@ html body .app.app .lvlist .lc.next{background:#F3F3F1}.lvlist .lc>time{flex:non
 .lst{flex:none;width:24px;height:24px;border-radius:50%;box-sizing:border-box;border:1.5px solid #cfcfca;font-style:normal;font-size:14px;font-weight:800;line-height:22px;text-align:center}.lc.done .lst{background:#8a8a87;border-color:#8a8a87;color:#fff}.lc.next .lst{border-color:#15170F;background:var(--now)}
 html body .app.app .lvlist .lc>input{width:96px;margin:0;flex:none}html body .app.app .lvlist .lx{flex:none;width:auto;height:auto;min-height:40px;padding:0 8px;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
 html body .app.app .lvwrap{border:0;background:#fff;box-shadow:0 2px 18px rgba(40,40,20,.12)}
-html body .app.app .lvgrid{grid-template-areas:"hd map" "mo map" "todo map" "alt map" "day map";grid-template-rows:auto auto auto auto 1fr}.lvgrid>.lvhead{grid-area:hd;min-width:0}.lvhead .lvbar{margin:0}.lvhead .lvwrap{margin:14px 0 0}@media(min-width:761px){.lvs{height:300px}}
-@media(max-width:900px){html body .app.app .lvgrid{grid-template-areas:"hd" "mo" "todo" "map" "alt" "day";grid-template-rows:none}}html body .app.app.phone .lvgrid{grid-template-areas:"hd" "mo" "todo" "map" "alt" "day";grid-template-rows:none}
+html body .app.app .lvgrid{grid-template-areas:"hd map" "mo map" "alt map" "day map" "todo map";grid-template-rows:auto auto auto auto 1fr}.lvgrid>.lvhead{grid-area:hd;min-width:0}.lvhead .lvbar{margin:0}.lvhead .lvwrap{margin:14px 0 0}@media(min-width:761px){.lvs{height:300px}}
+@media(max-width:900px){html body .app.app .lvgrid{grid-template-areas:"hd" "mo" "alt" "day" "map" "todo";grid-template-rows:none}}html body .app.app.phone .lvgrid{grid-template-areas:"hd" "mo" "alt" "day" "map" "todo";grid-template-rows:none}
 /* 색 규칙(tools/check.js가 검사한다)
    1. 화면은 검정, 회색, 흰색이다. 다녀온 곳은 회색, 삭제도 검정이다.
    2. 연두(--now)는 "지금 할 한 가지"만. 한 화면에 한 가지 일에만 쓴다: 홈의 하루 뽑기 카드, 여행 중의 다음 갈 곳(단추, 지도, 진행, 순서표).
@@ -966,3 +966,4 @@ html body .app.app .hintro .hhow{margin:0 0 16px}
 .hnow{display:flex;align-items:center;gap:14px;min-height:48px}html body .app.app .hintro .hnow .hgo{margin:0}
 .hcap{margin:0;font-size:13px;font-weight:700;line-height:1.45;color:#fff}.hcap span{display:block;font-weight:500;color:rgba(255,255,255,.82)}
 @media(max-width:760px){html body .app.app .hintro .htx{padding-bottom:22px}html body .app.app .hintro .hh{font-size:44px;margin-bottom:10px}}
+.mohint{margin:10px 0 0;font-size:13px;line-height:1.45;color:#5f5f5f}

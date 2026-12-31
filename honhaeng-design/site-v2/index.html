@@ -872,16 +872,19 @@ function liveCard(){
  var t=S.trips[i],k=dayOf(t),stops=byTime(t.alts[t.cur].days[k]).filter(isStop),e=nextOf(stops),x=e&&it(e.id),q=stops.indexOf(e),prev=e&&q>0&&stops[q-1].id?it(stops[q-1].id):null;
  if(!e)return'<button class="liveend" data-go="live"><span>'+esc(t.name)+', 오늘 일정이 끝났어요</span><i>›</i></button>';
  return'<section class="livecard strip"><span class="live">여행 중</span><div><small>'+esc(t.name)+', '+(k+1)+'일차</small><b>'+(e?'다음은 '+kt(e.t)+', '+esc(x.name)+(prev?'<em>'+far(prev,x)+'</em>':''):'오늘 일정이 끝났어요')+'</b></div>'+(e?'<a class="btn line sm" target="_blank" rel="noopener" href="'+mapUrl(x)+'">길찾기</a>':'')+'<button class="btn sm" data-go="live">오늘 일정 열기</button></section>'}
-/* 오늘의 할 일: 오늘 일정에 있는 곳 하나를 골라 그곳에서 할 만한 작은 일을 하나만 낸다 */
-var MISSION={"음식점":[["제일 맛있는 것을 끝까지 남겨 두기. 뺏어 갈 사람이 없어요","끝까지 남긴 것"],["첫 숟갈은 눈 감고 먹기","첫 숟갈 맛"],["맛을 딱 네 글자로 말해 보기","네 글자 맛 평가"],["다음에 여기 데려올 사람 한 명 떠올리기","다음에 데려올 사람"]],"카페":[["제일 좋은 자리에 앉기. 양보할 일행이 없어요","내가 고른 자리"],["오늘 여행에 영화 제목 붙이기","오늘의 영화 제목"],["음료가 나올 때까지 휴대폰 안 보기","그동안 본 것"],["오늘 제일 웃겼던 일 떠올리기","제일 웃겼던 일"]],"산책":[["갈림길이 나오면 그냥 끌리는 쪽으로 가기","내가 고른 쪽"],["이 길의 주제곡 정하기","이 길의 주제곡"],["마음에 드는 자리에 내 맘대로 이름 붙이기","내가 붙인 이름"],["하나도 안 급한 사람처럼 걷기","천천히 걷다 본 것"]],"유적":[["왕처럼 뒷짐 지고 걷기","왕으로서 한마디"],["100년 뒤 안내판에 적힐 내 소개 짓기","100년 뒤 안내판"],["그때 여기 살았다면 내 직업 정하기","그때 내 직업"],["옛날에도 똑같이 있었을 것 하나 찾기","옛날에도 있었을 것"]],"전시":[["하나만 집에 가져간다면 무엇일지 고르기","집에 가져갈 것"],["나를 제일 닮은 것 찾기","나를 닮은 것"],["제목을 보기 전에 내 맘대로 제목 붙이기","내가 붙인 제목"],["오늘의 1등 뽑기","오늘의 1등"]],"책방":[["아무 책이나 펴서 처음 보이는 문장을 오늘의 운세로 삼기","오늘의 운세"],["제일 웃긴 책 제목 찾기","제일 웃긴 책 제목"],["표지만 보고 한 권 고르기","표지만 보고 고른 책"],["내 얘기 같은 책 제목 찾기","내 얘기 같은 책"]],"시장":[["제일 맛있어 보이는 것 앞에서 멈추기","나를 멈춘 것"],["1등 간판 뽑기","1등 간판"],["제일 많이 들리는 말 찾기","제일 많이 들은 말"],["이름 모르는 것 하나 찾기","끝내 모르는 것"]],"소품":[["쓸모는 없는데 웃긴 것 찾기","쓸모없고 웃긴 것"],["친구를 닮은 물건 찾기","누구를 닮은 무엇"],["내 방에 절대 안 어울릴 것 고르기","내 방에 안 어울릴 것"],["나에게 줄 상 하나 고르기","나에게 준 상"]],"간식":[["제일 못생긴 것으로 고르기","제일 못생긴 간식"],["한 개 더 살지 3초 안에 정하기","3초 만에 내린 결정"],["첫 입에 점수 매기기","첫 입 점수"],["맛을 소리로 표현하기","소리로 말한 맛"]],"레저":[["끝나고 나에게 상 주기","오늘 받은 상"],["아무도 안 세는 나만의 기록 세우기","나만의 기록"],["하기 전과 하고 난 뒤 기분을 한 낱말로 말하기","하기 전, 하고 난 뒤"]],"etc":[["오늘 여행에 영화 제목 붙이기","오늘의 영화 제목"],["지금 여기에 어울리는 주제곡 정하기","여기의 주제곡"],["오늘 제일 웃겼던 일 떠올리기","제일 웃겼던 일"]]};
+/* 혼자 해 보는 놀이: 다음에 갈 곳에서 할 만한 작은 일을 하나만 낸다. 열어 본 놀이는 다음 곳으로 넘어가도 남는다.
+   테스트에서 5명 중 3명이 할 일로 헷갈려 맨 아래에 둔다(2026-12-31) */
+var MISSION={"음식점":[["제일 맛있는 것을 끝까지 남겨 두기. 뺏어 갈 사람이 없어요","끝까지 남긴 것"],["첫 숟갈은 눈 감고 먹기","첫 숟갈 맛"],["맛을 딱 네 글자로 말해 보기","네 글자 맛 평가"],["다음에 여기 데려올 사람 한 명 떠올리기","다음에 데려올 사람"]],"카페":[["제일 좋은 자리에 앉기. 양보할 일행이 없어요","내가 고른 자리"],["오늘 여행에 영화 제목 붙이기","오늘의 영화 제목"],["음료가 나올 때까지 휴대폰 안 보기","그동안 본 것"],["오늘 제일 웃겼던 일 떠올리기","제일 웃겼던 일"]],"산책":[["갈림길이 나오면 그냥 끌리는 쪽으로 가기","내가 고른 쪽"],["이 길의 주제곡 정하기","이 길의 주제곡"],["마음에 드는 자리에 내 맘대로 이름 붙이기","내가 붙인 이름"],["하나도 안 급한 사람처럼 걷기","천천히 걷다 본 것"]],"유적":[["왕처럼 뒷짐 지고 걷기","왕으로서 한마디"],["100년 뒤 안내판에 적힐 내 소개 짓기","100년 뒤 안내판"],["그때 여기 살았다면 내 직업 정하기","그때 내 직업"],["옛날에도 똑같이 있었을 것 하나 찾기","옛날에도 있었을 것"]],"전시":[["하나만 집에 가져간다면 무엇일지 고르기","집에 가져갈 것"],["나를 제일 닮은 것 찾기","나를 닮은 것"],["제목을 보기 전에 내 맘대로 제목 붙이기","내가 붙인 제목"],["오늘 본 것 중에 1등 하나 고르기","오늘의 1등"]],"책방":[["아무 책이나 펴서 처음 보이는 문장을 오늘의 운세로 삼기","오늘의 운세"],["제일 웃긴 책 제목 찾기","제일 웃긴 책 제목"],["표지만 보고 한 권 고르기","표지만 보고 고른 책"],["내 얘기 같은 책 제목 찾기","내 얘기 같은 책"]],"시장":[["제일 맛있어 보이는 것 앞에서 멈추기","나를 멈춘 것"],["1등 간판 뽑기","1등 간판"],["제일 많이 들리는 말 찾기","제일 많이 들은 말"],["이름 모르는 것 하나 찾기","끝내 모르는 것"]],"소품":[["쓸모는 없는데 웃긴 것 찾기","쓸모없고 웃긴 것"],["친구를 닮은 물건 찾기","누구를 닮은 무엇"],["내 방에 절대 안 어울릴 것 고르기","내 방에 안 어울릴 것"],["나에게 줄 상 하나 고르기","나에게 준 상"]],"간식":[["제일 못생긴 것으로 고르기","제일 못생긴 간식"],["한 개 더 살지 3초 안에 정하기","3초 만에 내린 결정"],["첫 입에 점수 매기기","첫 입 점수"],["맛을 소리로 표현하기","소리로 말한 맛"]],"레저":[["끝나고 나에게 상 주기","오늘 받은 상"],["아무도 안 세는 나만의 기록 세우기","나만의 기록"],["하기 전과 하고 난 뒤 기분을 한 낱말로 말하기","하기 전, 하고 난 뒤"]],"etc":[["오늘 여행에 영화 제목 붙이기","오늘의 영화 제목"],["지금 여기에 어울리는 주제곡 정하기","여기의 주제곡"],["오늘 제일 웃겼던 일 떠올리기","제일 웃겼던 일"]]};
 function todoOf(t,k,stops,skip){
- var l=stops.filter(function(v){return v.id});if(!l.length)return null;
+ var l=stops.filter(function(v){return v.id}),next=nextOf(stops);if(!l.length)return null;
  var all=t.todo=t.todo||{},m=all[k],e=m&&l.filter(function(v){return v.k===m.k&&v.id===m.id})[0];
- if(!e||skip){var n=m&&skip?m.n+1:dateOf(0).getDate();e=l[n%l.length];var w=MISSION[it(e.id).cat]||MISSION.etc,c=w[Math.floor(n/l.length)%w.length];m=all[k]={k:e.k,id:e.id,n:n,t:c[0],q:c[1],done:false}}
+ if(!e||skip||!m.open&&!m.done&&e!==next){
+  if(!skip||!e)e=next;if(!e)return null;
+  var n=m&&skip?m.n+1:dateOf(0).getDate(),w=MISSION[it(e.id).cat]||MISSION.etc,c=w[n%w.length];m=all[k]={k:e.k,id:e.id,n:n,t:c[0],q:c[1],open:!!skip,done:false}}
  return{m:m,e:e,text:m.t}}
 function todoCard(t,i,k,stops){
  var d=todoOf(t,k,stops);if(!d)return"";
- return'<div class="lvtodo'+(d.m.done?' done':'')+'"><small>오늘의 할 일, '+esc(d.e.name)+'에서</small>'+(d.m.open||d.m.done?'<b>'+d.text+'</b>':'<div class="scbox"><b aria-hidden="true">'+d.text+'</b><canvas data-scratch="1" aria-hidden="true"></canvas></div><button class="linkbtn" data-todo="open">긁지 않고 보기</button>')+(d.m.done?'<i class="tdst" aria-hidden="true">했음</i><p><button class="linkbtn" data-todo="undo">취소</button></p>':!d.m.open?'':'<div class="tdact"><button class="btn sm" data-todo="done">했어요</button><button class="linkbtn" data-todo="next">다른 걸로 바꾸기</button></div>')+'</div>'}
+ return'<div class="lvtodo'+(d.m.done?' done':'')+'"><small>혼자 해 보는 놀이, '+esc(d.e.name)+'에서</small>'+(d.m.open||d.m.done?'<b>'+d.text+'</b>':'<div class="scbox"><b aria-hidden="true">'+d.text+'</b><canvas data-scratch="1" aria-hidden="true"></canvas></div><button class="linkbtn" data-todo="open">긁지 않고 보기</button>')+(d.m.done?'<i class="tdst" aria-hidden="true">했음</i><p><button class="linkbtn" data-todo="undo">취소</button></p>':!d.m.open?'':'<div class="tdact"><button class="btn sm" data-todo="done">했어요</button><button class="linkbtn" data-todo="next">다른 걸로 바꾸기</button></div>')+'</div>'}
 document.addEventListener("click",function(ev){var b=ev.target.closest("[data-todo]");if(!b)return;var i=liveTrip();if(i<0)return;
  var t=S.trips[i],k=dayOf(t),stops=byTime(t.alts[t.cur].days[k]).filter(isStop),v=b.dataset.todo,d=todoOf(t,k,stops,v==="next");if(v==="open")d.m.open=true;else if(v!=="next")d.m.done=v==="done";if(v==="done")track("todo_done");render()});
 /* 은색 칸을 반쯤 긁으면 할 일이 나온다 */
@@ -957,7 +960,6 @@ else h+=untilNow(t,k,next);
  var aft=S.after&&entryAt(S.after),ax=S.from==="mo"&&aft&&aft.visit&&aft.id&&it(aft.id),mp=x?momentPanel(x,sel,key(sel),stops):"";
  if(ax&&mp)mp=mp.slice(0,-6)+'<div class="lrv lrvtop'+(S.stamp===S.after?' stamped':'')+'">'+HH_STAMP(function(d){return d.getFullYear()%100+'.'+(d.getMonth()+1)+'.'+d.getDate()}(new Date))+'<p>'+esc(ax.name)+' 방문을 기록했어요</p><button class="qclose" data-qdone="1" aria-label="닫기">✕</button>'+quickBox(ax,S.after)+'</div></div>';
  h+=mp;
- h+=todoCard(t,i,k,stops);
  if(x&&!sel.visit&&x.cat!=="음식점"){var alts=nearOf(x,raw,sel);
   if(alts.length)h+='<div class="lvalt"><h3>다른 곳으로 바꾸려면</h3><ul>'+alts.map(function(p){return'<li><button class="aname" data-open="'+p.id+'"><b>'+esc(p.name)+'</b><small>'+far(x,p)+', '+esc(p.info.menu||p.cat)+'</small></button><button class="btn line sm" data-swap="'+key(sel)+':'+p.id+'">바꾸기</button></li>'}).join("")+'</ul></div>'}
  h+='<div class="lvday'+(S.ledit?' edit':'')+'"><div class="lvdh"><h3>오늘 일정</h3>'+(n?'<button class="linkbtn" data-ledit="1">'+(S.ledit?'다 고쳤어요':'일정 고치기')+'</button>':'')+'</div>'+(S.ledit?'<p class="lvhint">≡를 끌면 순서가 바뀌어요</p>':'')+'<ol class="lvlist">';
@@ -968,7 +970,7 @@ else h+=untilNow(t,k,next);
    +(S.ledit&&!v.visit?'<span class="lh" title="끌어서 순서 바꾸기">≡</span><input type="time" step="600" value="'+hm(v.t)+'" data-ltime="'+key(v)+'" aria-label="'+esc(v.name)+' 시간">':'<time>'+hm(v.t)+'</time>')
    +(p?'<button class="lgo" data-now="'+v.k+'"><b>'+esc(v.name)+'</b><small>'+sub+'</small></button>':'<div class="lgo"><b>'+(stop?'':icon(iconOf(v)))+esc(v.name)+'</b>'+etcInfo(v,key(v))+'</div>')
    +(S.ledit&&!v.visit?'<button class="lx" data-ldel="'+key(v)+'" aria-label="'+esc(v.name)+' 삭제">삭제</button>':stop?(p?(v.visit?HH_STAMP():'<i class="lst" aria-hidden="true"></i>'):'<button class="ck'+(v.visit?' on':'')+'" data-chk="'+key(v)+'" aria-pressed="'+!!v.visit+'">'+(v.visit?'취소':'다녀왔어요')+'</button>'):'')+'</li>'});
- h+='</ol><div class="lvfoot"><button class="btn line" data-addvisit="'+i+':'+k+'">＋ 장소 추가</button>'+(next&&!S.wrap?'<button class="btn line" data-wrap="1">'+(stops.some(function(e){return e.visit})?"마무리하고 포스터 만들기":"오늘 마무리하기")+'</button>':'')+'</div></div></div></div>';
+ h+='</ol><div class="lvfoot"><button class="btn line" data-addvisit="'+i+':'+k+'">＋ 장소 추가</button>'+(next&&!S.wrap?'<button class="btn line" data-wrap="1">'+(stops.some(function(e){return e.visit})?"마무리하고 포스터 만들기":"오늘 마무리하기")+'</button>':'')+'</div></div>'+todoCard(t,i,k,stops)+'</div></div>';
  return h}
 /* 근처의 다른 곳: 오늘 일정에 없고 그 시간에 여는 곳, 같은 종류 먼저, 가까운 순 */
 function nearOf(x,day,e){
@@ -1013,9 +1015,9 @@ function momentPanel(x,e,key,stops){
  var h='<div class="lvmo"><div class="mobody">';
  if(e.visit)return h+'<p class="modone">✓ 방문한 곳이에요</p><h3>'+esc(x.name)+'</h3><div class="moacts"><button class="btn line" data-chk="'+key+'">다녀온 표시 취소</button><button class="btn line" data-review="'+x.id+'">후기 쓰기</button></div></div></div>';
  var row=function(l,v){return v?'<dt>'+l+'</dt><dd>'+esc(v)+'</dd>':''};
- h+='<div class="mohead"><div><small>'+kt(e.t)+'에 가요</small><h3>'+esc(x.name)+'</h3></div>'+(prev?'<p>'+far(prev,x)+'</p>':'')+'</div>';
+ h+='<div class="mohead"><div><small>'+(e===nextOf(stops)?'다음에 갈 곳, '+kt(e.t):kt(e.t)+'에 가요')+'</small><h3>'+esc(x.name)+'</h3></div>'+(prev?'<p>'+far(prev,x)+'</p>':'')+'</div>';
  h+='<dl class="mofacts">'+row("영업",todayHours(x))+row("대표",x.info.menu)+row("주소",x.info.addr)+'</dl>';
- h+='<div class="moacts"><a class="btn line" target="_blank" rel="noopener" href="'+mapUrl(x)+'">길찾기</a><button class="btn" data-chk="'+key+'">다녀왔어요</button></div>'+spareNow(x,e,key);
+ h+='<div class="moacts"><a class="btn line" target="_blank" rel="noopener" href="'+mapUrl(x)+'">길찾기</a><button class="btn" data-chk="'+key+'">다녀왔어요</button></div><p class="mohint">다녀온 뒤에 누르면 다음 갈 곳이 나와요</p>'+spareNow(x,e,key);
  return h+'</div></div>'}
 /* 식당 앞에서: 미리 정한 대신 갈 곳으로 한 번에 바꾼다 */
 function spareNow(x,e,key){if(x.cat!=="음식점")return"";var a=key.split(":"),p=spareOf(e,dayAt(a),0);
