@@ -10,3 +10,6 @@ window.HH_GA4_ID="G-LFPG4V57DS";
 window.HH_CLARITY_ID="1017hx1j4zm";
 /* "여행 중"의 "여행 날 화면 미리 보기" 단추. 지인 테스트 동안만 켜고, 정식으로 열 때 false로 바꾼다 */
 window.HH_TRY_LIVE=true;
+/* 로그인. false 끔, "test" 주소 뒤에 ?login=1을 붙여 연 기기에서만 켬(?login=0이면 다시 끔), true 모두에게 켬.
+   약관의 운영자 이름과 연락처를 채우고 법률 검토를 마치기 전에는 true로 바꾸지 않는다 */
+window.HH_LOGIN="test";
