@@ -959,3 +959,10 @@ html body .app.app .wx{position:absolute;right:14px;top:14px;z-index:3;width:44p
 @media(max-width:760px){html body .app.app .shelf.went .wn{flex:0 0 64%}html body .app.app .shelf.went .rail2{gap:12px}html body .app.app .went .wgr{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.wgr .wq{font-size:14px}
  html body .app.app .shade:has(>.wmod){padding:0;align-items:stretch}html body .app.app .shade>.modal.wmod{display:block;width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0;overflow:auto}.wr{padding:20px 16px 0}.wfoot{position:sticky;bottom:0;padding:12px 0 calc(16px + env(safe-area-inset-bottom))}
  html body .app.app .wx{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top))}}
+
+/* 설문 반영(2026-12-31): 첫 화면 큰 문구, 저장 안내, 여행 중 식당 고르기 */
+html body .app.app .hintro .htx{height:auto;padding-bottom:20px}
+html body .app.app .hintro .hhow{margin:0 0 16px}
+.hnow{display:flex;align-items:center;gap:14px;min-height:48px}html body .app.app .hintro .hnow .hgo{margin:0}
+.hcap{margin:0;font-size:13px;font-weight:700;line-height:1.45;color:#fff}.hcap span{display:block;font-weight:500;color:rgba(255,255,255,.82)}
+@media(max-width:760px){html body .app.app .hintro .htx{padding-bottom:22px}html body .app.app .hintro .hh{font-size:44px;margin-bottom:10px}}

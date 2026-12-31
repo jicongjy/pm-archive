@@ -1841,9 +1841,9 @@ function feedAd(n){var a=FEEDAD[n%FEEDAD.length];return'<button class="fad fad-'
 function withAds(l,draw,from){var h="";for(var i=0;i<l.length;i+=12)h+=draw(l.slice(i,i+12))+(i+12<l.length?feedAd(from+i/12):"");return h}
 /* 걱정은 분류 이름이 아니라 속마음으로 적고, 답은 자료로 말할 수 있는 것만 적는다 */
 var WORRY=[["meal","1인분도<br>되나?",FOUND.meal],["stay","오래 앉아 있을<br>데 있나?",FOUND.stay],["late","해 지면<br>어디 가지?",FOUND.late]];
-/* 첫 화면: 사진과 큰 문구만 옆으로 넘어가고, 약속 문구와 여행지 단추는 제자리에 있다. 읽는 중에 바뀌지 않게 저절로 넘기지 않는다.
-   문구는 감상이 아니라 그곳에 가면 무엇이 있는지를 적는다. 다른 여행지에 붙여도 말이 되면 다시 쓴다.
-   글자를 올려도 되는 사진(공공누리 1유형)만 쓴다. [파일, 찍은 곳, 휴대폰에서 보일 위치, PC에서 보일 위치, 문구] */
+/* 첫 화면: 무엇을 하는 곳인지가 가장 크게 보이고, 사진만 옆으로 넘어간다. 사진이 바뀌면 단추와 사진 설명이 따라 바뀐다. 저절로 넘기지 않는다.
+   테스트에서 5명 중 4명이 일반 여행 사이트로 이해해 큰 문구를 풍경에서 "혼자 떠나는 소도시 여행"으로 바꿨다(2026-12-31).
+   글자를 올려도 되는 사진(공공누리 1유형)만 쓴다. [파일, 찍은 곳, 휴대폰에서 보일 위치, PC에서 보일 위치, 사진 설명] */
 var HS={hadong:["하동 송림공원","41% 50%","50% 78%","섬진강 옆<br>소나무 숲"],hadong2:["하동 편백자연휴양림","30% 50%","50% 55%","편백나무 숲길이<br>있는 휴양림"],hadong3:["하동 목도공원","72% 50%","50% 60%","섬진강을 따라<br>걷는 산책로"],
  gongju:["공주 불장골 저수지","38% 50%","50% 45%","단풍이 비치는<br>저수지"],gongju2:["공주 유구색동수국정원","50% 50%","50% 70%","수국 사이로<br>걷는 정원"],gongju3:["공주 동월계곡","50% 50%","50% 50%","숲 그늘이 있는<br>작은 계곡"],
  cheongdo:["청도 유등연지","50% 50%","50% 72%","연잎으로 덮인<br>큰 연못"],cheongdo2:["청도 자계서원, 미리 연락하고 가세요","78% 50%","50% 45%","큰 은행나무가<br>있는 서원"],cheongdo3:["청도읍성","72% 50%","50% 70%","성벽을 따라<br>걷는 옛 읍성"],
@@ -1851,11 +1851,12 @@ var HS={hadong:["하동 송림공원","41% 50%","50% 78%","섬진강 옆<br>소�
  yeongwol:["영월 서강","20% 50%","50% 45%","절벽 아래로<br>휘어 도는 강"],yeongwol2:["영월 한반도지형","48% 50%","50% 55%","한반도를 닮은<br>강가 지형"],yeongwol3:["영월 섶다리 마을","45% 50%","50% 50%","나무와 흙으로<br>놓은 다리"]};
 var HERO={"전체":["hadong","gongju","samcheok","yeongwol","cheongdo"],"하동":["hadong","hadong2","hadong3"],"공주":["gongju","gongju2","gongju3"],"청도":["cheongdo","cheongdo2","cheongdo3"],"삼척":["samcheok","samcheok2","samcheok3"],"영월":["yeongwol","yeongwol2","yeongwol3"]},HI=0;
 function heroes(){return HERO["전체"]}
+function heroCap(i){var v=HS[heroes()[i]],g=v[0].split(" ")[0].replace(/읍성$/,"");return'<button class="hgo" data-rgset="'+g+'">'+g+' 둘러보기</button><p class="hcap">'+v[0]+'<span>'+v[3].replace("<br>"," ")+'</span></p>'}
 function homeIntro(){var l=heroes();if(HI>=l.length)HI=0;
- return'<div class="hintro"><div class="hrail" tabindex="0" role="group" aria-label="풍경 '+l.length+'장, 옆으로 넘겨 보기">'+l.map(function(f,i){var v=HS[f];return'<div class="hsl"><img class="hpic" '+(i<=HI+1?'src':'data-src')+'="assets/hero/'+f+'.jpg" alt="'+v[0]+'" style="--p:'+v[1]+';--q:'+v[2]+'"><'+(i?'h2':'h1')+' class="hh"><small>'+v[0]+'</small>'+v[3]+'</'+(i?'h2':'h1')+'>'+'<button class="hgo" data-rgset="'+v[0].split(" ")[0]+'">'+v[0].split(" ")[0]+' 둘러보기</button>'+'</div>'}).join("")+'</div>'
-  +'<div class="htx"><p class="hhow">혼자 가도 괜찮은지, 가기 전에 알려 드려요</p><div class="hft"><small class="hby">사진: 한국관광공사</small><button class="harr" data-hero="-1" aria-label="앞 풍경">‹</button><span class="hdots" aria-hidden="true">'+l.map(function(_,i){return'<i'+(i===HI?' class="on"':'')+'></i>'}).join("")+'</span><button class="harr" data-hero="1" aria-label="다음 풍경">›</button></div></div></div>'}
+ return'<div class="hintro"><div class="hrail" tabindex="0" role="group" aria-label="풍경 '+l.length+'장, 옆으로 넘겨 보기">'+l.map(function(f,i){var v=HS[f];return'<div class="hsl"><img class="hpic" '+(i<=HI+1?'src':'data-src')+'="assets/hero/'+f+'.jpg" alt="'+v[0]+'" style="--p:'+v[1]+';--q:'+v[2]+'"></div>'}).join("")+'</div>'
+  +'<div class="htx"><h1 class="hh">혼자 떠나는<br>소도시 여행</h1><p class="hhow">혼자 가도 괜찮은지, 가기 전에 알려 드려요</p><div class="hnow">'+heroCap(HI)+'</div><div class="hft"><small class="hby">사진: 한국관광공사</small><button class="harr" data-hero="-1" aria-label="앞 풍경">‹</button><span class="hdots" aria-hidden="true">'+l.map(function(_,i){return'<i'+(i===HI?' class="on"':'')+'></i>'}).join("")+'</span><button class="harr" data-hero="1" aria-label="다음 풍경">›</button></div></div></div>'}
 function heroAt(el){var l=heroes(),i=Math.max(0,Math.min(l.length-1,Math.round(el.scrollLeft/(el.clientWidth||1))));[].slice.call(el.querySelectorAll("img[data-src]")).forEach(function(m){if([].indexOf.call(el.children,m.parentNode)<=i+1){m.src=m.dataset.src;m.removeAttribute("data-src")}});
- if(i===HI)return;HI=i;var b=el.parentNode;[].forEach.call(b.querySelectorAll(".hdots i"),function(d,k){d.className=k===i?"on":""})}
+ if(i===HI)return;HI=i;var b=el.parentNode;[].forEach.call(b.querySelectorAll(".hdots i"),function(d,k){d.className=k===i?"on":""});b.querySelector(".hnow").innerHTML=heroCap(i)}
 document.addEventListener("scroll",function(e){var t=e.target;if(t.classList&&t.classList.contains("hrail"))heroAt(t);},true);
 document.addEventListener("click",function(ev){var t=ev.target.closest("[data-hero]");if(!t)return;var r=document.querySelector(".hrail"),n=heroes().length;r.scrollTo({left:((HI+ +t.dataset.hero+n)%n)*r.clientWidth,behavior:"smooth"})});
 /* 걱정 카드: 뽑기 카드와 같은 방식(단색 바탕에 먹색 표시 하나). 답은 지금 고른 지역에 실제로 몇 곳 있는지로 한다. 어두운 카드는 밤이라는 뜻 */
