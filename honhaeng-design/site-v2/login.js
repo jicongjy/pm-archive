@@ -91,11 +91,13 @@ function start(){
 /* 인터넷이 끊겼거나 저장소가 답하지 않을 때. 기기에는 계속 저장되고 있으니 조금 뒤 다시 한다 */
 function later(){if(frozen)return;st="in";pend=true;api.render();clearTimeout(retry);retry=setTimeout(function(){sync()},30000)}
 function enter(u){
- user=u;return sb.from("profiles").select("id,age_confirmed_at,terms_agreed_at").eq("id",u.id).then(ok).then(function(l){
+ user=u;prof=null;return sb.from("profiles").select("id,age_confirmed_at,terms_agreed_at").eq("id",u.id).then(ok).then(function(l){
   if(!l.length)return gone();prof=l[0];
   if(!prof.age_confirmed_at||!prof.terms_agreed_at){st="join";api.render();joinPage();return}
   return ready()})}
-function gone(){api.toast("계정을 찾을 수 없어요. 다시 로그인해 주세요");H.meta=null;api.save();return quit()}
+function gone(){api.toast("계정을 찾을 수 없어요. 다시 로그인해 주세요");if(H.meta)H.meta.gone=true;api.save();return quit()}
+/* 지금 로그인한 사람과 이 기기에 맞춰 둔 계정이 같은지. 확인되기 전에는 계정에 올리거나 지우지 않는다 */
+function sure(){return!!(user&&prof&&H.meta&&H.meta.uid===user.id)}
 /* 로그인만 푼다. 기기의 여행은 그대로 둔다 */
 function quit(){
  user=prof=null;pend=false;st=H.meta?"lapsed":"out";
@@ -106,9 +108,9 @@ function ready(){
  var m=H.meta;
  if(m&&m.uid!==user.id){
   var fresh=function(){api.set([],[]);H.meta=null;return ready()};
-  if(!dirty())return fresh();
+  if(!dirty()&&!m.gone)return fresh();
   st="join";api.render();
-  return box("이 기기에 다른 계정의 여행이 있어요","<p class=\"small\">그 계정에 저장하지 못한 내용이 있어요. 계속하면 이 기기에서 지워져요.</p>",[["no","로그인 취소",1],["yes","지우고 계속"]],function(v){if(v==="yes")fresh();else quit()})}
+  return box("이 기기에 다른 계정의 여행이 있어요","<p class=\"small\">계정에 저장되어 있지 않은 내용이 있어요. 계속하면 이 기기에서 지워져요.</p>",[["no","로그인 취소",1],["yes","지우고 계속"]],function(v){if(v==="yes")fresh();else quit()})}
  if(!m)H.meta={uid:user.id,trips:{},saved:[],skip:{}};
  st="in";api.save();api.render();sync()}
 
@@ -125,7 +127,7 @@ function run(){
  var uid;
  return lib().then(function(){return sb.auth.getSession()}).then(function(r){
   if(!r.data.session){if(ls.get(AUTH))throw new Error("offline");st=H.meta?"lapsed":"out";user=null;api.render();return}
-  if(!user||!H.meta)return enter(r.data.session.user);
+  if(!sure()||user.id!==r.data.session.user.id)return enter(r.data.session.user);
   uid=user.id;
   return Promise.all([sb.from("profiles").select("id").eq("id",uid).then(ok),sb.from("saved_places").select("place_id").eq("user_id",uid).then(ok),
    sb.from("trips").select("id,name,start_date,day_count,selected_plan,extra,saved_at,plans(slot,extra,plan_items(day_no,start_min,duration_min,kind,place_id,custom_name,details))").eq("user_id",uid).order("created_at").then(ok)]).then(function(v){
@@ -185,11 +187,11 @@ function outNow(){
 function byePage(){
  page("회원탈퇴",'<h2>탈퇴하기 전에<br>확인해 주세요</h2><ul class="hhp-dot"><li>계정과 담은 곳, 여행, 일정이 모두 삭제됩니다.</li><li>이 기기에 남긴 후기도 삭제됩니다.</li><li>삭제한 내용은 복구할 수 없습니다.</li></ul><label class="hhl-c"><input type="checkbox" data-must><span>안내 사항을 모두 확인했습니다</span></label>',[["back","취소",1],["yes","탈퇴하기"]],function(v,done){
   if(v!=="yes")return;done(false);hold=true;clearTimeout(timer);clearTimeout(retry);
-  (busy||Promise.resolve()).then(function(){return lib()}).then(function(){return sb.rpc("delete_my_account")}).then(ok).then(function(){ss.set(BACK,JSON.stringify({toast:"탈퇴가 완료되었어요"}));return leave(true)}).catch(function(){hold=false;done("탈퇴하지 못했어요. 잠시 후 다시 시도해 주세요")});return false})}
+  (busy||Promise.resolve()).then(function(){return lib()}).then(function(){if(!sure())throw new Error("unsure");return sb.rpc("delete_my_account")}).then(ok).then(function(){ss.set(BACK,JSON.stringify({toast:"탈퇴가 완료되었어요"}));return leave(true)}).catch(function(){hold=false;done("탈퇴하지 못했어요. 잠시 후 다시 시도해 주세요")});return false})}
 /* "저장한 내용 모두 지우기": 로그인했으면 계정에 있는 것부터 지운다. 못 지우면 기기 것도 그대로 둔다 */
 function wipe(){
  if(!H.inside())return Promise.resolve();
- if(!user||!sb)return Promise.reject(new Error("offline"));
+ if(!sure()||!sb)return Promise.reject(new Error("offline"));
  hold=true;clearTimeout(timer);clearTimeout(retry);
  return(busy||Promise.resolve()).then(function(){return sb.from("trips").delete().eq("user_id",user.id).then(ok)}).then(function(){return sb.from("saved_places").delete().eq("user_id",user.id).then(ok)}).catch(function(e){hold=false;throw e})}
 

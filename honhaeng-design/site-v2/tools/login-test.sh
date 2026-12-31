@@ -16,7 +16,7 @@ grant usage on schema auth, public to anon, authenticated, service_role;
 S
 for f in 001_tables 002_decisions 008_login; do $Q -d hh -f "$B/$f.sql"; done
 bad=0; pids=
-for g in ${1:-1,3,14 5,2 6,7,4 8,16 9,10,11 12,15 13,17,18}; do node "$T/login-test.js" $g > "$HH_PG/$g.txt" 2>&1 & pids="$pids $!"; done
+for g in ${1:-1,3,14 5,2 6,7,4 8,16 9,10,11 19,20 12,15 13,17,18}; do node "$T/login-test.js" $g > "$HH_PG/$g.txt" 2>&1 & pids="$pids $!"; done
 for p in $pids; do wait $p || bad=1; done
 cat "$HH_PG"/*.txt | grep -v '걸림 0' || true
 exit $bad
