@@ -27,14 +27,14 @@ function pick(yes){
 function ask(){
  if(!on||box)return;
  box=document.createElement("section");box.className="hhc";box.setAttribute("aria-label","방문 기록 동의");
- box.innerHTML='<b>방문 기록을 남겨도 될까요?</b><p>어느 화면을 보고 무엇을 눌렀는지 서비스를 고치는 데만 써요. 구글 애널리틱스와 마이크로소프트 클래리티가 쿠키로 기록하고, 메모와 후기 글은 보내지 않아요. 허용하지 않아도 모두 똑같이 쓸 수 있어요.</p><div><button type="button" data-c="no">허용 안 함</button><button type="button" data-c="yes">허용</button></div>';
+ box.innerHTML='<b>방문 기록을 남겨도 될까요?</b><p>어떤 화면을 보는지 기록해 불편한 곳을 찾을게요. 직접 쓴 글은 기록하지 않아요.</p><details><summary>자세히</summary><p>구글 애널리틱스와 마이크로소프트 클래리티를 쓰고, 이 기기에 쿠키가 남아요. 화면을 넘긴 것과 누른 곳도 기록돼요. 허용하지 않아도 쓰는 데 차이는 없고, 마이페이지에서 언제든 바꿀 수 있어요.</p></details><div><button type="button" data-c="no">허용 안 함</button><button type="button" data-c="yes">허용</button></div>';
  box.onclick=function(e){var b=e.target.closest("[data-c]");if(b){e.stopPropagation();pick(b.dataset.c==="yes")}};
  document.body.appendChild(box);
 }
 window.HHConsent={on:on,ok:false,ask:ask};
 if(!on)return;
 var css=document.createElement("style");
-css.textContent='.hhc{position:fixed;z-index:60;right:20px;bottom:20px;width:min(400px,calc(100vw - 24px));box-sizing:border-box;padding:18px;border:1px solid #E9E9E6;border-radius:20px;background:#fff;color:#232323;box-shadow:0 8px 28px rgba(0,0,0,.14);word-break:keep-all;font-family:inherit}.hhc b{font-size:16px;letter-spacing:-.01em}.hhc p{margin:6px 0 14px;font-size:13px;line-height:1.55;color:#5f5f5f}.hhc div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hhc button{min-height:44px;border:1px solid #d5d5d1;border-radius:999px;background:#fff;color:#161616;font:inherit;font-size:14px;font-weight:600;cursor:pointer}@media(max-width:760px){.hhc{left:12px;right:12px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom))}}';
+css.textContent='.hhc{position:fixed;z-index:60;right:20px;bottom:20px;width:min(400px,calc(100vw - 24px));box-sizing:border-box;padding:18px;border:1px solid #E9E9E6;border-radius:20px;background:#fff;color:#232323;box-shadow:0 8px 28px rgba(0,0,0,.14);word-break:keep-all;font-family:inherit}.hhc b{font-size:16px;letter-spacing:-.01em}.hhc p{margin:6px 0 14px;font-size:13px;line-height:1.55;color:#5f5f5f}.hhc p{margin-bottom:6px}.hhc details{margin:0 0 12px;font-size:13px;color:#5f5f5f}.hhc summary{display:inline-block;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;list-style:none}.hhc summary::-webkit-details-marker{display:none}.hhc details p{margin:0}.hhc div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hhc button{min-height:44px;border:1px solid #d5d5d1;border-radius:999px;background:#fff;color:#161616;font:inherit;font-size:14px;font-weight:600;cursor:pointer}@media(max-width:760px){.hhc{left:12px;right:12px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom))}}';
 document.head.appendChild(css);
 var v=read();if(v==="yes")start();else if(v!=="no")ask();
 })();
