@@ -543,7 +543,7 @@ html body .app.app .hintro{--hb:178px;position:relative;overflow:hidden;display:
 .htx{grid-area:1/1;align-self:end;position:relative;z-index:2;box-sizing:border-box;width:100%;height:var(--hb);padding:0 44px;pointer-events:none}.htx button{pointer-events:auto}
 .hft{display:flex;align-items:center;gap:4px;margin-top:12px;max-width:none}.hft .hby{flex:1;margin:0!important}.hdots{display:flex;gap:5px}.hdots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.42);transition:width .25s}.hdots i.on{width:20px;background:#fff}
 html body .app.app .harr{width:44px;height:44px;border:0;background:none;color:#fff;font-size:28px;line-height:1;cursor:pointer}
-html body .app.app .hintro .hh{margin:0 0 12px;font-size:60px;font-weight:800;line-height:1.16;letter-spacing:-.05em;color:#fff}
+html body .app.app .hintro .hh{margin:0 0 12px;font-size:60px;font-weight:800;line-height:1.2;letter-spacing:.01em;color:#fff}
 html body .app.app .hintro .hhow{margin:0 0 20px;font-size:18px;font-weight:500;line-height:1.5;color:#fff}
 html body .app.app .hintro .hreg{display:flex;align-items:center;gap:10px;width:100%;max-width:400px;min-height:54px;padding:0 18px;border:0;border-radius:8px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .hreg small{font-size:13px;color:var(--sub)}.hreg b{font-size:17px}.hreg i{margin-left:auto;font-style:normal;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
