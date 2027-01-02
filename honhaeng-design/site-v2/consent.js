@@ -26,15 +26,15 @@ function pick(yes){
 }
 function ask(){
  if(!on||box)return;
- box=document.createElement("section");box.className="hhc";box.setAttribute("aria-label","방문 기록 동의");
- box.innerHTML='<b>방문 기록을 남겨도 될까요?</b><p>어떤 화면을 보는지 기록해 불편한 곳을 찾을게요. 직접 쓴 글은 기록하지 않아요.</p><a class="hhm" href="'+BASE+'privacy.html">자세히</a><div><button type="button" data-c="no">허용 안 함</button><button type="button" data-c="yes">허용</button></div>';
+ box=document.createElement("section");box.className="hhc";box.setAttribute("aria-label","쿠키 사용 동의");
+ box.innerHTML='<b>쿠키 사용 동의</b><p>서비스 개선을 위해 쿠키로 방문 통계와 화면 이용 기록을 수집합니다. 거부해도 모든 기능을 이용할 수 있습니다. <a href="'+BASE+'privacy.html#p7">자세히 보기</a></p><div><button type="button" data-c="no">거부</button><button type="button" data-c="yes">동의</button></div>';
  box.onclick=function(e){var b=e.target.closest("[data-c]");if(b){e.stopPropagation();pick(b.dataset.c==="yes")}};
  document.body.appendChild(box);
 }
 window.HHConsent={on:on,ok:false,ask:ask};
 if(!on)return;
 var css=document.createElement("style");
-css.textContent='.hhc{position:fixed;z-index:60;right:20px;bottom:20px;width:min(400px,calc(100vw - 24px));box-sizing:border-box;padding:18px;border:1px solid #E9E9E6;border-radius:8px;background:#fff;color:#232323;box-shadow:0 8px 28px rgba(0,0,0,.14);word-break:keep-all;font-family:inherit}body:has(.shade.on) .hhc,body:has(#savebar) .hhc{display:none}.hhc b{font-size:16px;letter-spacing:-.01em}.hhc p{margin:6px 0 14px;font-size:13px;line-height:1.55;color:#5f5f5f}.hhc p{margin-bottom:6px}.hhc .hhm{display:inline-block;margin:0 0 10px;padding:6px 0;font-size:13px;color:#5f5f5f;text-decoration:underline;text-underline-offset:3px}.hhc div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hhc button{min-height:44px;border:1px solid #d5d5d1;border-radius:8px;background:#fff;color:#161616;font:inherit;font-size:14px;font-weight:600;cursor:pointer}@media(max-width:760px){.hhc{left:12px;right:12px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom))}}';
+css.textContent='.hhc{position:fixed;z-index:60;right:20px;bottom:20px;width:min(400px,calc(100vw - 24px));box-sizing:border-box;padding:18px;border:1px solid #E9E9E6;border-radius:8px;background:#fff;color:#232323;box-shadow:0 8px 28px rgba(0,0,0,.14);word-break:keep-all;font-family:inherit}body:has(.shade.on) .hhc,body:has(#savebar) .hhc{display:none}.hhc b{font-size:16px;letter-spacing:-.01em}.hhc p{margin:6px 0 14px;font-size:13px;line-height:1.55;color:#5f5f5f}.hhc a{display:inline-block;padding:4px 0;margin:-4px 0;color:#161616;font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}.hhc div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hhc button{min-height:44px;border:1px solid #d5d5d1;border-radius:8px;background:#fff;color:#161616;font:inherit;font-size:14px;font-weight:600;cursor:pointer}@media(max-width:760px){.hhc{left:12px;right:12px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom))}}';
 document.head.appendChild(css);
 var v=read();if(v==="yes")start();else if(v!=="no"&&!window.HH_NOASK)ask();
 })();
