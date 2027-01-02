@@ -505,7 +505,7 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
 @media(max-width:900px){.lvgrid{grid-template-areas:"mo" "map" "alt" "day"}}
 .app.phone .lvgrid{grid-template-areas:"mo" "map" "alt" "day"}
 </style>
-<link rel="stylesheet" href="design.css?v=08283c20">
+<link rel="stylesheet" href="design.css?v=83143869">
 </head>
 <!-- 직접 쓴 여행 이름, 메모, 후기, 별명이 녹화에 남지 않게 화면 전체를 가린다. 자료뿐인 곳만 unmask -->
 <body data-clarity-mask="true">
@@ -538,7 +538,7 @@ form.modal{max-height:90vh;overflow:auto}form.modal h3{margin-bottom:12px}.two{d
 <script src="config.js?v=7e7ffa4d"></script>
 <script src="map.js?v=48d186f9"></script>
 <script src="login.js?v=a22ee4e3"></script>
-<script src="consent.js?v=e99feecc"></script>
+<script src="consent.js?v=7b40ce73"></script>
 <script src="data.js?v=b4546ac4"></script>
 <script src="cards.js?v=7cd8002a"></script>
 <script src="scenes.js?v=370aa7d1"></script>
@@ -1259,18 +1259,21 @@ function mealAt(x){if(x.cat!=="음식점")return null;
  return null}
 function beforeDinner(l){return l.filter(function(e){return!(e.id&&it(e.id).cat==="음식점"&&e.t>=1020)})}
 function placeAt(x){var m=mealAt(x);if(m!==null)return m;var end=0;beforeDinner(S.plan[S.day]).forEach(function(e){end=Math.max(end,e.t+e.d)});return Math.max(end||10*60,x.h[0]*60)}
-/* 일정에 넣은 직후: 어느 여행 며칠째 몇 시에 저장됐는지 누를 때까지 남긴다. 일정표가 바로 보이는 화면에서는 잠깐만 */
+/* 일정에 넣은 직후: 어느 여행 며칠째 몇 시에 저장됐는지 화면 위에 얇게 알린다 */
 function whereIs(k){for(var i=0;i<S.trips.length;i++){var days=S.trips[i].alts[S.trips[i].cur].days;for(var d=0;d<days.length;d++)for(var j=0;j<days[d].length;j++)if(days[d][j].k===k)return{i:i,d:d,day:days[d],e:days[d][j]}}return null}
 function closeSaved(){var b=document.getElementById("savebar");if(b)b.remove();clearTimeout(savedBar.h)}
 function savedBar(k){closeSaved();var w=whereIs(k);if(!w)return;var s=document.getElementById("snack");if(s)s.remove();$("#toast").style.display="none";
  var x=it(w.e.id),t=S.trips[w.i],hh=t.date?hoursOn(x,offOf(t,w.d)):x.h,rest=!x.unk&&!!t.date&&!hh,shut=!x.unk&&!!hh&&(w.e.t<hh[0]*60||w.e.t>=hh[1]*60),seen=S.view==="canvas"&&!S.sheet&&!$("#drawer"),m=document.createElement("div");
  m.id="savebar";m.dataset.k=k;m.setAttribute("role","status");
- m.innerHTML='<div><b>일정에 저장했어요</b><button type="button" data-sv="x" aria-label="닫기">✕</button></div><p>'+esc(x.name)+'<br>'+esc(t.name)+' '+(w.d+1)+'일차, <strong>'+kt(w.e.t)+'</strong></p>'+(rest?'<p class="svw">이날은 쉬는 곳이에요. 다른 날이나 다른 곳을 골라 주세요</p>':shut?'<p class="svw">그 시간엔 문을 닫아요. 시간을 바꿔 보세요</p>':'')+'<div class="svb">'+(rest?'':'<button type="button" data-sv="time">시간 바꾸기</button>')+(seen?'':'<button type="button" class="on" data-sv="go">일정 보기</button>')+'</div>';
+ m.innerHTML='<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p><b>일정에 저장했어요</b>'+(rest?'<span class="svw">이날은 쉬는 곳이에요. 다른 날로 바꿔 주세요</span>':shut?'<span class="svw">'+kt(w.e.t)+'에는 문을 닫아요. 시간을 바꿔 주세요</span>':'<span>'+(S.trips.length>1?esc(t.name)+' ':'')+(w.d+1)+'일차 '+kt(w.e.t)+', '+esc(x.name)+'</span>')+'</p>'+(rest?'':'<button type="button" data-sv="time">시간 바꾸기</button>')+(seen?'':'<button type="button" data-sv="go">일정 보기</button>');
  m.addEventListener("click",function(ev){ev.stopPropagation();var b=ev.target.closest("[data-sv]");if(!b)return;var v=b.dataset.sv,w=whereIs(k);
-  if(v==="x"||!w){closeSaved();return}
+  if(!w){closeSaved();return}
   if(v==="time"){timeSheet(k);return}
   closeSaved();closeDrawer();goTrip(w.i);S.day=w.d;S.sel=null;S.sheet=null;S.view="canvas";render();scrollTo(0,0)});
- document.body.appendChild(m);if(seen)savedBar.h=setTimeout(closeSaved,8000)}
+ document.body.appendChild(m);
+ /* 위에서 내려왔다가 저절로 사라진다. 마우스를 올리거나 단추를 고르는 동안에는 기다린다 */
+ function wait(){clearTimeout(savedBar.h);savedBar.h=setTimeout(function(){if(m.isConnected)closeSaved()},rest||shut?9000:6000)}
+ m.onmouseenter=function(){clearTimeout(savedBar.h)};m.addEventListener("focusin",function(){clearTimeout(savedBar.h)});m.onmouseleave=wait;m.addEventListener("focusout",wait);wait()}
 function timeSheet(k){var w=whereIs(k);if(!w)return;var x=it(w.e.id),m=document.createElement("div");m.className="shade dyn on";
  m.innerHTML='<form class="modal" role="dialog" aria-label="시간 바꾸기"><h3>몇 시에 갈까요?</h3><p class="small">'+esc(x.name)+'</p><input class="osearch" type="time" step="600" required value="'+hm(w.e.t)+'" aria-label="시작 시간"><p class="err small" aria-live="polite"></p><div class="acts"><button type="button" class="btn line" data-no="1">취소</button><button class="btn">바꾸기</button></div></form>';
  m.addEventListener("click",function(ev){ev.stopPropagation();if(ev.target===m||ev.target.closest("[data-no]"))m.remove()});
